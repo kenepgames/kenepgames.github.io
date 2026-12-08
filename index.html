@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ht">
 <head>
 <meta charset="utf-8">
@@ -64,7 +64,9 @@ button.alt{background:#1d5c48;color:var(--ink);box-shadow:0 4px 0 #0a2a1f}
 .pbtn:active{transform:none;box-shadow:none}
 .pbtn span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .av{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font:800 18px/1 "Baloo 2",sans-serif;color:#2a1600;background:var(--mango)}
-.modal{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px;background:rgba(4,20,14,.72)}
+.exit{padding:4px 16px;background:#5a1f1f;border-color:#a3433a}.exit::before{content:"⏻";margin-right:6px}
+.qrc{text-align:center}.qrc .qr{display:block;width:min(220px,70%);height:auto;margin:12px auto 6px;border-radius:10px}.qru{margin:0;color:var(--gold);font-weight:700}
+.modal{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px;background:rgba(4,20,14,.72);overflow-y:auto}
 .pcard{width:min(420px,100%);background:var(--panel);border-radius:18px;padding:22px 22px 20px;box-shadow:0 10px 0 rgba(0,0,0,.25)}
 .pcard h2{font:800 28px/1.1 "Baloo 2",sans-serif;color:var(--gold);margin:0 0 14px}
 .pcard label,.pcard .lbl{display:block;font-weight:700;margin:0 0 6px}
@@ -77,6 +79,14 @@ button.alt{background:#1d5c48;color:var(--ink);box-shadow:0 4px 0 #0a2a1f}
 .cols button[aria-checked=true]{border-color:var(--ink);outline:2px solid var(--bg)}
 .pst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0}
 .pst div{background:#0f3f30;border-radius:10px;padding:10px;text-align:center;font-size:13px;color:var(--soft)}
+.plv{background:#0f3f30;border-radius:12px;padding:12px 14px;margin:0 0 18px}
+.lvh{display:flex;align-items:center;gap:12px}.lvi{font-size:36px;line-height:1}
+.lvh small{display:block;font-size:12px;color:var(--soft)}.lvh b{font:800 22px/1.1 "Baloo 2",sans-serif;color:var(--gold)}
+.plv .bar{height:10px;border-radius:5px;background:#0a2e22;margin:10px 0 6px;overflow:hidden}.plv .bar i{display:block;height:100%;background:var(--gold);border-radius:5px}
+.lvn{margin:4px 0;font-size:13px;color:var(--soft)}
+.lvl{list-style:none;margin:10px 0 6px;padding:0;display:grid;gap:4px}
+.lvl li{display:flex;align-items:center;gap:8px;font-size:14px;opacity:.6}.lvl li.ok{opacity:1;font-weight:700}
+.lvl em{margin-left:auto;font-style:normal;color:var(--gold);font-size:13px}
 .pst b{display:block;font:800 22px/1.1 "Baloo 2",sans-serif;color:var(--gold);font-variant-numeric:tabular-nums}
 .shr{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .wa{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:12px;background:#25d366;color:#06301a;font:800 18px/1 "Baloo 2",sans-serif;text-decoration:none;box-shadow:0 4px 0 #128c4a}
@@ -129,6 +139,7 @@ button.alt{background:#1d5c48;color:var(--ink);box-shadow:0 4px 0 #0a2a1f}
           <option value="es">Español</option>
         </select>
       </label>
+      <button type="button" id="exit" class="pbtn exit" data-i="exit">Soti</button>
       </div>
     </div>
     <p class="sub" data-i="sub">Deplase panye a pou ranmase fwi yo. Pa kite wòch tonbe ladan l!</p>
@@ -137,14 +148,14 @@ button.alt{background:#1d5c48;color:var(--ink);box-shadow:0 4px 0 #0a2a1f}
       <span class="lives" id="lives" aria-label="3 lavi">♥♥♥</span>
       <span><span data-i="best">Rekò</span> <b id="best">0</b></span>
       <span><span data-i="coins">Kòb</span> <b id="coins">0</b></span>
-      <button type="button" id="snd" class="snd" aria-pressed="true" aria-label="Son limen"></button>
+      <span class="topr"><button type="button" id="pz" class="snd" data-ia="pause" aria-label="Kanpe jwèt la" hidden>⏸</button><button type="button" id="snd" class="snd" aria-pressed="true" aria-label="Son limen"></button></span>
     </div>
     <div class="game" id="game">
       <canvas id="cv" data-ia="board" aria-label="Tablo jwèt Ramase Mango"></canvas>
       <div class="ov" id="ov">
         <h2 id="ovT">Ou pare?</h2>
         <p id="ovP">Glise dwèt ou oswa sourit la, oswa sèvi ak flèch ← → sou klavye a.</p>
-        <div class="ovb"><button id="go" type="button">Kòmanse</button><button id="toShop" type="button" class="alt" data-i="shop">Boutik</button><button id="share" type="button" class="alt" data-i="challenge" hidden>Defye yon zanmi</button></div>
+        <div class="ovb"><button id="go" type="button">Kòmanse</button><button id="toShop" type="button" class="alt" data-i="shop">Boutik</button><button id="share" type="button" class="alt" data-i="challenge" hidden>Defye yon zanmi</button><button id="quit" type="button" class="alt" data-i="quit" hidden>Fini pati a</button></div>
         <div class="shr" id="shr" hidden><a id="wa" class="wa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a><button id="cp" type="button" class="alt" data-i="copy">Kopye lyen an</button></div>
       </div>
     </div>
@@ -168,6 +179,12 @@ button.alt{background:#1d5c48;color:var(--ink);box-shadow:0 4px 0 #0a2a1f}
       </div>
       <div class="shop" id="shopList"></div>
     </div>
+    <div class="card qrc">
+      <h2 data-i="qrT">Envite zanmi w</h2>
+      <p data-i="qrP">Montre kòd sa a bay yon moun: li eskane l ak kamera telefòn li, epi li antre dirèkteman nan jwèt la.</p>
+      <svg class="qr" viewBox="0 0 37 37" role="img" aria-label="QR" shape-rendering="crispEdges"><rect width="37" height="37" fill="#fff"/><path fill="#000" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM23 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM23 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM17 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM28 12h1v1h-1zM31 12h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM11 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM29 13h1v1h-1zM32 13h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM32 14h1v1h-1zM4 15h1v1h-1zM8 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM31 15h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM29 16h1v1h-1zM31 16h1v1h-1zM32 16h1v1h-1zM6 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM17 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM29 17h1v1h-1zM32 17h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM29 18h1v1h-1zM31 18h1v1h-1zM32 18h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM24 19h1v1h-1zM26 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM31 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM12 21h1v1h-1zM15 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM32 21h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM17 22h1v1h-1zM22 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM5 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM19 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM29 23h1v1h-1zM31 23h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM15 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM31 26h1v1h-1zM32 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM13 27h1v1h-1zM15 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM31 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM31 28h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM15 29h1v1h-1zM18 29h1v1h-1zM19 29h1v1h-1zM27 29h1v1h-1zM28 29h1v1h-1zM30 29h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM21 30h1v1h-1zM23 30h1v1h-1zM24 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM14 31h1v1h-1zM17 31h1v1h-1zM18 31h1v1h-1zM19 31h1v1h-1zM23 31h1v1h-1zM24 31h1v1h-1zM26 31h1v1h-1zM28 31h1v1h-1zM31 31h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM14 32h1v1h-1zM15 32h1v1h-1zM20 32h1v1h-1zM23 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM26 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1z"/></svg>
+      <p class="qru">kenepgames.github.io</p>
+    </div>
     <div class="card">
       <h2 data-i="how">Kijan pou jwe</h2>
       <ul class="legend">
@@ -189,6 +206,7 @@ button.alt{background:#1d5c48;color:var(--ink);box-shadow:0 4px 0 #0a2a1f}
     <p class="lbl" data-i="color">Koulè</p>
     <div class="cols" id="cols" role="radiogroup"></div>
     <div class="pst" id="pst"></div>
+    <div class="plv" id="plv"></div>
     <div class="ovb"><button type="submit" data-i="save">Anrejistre</button></div>
   </form>
 </div>
@@ -208,14 +226,14 @@ ht:{title:'Ramase Mango',langLabel:'Lang',sub:'Deplase panye a pou ranmase fwi y
   lives:n=>n+' lavi',newRec:'Nouvo rekò!',over:'Jwèt la fini',
   overMsg:(s,b,r)=>'Ou fè '+s+' pwen, sa ba ou +'+s+' kòb.'+(r?' Bravo!':' Rekò a se '+b+'.'),
   again:'Jwe ankò',ouch:'Aouch!',fell:'Tonbe!',goalDone:'Objektif fini!',using:'Ou sèvi avè l',choose:'Chwazi l',missing:n=>'Manke '+n+' kòb',buy:'Achte',yours:'Pa w',
-  paused:'Poz',pausedMsg:s=>'Pwen ou: '+s+'.',resume:'Kontinye',cd:(h,m)=>'Nouvo nan '+h+'è '+m+'m',
+  pause:'Kanpe jwèt la',quit:'Fini pati a',paused:'Poz',pausedMsg:s=>'Pwen ou: '+s+'.',resume:'Kontinye',cd:(h,m)=>'Nouvo nan '+h+'è '+m+'m',
   g_fruit:n=>'Ranmase '+n+' fwi',g_best:n=>'Fè '+n+' pwen nan yon sèl pati',g_gold:n=>'Ranmase '+n+' fwi lò',g_games:n=>'Jwe '+n+' pati',g_combo:n=>'Ranmase '+n+' fwi youn dèyè lòt san rate',
   bonus:'Bonis: fini tout 3 objektif yo',claim:'Pran kòb la',claimBonus:'Pran bonis la',claimed:'✓ Pran',
   challenge:'Defye yon zanmi',copy:'Kopye lyen an',copied:'Kopye!',chTitle:n=>n?n+' defye w!':'Yon zanmi defye w!',chBanner:n=>'Li fè '+n+' pwen. Èske w ka bat li?',
   chWin:n=>' Ou bat '+(n||'zanmi w')+'!',chLose:(d,n)=>' Ou manke '+d+' pwen pou bat '+(n||'zanmi w')+'.',
   profile:'Pwofil ou',nick:'Pseudo (non jwè w)',needName:'Ekri yon pseudo ant 2 ak 16 karaktè.',color:'Koulè',save:'Anrejistre',guest:'Jwè',
-  stG:'Pati jwe',stF:'Fwi ranmase',beat:'Ou bat li!',chText:(s,u)=>'Mwen fè '+s+' pwen nan Ramase Mango 🥭 Ou ka bat mwen? '+u,
-  items:{panye:'Panye pay',drapo:'Panye ble-wouj',kivet:'Kivèt metal',chapo:'Chapo pay',mango:'Mango',zaboka:'Zaboka',kenep:'Kenèp',kanpay:'Kanpay',jakmel:'Plaj Jakmèl',kenskoff:'Kenskoff lannwit'}},
+  lv:{bwonz:'Bwonz',ajan:'Ajan',lo:'Lò',diaman:'Diaman',lejand:'Lejand'},lvTitle:'Nivo ou',lvNext:(n,x)=>'Ankò '+x+' pwen pou w rive '+n,lvMax:'Ou rive nan pi wo nivo a!',lvUp:(n,ic,rw)=>' '+ic+' Nouvo nivo: '+n+'! Prim: +'+rw+' kòb.',lvHow:'Chak pwen ou fè fè w monte nivo. Chak nouvo nivo ba ou yon prim kòb.',lvRw:rw=>'+'+rw+' kòb',exit:'Soti',byeT:'Mèsi paske w jwe! 👋',byeP:'Tout kòb ak pwogrè w sove. Pou fèmen jwèt la, peze bouton retou oswa lakay telefòn ou, oswa fèmen paj la.',stay:'Rete jwe',qrT:'Envite zanmi w',qrP:'Montre kòd sa a bay yon moun: li eskane l ak kamera telefòn li, epi li antre dirèkteman nan jwèt la.',stG:'Pati jwe',stF:'Fwi ranmase',beat:'Ou bat li!',chText:(s,u)=>'Mwen fè '+s+' pwen nan Ramase Mango 🥭 Ou ka bat mwen? '+u,
+  items:{panye:'Panye pay',drapo:'Panye ble-wouj',kivet:'Kivèt metal',chapo:'Chapo pay',mango:'Mango',zaboka:'Zaboka',kenep:'Kenèp',kanpay:'Kanpay',jakmel:'Plaj Jakmèl',kenskoff:'Kenskoff lannwit',pom:'Pòm',fig:'Fig',kokoye:'Kokoye',seriz:'Seriz',nyc:'Nouyòk',pari:'Pari',meksik:'Meksik',afrik:'Savann Afrik',montreal:'Monreyal ivè'}},
 fr:{title:'Attrape-Mangue',langLabel:'Langue',sub:'Déplace le panier pour attraper les fruits. Ne laisse pas tomber de pierres dedans !',pts:'Points',best:'Record',coins:'Pièces',unit:'pièces',
   sndOn:'Son activé',sndOff:'Son coupé',board:'Plateau de jeu Attrape-Mangue',ready:'Prêt ?',help:'Glisse le doigt ou la souris, ou utilise les flèches ← → du clavier.',
   start:'Jouer',shop:'Boutique',left:'Aller à gauche',right:'Aller à droite',daily:'Objectifs du jour',have:'Tu as',walletTail:'pièces. Chaque point marqué dans une partie vaut 1 pièce.',
@@ -226,14 +244,14 @@ fr:{title:'Attrape-Mangue',langLabel:'Langue',sub:'Déplace le panier pour attra
   lives:n=>n+(n>1?' vies':' vie'),newRec:'Nouveau record !',over:'Partie terminée',
   overMsg:(s,b,r)=>'Tu as marqué '+s+' points : +'+s+' pièces.'+(r?' Bravo !':' Le record est de '+b+'.'),
   again:'Rejouer',ouch:'Aïe !',fell:'Raté !',goalDone:'Objectif atteint !',using:'Équipé',choose:'Choisir',missing:n=>'Il manque '+n+' pièces',buy:'Acheter',yours:'À toi',
-  paused:'Pause',pausedMsg:s=>'Ton score : '+s+'.',resume:'Continuer',cd:(h,m)=>'Nouveaux dans '+h+' h '+m,
+  pause:'Mettre en pause',quit:'Terminer la partie',paused:'Pause',pausedMsg:s=>'Ton score : '+s+'.',resume:'Continuer',cd:(h,m)=>'Nouveaux dans '+h+' h '+m,
   g_fruit:n=>'Attrape '+n+' fruits',g_best:n=>'Marque '+n+' points en une partie',g_gold:n=>'Attrape '+n+' fruits dorés',g_games:n=>'Joue '+n+' parties',g_combo:n=>'Attrape '+n+' fruits d’affilée sans en rater',
   bonus:'Bonus : termine les 3 objectifs',claim:'Récupérer',claimBonus:'Récupérer le bonus',claimed:'✓ Récupéré',
   challenge:'Défier un ami',copy:'Copier le lien',copied:'Copié !',chTitle:n=>n?n+' te lance un défi !':'On te lance un défi !',chBanner:n=>'Score à battre : '+n+' points. Peux-tu faire mieux ?',
   chWin:n=>n?' Tu as battu '+n+' !':' Défi réussi !',chLose:(d,n)=>' Il te manquait '+d+' points pour battre '+(n||'ce score')+'.',
   profile:'Ton profil',nick:'Pseudo',needName:'Écris un pseudo de 2 à 16 caractères.',color:'Couleur',save:'Enregistrer',guest:'Joueur',
-  stG:'Parties jouées',stF:'Fruits attrapés',beat:'Défi battu !',chText:(s,u)=>'J’ai marqué '+s+' points à Attrape-Mangue 🥭 Tu peux me battre ? '+u,
-  items:{panye:'Panier en paille',drapo:'Panier bleu et rouge',kivet:'Bassine en métal',chapo:'Chapeau de paille',mango:'Mangue',zaboka:'Avocat',kenep:'Quenette',kanpay:'Campagne',jakmel:'Plage de Jacmel',kenskoff:'Kenskoff la nuit'}},
+  lv:{bwonz:'Bronze',ajan:'Argent',lo:'Or',diaman:'Diamant',lejand:'Légende'},lvTitle:'Ton niveau',lvNext:(n,x)=>'Encore '+x+' points pour atteindre '+n,lvMax:'Tu as atteint le niveau le plus haut !',lvUp:(n,ic,rw)=>' '+ic+' Nouveau niveau : '+n+' ! Prime : +'+rw+' pièces.',lvHow:'Chaque point te fait monter de niveau. Chaque nouveau niveau te donne une prime en pièces.',lvRw:rw=>'+'+rw+' pièces',exit:'Quitter',byeT:'Merci d’avoir joué ! 👋',byeP:'Tes pièces et ta progression sont enregistrées. Pour fermer le jeu, appuie sur le bouton retour ou accueil de ton téléphone, ou ferme la page.',stay:'Continuer à jouer',qrT:'Invite tes amis',qrP:'Montre ce code à quelqu’un : il le scanne avec l’appareil photo de son téléphone et arrive directement dans le jeu.',stG:'Parties jouées',stF:'Fruits attrapés',beat:'Défi battu !',chText:(s,u)=>'J’ai marqué '+s+' points à Attrape-Mangue 🥭 Tu peux me battre ? '+u,
+  items:{panye:'Panier en paille',drapo:'Panier bleu et rouge',kivet:'Bassine en métal',chapo:'Chapeau de paille',mango:'Mangue',zaboka:'Avocat',kenep:'Quenette',kanpay:'Campagne',jakmel:'Plage de Jacmel',kenskoff:'Kenskoff la nuit',pom:'Pomme',fig:'Banane',kokoye:'Noix de coco',seriz:'Cerise',nyc:'New York',pari:'Paris',meksik:'Mexique',afrik:'Savane africaine',montreal:'Montréal en hiver'}},
 en:{title:'Mango Catch',langLabel:'Language',sub:'Move the basket to catch the fruit. Don’t let any rocks fall in!',pts:'Score',best:'Best',coins:'Coins',unit:'coins',
   sndOn:'Sound on',sndOff:'Sound off',board:'Mango Catch game board',ready:'Ready?',help:'Slide your finger or mouse, or use the ← → arrow keys.',
   start:'Play',shop:'Shop',left:'Move left',right:'Move right',daily:'Today’s goals',have:'You have',walletTail:'coins. Every point you score in a game earns 1 coin.',
@@ -244,14 +262,14 @@ en:{title:'Mango Catch',langLabel:'Language',sub:'Move the basket to catch the f
   lives:n=>n+(n===1?' life':' lives'),newRec:'New record!',over:'Game over',
   overMsg:(s,b,r)=>'You scored '+s+' points: +'+s+' coins.'+(r?' Well done!':' Your best is '+b+'.'),
   again:'Play again',ouch:'Ouch!',fell:'Dropped!',goalDone:'Goal complete!',using:'Equipped',choose:'Use',missing:n=>'Need '+n+' more',buy:'Buy',yours:'Owned',
-  paused:'Paused',pausedMsg:s=>'Your score: '+s+'.',resume:'Resume',cd:(h,m)=>'New in '+h+'h '+m+'m',
+  pause:'Pause',quit:'End game',paused:'Paused',pausedMsg:s=>'Your score: '+s+'.',resume:'Resume',cd:(h,m)=>'New in '+h+'h '+m+'m',
   g_fruit:n=>'Catch '+n+' fruits',g_best:n=>'Score '+n+' points in one game',g_gold:n=>'Catch '+n+' golden fruits',g_games:n=>'Play '+n+' games',g_combo:n=>'Catch '+n+' fruits in a row without missing',
   bonus:'Bonus: finish all 3 goals',claim:'Claim',claimBonus:'Claim bonus',claimed:'✓ Claimed',
   challenge:'Challenge a friend',copy:'Copy link',copied:'Copied!',chTitle:n=>n?n+' challenged you!':'You’ve been challenged!',chBanner:n=>'Score to beat: '+n+' points. Can you do better?',
   chWin:n=>' You beat '+(n||'your friend')+'!',chLose:(d,n)=>' You were '+d+' points short of beating '+(n||'your friend')+'.',
   profile:'Your profile',nick:'Nickname',needName:'Enter a nickname of 2 to 16 characters.',color:'Colour',save:'Save',guest:'Player',
-  stG:'Games played',stF:'Fruit caught',beat:'Challenge beaten!',chText:(s,u)=>'I scored '+s+' in Mango Catch 🥭 Can you beat me? '+u,
-  items:{panye:'Straw basket',drapo:'Blue and red basket',kivet:'Metal bowl',chapo:'Straw hat',mango:'Mango',zaboka:'Avocado',kenep:'Genip',kanpay:'Countryside',jakmel:'Jacmel beach',kenskoff:'Kenskoff at night'}},
+  lv:{bwonz:'Bronze',ajan:'Silver',lo:'Gold',diaman:'Diamond',lejand:'Legend'},lvTitle:'Your level',lvNext:(n,x)=>x+' more points to reach '+n,lvMax:'You reached the top level!',lvUp:(n,ic,rw)=>' '+ic+' New level: '+n+'! Prize: +'+rw+' coins.',lvHow:'Every point you score levels you up. Each new level gives you a coin prize.',lvRw:rw=>'+'+rw+' coins',exit:'Exit',byeT:'Thanks for playing! 👋',byeP:'Your coins and progress are saved. To close the game, press your phone’s back or home button, or close the page.',stay:'Keep playing',qrT:'Invite your friends',qrP:'Show this code to someone: they scan it with their phone camera and go straight into the game.',stG:'Games played',stF:'Fruit caught',beat:'Challenge beaten!',chText:(s,u)=>'I scored '+s+' in Mango Catch 🥭 Can you beat me? '+u,
+  items:{panye:'Straw basket',drapo:'Blue and red basket',kivet:'Metal bowl',chapo:'Straw hat',mango:'Mango',zaboka:'Avocado',kenep:'Genip',kanpay:'Countryside',jakmel:'Jacmel beach',kenskoff:'Kenskoff at night',pom:'Apple',fig:'Banana',kokoye:'Coconut',seriz:'Cherry',nyc:'New York',pari:'Paris',meksik:'Mexico',afrik:'African savanna',montreal:'Montreal in winter'}},
 es:{title:'Atrapa Mangos',langLabel:'Idioma',sub:'Mueve la canasta para atrapar la fruta. ¡No dejes que caigan piedras dentro!',pts:'Puntos',best:'Récord',coins:'Monedas',unit:'monedas',
   sndOn:'Sonido activado',sndOff:'Sonido desactivado',board:'Tablero de Atrapa Mangos',ready:'¿Listo?',help:'Desliza el dedo o el ratón, o usa las flechas ← → del teclado.',
   start:'Jugar',shop:'Tienda',left:'Mover a la izquierda',right:'Mover a la derecha',daily:'Objetivos de hoy',have:'Tienes',walletTail:'monedas. Cada punto que haces en una partida te da 1 moneda.',
@@ -262,19 +280,19 @@ es:{title:'Atrapa Mangos',langLabel:'Idioma',sub:'Mueve la canasta para atrapar 
   lives:n=>n+(n===1?' vida':' vidas'),newRec:'¡Nuevo récord!',over:'Fin del juego',
   overMsg:(s,b,r)=>'Hiciste '+s+' puntos: +'+s+' monedas.'+(r?' ¡Bravo!':' Tu récord es '+b+'.'),
   again:'Jugar otra vez',ouch:'¡Ay!',fell:'¡Se cayó!',goalDone:'¡Objetivo cumplido!',using:'Equipado',choose:'Usar',missing:n=>'Faltan '+n+' monedas',buy:'Comprar',yours:'Tuyo',
-  paused:'Pausa',pausedMsg:s=>'Tus puntos: '+s+'.',resume:'Continuar',cd:(h,m)=>'Nuevos en '+h+' h '+m+' min',
+  pause:'Pausa',quit:'Terminar partida',paused:'Pausa',pausedMsg:s=>'Tus puntos: '+s+'.',resume:'Continuar',cd:(h,m)=>'Nuevos en '+h+' h '+m+' min',
   g_fruit:n=>'Atrapa '+n+' frutas',g_best:n=>'Haz '+n+' puntos en una partida',g_gold:n=>'Atrapa '+n+' frutas doradas',g_games:n=>'Juega '+n+' partidas',g_combo:n=>'Atrapa '+n+' frutas seguidas sin fallar',
   bonus:'Bono: completa los 3 objetivos',claim:'Cobrar',claimBonus:'Cobrar bono',claimed:'✓ Cobrado',
   challenge:'Reta a un amigo',copy:'Copiar enlace',copied:'¡Copiado!',chTitle:n=>n?'¡'+n+' te reta!':'¡Te han retado!',chBanner:n=>'Puntos a superar: '+n+'. ¿Puedes hacerlo mejor?',
   chWin:n=>n?' ¡Le ganaste a '+n+'!':' ¡Ganaste el reto!',chLose:(d,n)=>' Te faltaron '+d+' puntos para '+(n?'ganarle a '+n:'ganar el reto')+'.',
   profile:'Tu perfil',nick:'Apodo',needName:'Escribe un apodo de 2 a 16 caracteres.',color:'Color',save:'Guardar',guest:'Jugador',
-  stG:'Partidas jugadas',stF:'Frutas atrapadas',beat:'¡Reto superado!',chText:(s,u)=>'Hice '+s+' puntos en Atrapa Mangos 🥭 ¿Me ganas? '+u,
-  items:{panye:'Canasta de paja',drapo:'Canasta azul y roja',kivet:'Palangana de metal',chapo:'Sombrero de paja',mango:'Mango',zaboka:'Aguacate',kenep:'Mamoncillo',kanpay:'Campo',jakmel:'Playa de Jacmel',kenskoff:'Kenskoff de noche'}}
+  lv:{bwonz:'Bronce',ajan:'Plata',lo:'Oro',diaman:'Diamante',lejand:'Leyenda'},lvTitle:'Tu nivel',lvNext:(n,x)=>'Te faltan '+x+' puntos para llegar a '+n,lvMax:'¡Llegaste al nivel más alto!',lvUp:(n,ic,rw)=>' '+ic+' ¡Nuevo nivel: '+n+'! Premio: +'+rw+' monedas.',lvHow:'Cada punto te sube de nivel. Cada nivel nuevo te da un premio en monedas.',lvRw:rw=>'+'+rw+' monedas',exit:'Salir',byeT:'¡Gracias por jugar! 👋',byeP:'Tus monedas y tu progreso están guardados. Para cerrar el juego, pulsa el botón atrás o inicio de tu teléfono, o cierra la página.',stay:'Seguir jugando',qrT:'Invita a tus amigos',qrP:'Muestra este código a alguien: lo escanea con la cámara de su teléfono y entra directo al juego.',stG:'Partidas jugadas',stF:'Frutas atrapadas',beat:'¡Reto superado!',chText:(s,u)=>'Hice '+s+' puntos en Atrapa Mangos 🥭 ¿Me ganas? '+u,
+  items:{panye:'Canasta de paja',drapo:'Canasta azul y roja',kivet:'Palangana de metal',chapo:'Sombrero de paja',mango:'Mango',zaboka:'Aguacate',kenep:'Mamoncillo',kanpay:'Campo',jakmel:'Playa de Jacmel',kenskoff:'Kenskoff de noche',pom:'Manzana',fig:'Plátano',kokoye:'Coco',seriz:'Cereza',nyc:'Nueva York',pari:'París',meksik:'México',afrik:'Sabana africana',montreal:'Montreal en invierno'}}
 };
 let lang='ht';
 try{const s=localStorage.getItem('ramase-mango-lang');if(L10N[s])lang=s;else{const n=(navigator.languages||[navigator.language||'']).map(x=>String(x).slice(0,2).toLowerCase()).find(x=>L10N[x]);if(n)lang=n}}catch(e){}
 const T=k=>L10N[lang][k]!==undefined?L10N[lang][k]:L10N.ht[k];
-let ovMode='idle',ovRec=false;
+let ovMode='idle',ovRec=false,ovLvl=-1,ovLvlRw=0;
 // ---- challenge a friend: the link carries the score to beat as #defi-NN ----
 const SITE='https://kenepgames.github.io/';// public address of the game
 let target=0,beatShown=false,rival='';
@@ -290,15 +308,25 @@ function shareUrl(){
 }
 // ---- player profile: nickname, colour and stats, kept on this device ----
 const PCOLS=['#ff9a1f','#e2462a','#3aa34a','#2b6fe0','#9b4dca','#ffd23f'];
-let prof={name:'',color:0,games:0,fruits:0},pendingStart=false;
+let prof={name:'',color:0,games:0,fruits:0,xp:0},pendingStart=false;
+// levels: every point scored (xp) climbs the ladder; each new level pays a coin prize
+const LEVELS=[{id:'bwonz',xp:0,ic:'🥉',rw:0},{id:'ajan',xp:300,ic:'🥈',rw:100},{id:'lo',xp:1000,ic:'🥇',rw:250},{id:'diaman',xp:2500,ic:'💎',rw:500},{id:'lejand',xp:6000,ic:'👑',rw:1000}];
+const lvlOf=x=>{let i=0;while(i+1<LEVELS.length&&x>=LEVELS[i+1].xp)i++;return i};
 function loadProf(d){
   let p=d&&d.prof;
   try{const s=localStorage.getItem('ramase-mango-profile');if(s)p=JSON.parse(s)}catch(e){}
-  if(p)prof={name:cleanName(p.name),color:Math.min(PCOLS.length-1,Math.max(0,p.color|0)),games:Math.max(0,p.games|0),fruits:Math.max(0,p.fruits|0)};
+  if(p)prof={name:cleanName(p.name),color:Math.min(PCOLS.length-1,Math.max(0,p.color|0)),games:Math.max(0,p.games|0),fruits:Math.max(0,p.fruits|0),xp:Math.max(0,(p.xp??p.fruits)|0)};
 }
 function saveProf(){try{localStorage.setItem('ramase-mango-profile',JSON.stringify(prof))}catch(e){}}
+function paintLvl(){
+  const i=lvlOf(prof.xp),L=LEVELS[i],N=LEVELS[i+1];
+  const pct=N?Math.round((prof.xp-L.xp)/(N.xp-L.xp)*100):100;
+  $('plv').innerHTML='<div class="lvh"><span class="lvi">'+L.ic+'</span><span><small>'+T('lvTitle')+'</small><b>'+T('lv')[L.id]+'</b></span></div>'+
+    '<div class="bar"><i style="width:'+pct+'%"></i></div><p class="lvn">'+(N?T('lvNext')(T('lv')[N.id],N.xp-prof.xp):T('lvMax'))+'</p>'+
+    '<ol class="lvl">'+LEVELS.map((v,k)=>'<li'+(k<=i?' class="ok"':'')+'><span>'+v.ic+'</span>'+T('lv')[v.id]+'<em>'+(v.rw?T('lvRw')(v.rw):'')+'</em></li>').join('')+'</ol><p class="lvn">'+T('lvHow')+'</p>';
+}
 function paintProf(){
-  $('pname').textContent=prof.name||T('guest');
+  $('pname').textContent=(prof.name||T('guest'))+' '+LEVELS[lvlOf(prof.xp)].ic;
   $('pav').textContent=(prof.name||'?').charAt(0).toUpperCase();
   $('pav').style.background=PCOLS[prof.color];
   $('pbtn').setAttribute('aria-label',T('profile')+': '+(prof.name||T('guest')));
@@ -310,7 +338,7 @@ function paintCols(){
 function openProf(){
   pickCol=prof.color;$('nick').value=prof.name;$('perr').hidden=true;paintCols();
   $('pst').innerHTML='<div><b>'+prof.games+'</b>'+T('stG')+'</div><div><b>'+prof.fruits+'</b>'+T('stF')+'</div><div><b>'+best+'</b>'+T('best')+'</div>';
-  $('pm').hidden=false;setTimeout(()=>$('nick').focus(),30);
+  paintLvl();$('pm').hidden=false;setTimeout(()=>$('nick').focus(),30);
 }
 function closeProf(){$('pm').hidden=true;$('pbtn').focus({preventScroll:true})}
 $('cols').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;pickCol=+b.dataset.c;paintCols()});
@@ -326,14 +354,16 @@ $('pm').addEventListener('keydown',e=>{if(e.key==='Escape'&&prof.name){e.stopPro
 $('pm').addEventListener('click',e=>{if(e.target.id==='pm'&&prof.name)closeProf()});
 function paintOv(){
   $('share').hidden=ovMode!=='over'||score<1;
+  $('quit').hidden=ovMode!=='paused';$('toShop').hidden=ovMode==='paused';
   if(ovMode!=='over')$('shr').hidden=true;
   if(ovMode==='idle'){
     ovT.textContent=target?T('chTitle')(rival):T('ready');ovP.textContent=target?T('chBanner')(target):T('help');go.textContent=T('start')}
   else if(ovMode==='over'){
     ovT.textContent=ovRec?T('newRec'):T('over');
-    ovP.textContent=T('overMsg')(score,best,ovRec)+(target?(score>target?T('chWin')(rival):T('chLose')(target-score+1,rival)):'');
+    ovP.textContent=T('overMsg')(score,best,ovRec)+(target?(score>target?T('chWin')(rival):T('chLose')(target-score+1,rival)):'')+(ovLvl>0?T('lvUp')(T('lv')[LEVELS[ovLvl].id],LEVELS[ovLvl].ic,ovLvlRw):'');
     go.textContent=T('again')}
   else if(ovMode==='paused'){ovT.textContent=T('paused');ovP.textContent=T('pausedMsg')(score);go.textContent=T('resume')}
+  else if(ovMode==='bye'){ovT.textContent=T('byeT');ovP.textContent=T('byeP');go.textContent=T('stay')}
 }
 function applyLang(){
   document.documentElement.lang=lang;$('lang').value=lang;document.title=T('title');
@@ -458,19 +488,27 @@ function setLives(){livesEl.textContent='♥'.repeat(lives)+'♡'.repeat(3-lives
 function start(){
   checkDay();beatShown=false;$('shr').hidden=true;$('share').hidden=true;score=0;lives=3;items=[];pops=[];spawnT=0;bx=tx=W/2;state='play';
   combo=0;sfx.start();musicOff();musicOn();
-  scEl.textContent=0;setLives();ov.hidden=true;last=performance.now();requestAnimationFrame(loop);
+  scEl.textContent=0;setLives();ov.hidden=true;$('pz').hidden=false;last=performance.now();requestAnimationFrame(loop);
 }
 function act(){
+  if(ovMode==='bye'){ovMode='idle';paintOv();return}
   if(state!=='paused'&&!prof.name){pendingStart=true;openProf();return}
-  if(state==='paused'){state='play';musicOn();ov.hidden=true;last=performance.now();requestAnimationFrame(loop)}
+  if(state==='paused'){state='play';musicOn();ov.hidden=true;$('pz').hidden=false;last=performance.now();requestAnimationFrame(loop)}
   else start();
 }
+// pause button: stop for a moment, or end the game (coins are kept)
+function pause(){
+  if(state!=='play')return;
+  state='paused';musicOff();$('pz').hidden=true;ovMode='paused';paintOv();ov.hidden=false;go.focus({preventScroll:true});
+}
 function over(){
-  state='over';musicOff();
+  state='over';musicOff();$('pz').hidden=true;
   const rec=score>best;
   setTimeout(rec?sfx.record:sfx.over,250);
   if(rec){best=score;bestEl.textContent=best;saveBest()}
-  prog.coins+=score;saveProg();renderShop();track('games',1);prof.games++;saveProf();
+  const l0=lvlOf(prof.xp);prof.xp+=score;const l1=lvlOf(prof.xp);ovLvl=-1;
+  if(l1>l0){let rw=0;for(let k=l0+1;k<=l1;k++)rw+=LEVELS[k].rw;prog.coins+=rw;ovLvl=l1;ovLvlRw=rw;setTimeout(sfx.record,900)}
+  prog.coins+=score;saveProg();renderShop();track('games',1);prof.games++;saveProf();paintProf();
   ovMode='over';ovRec=rec;paintOv();ov.hidden=false;go.focus({preventScroll:true});
 }
 
@@ -507,7 +545,66 @@ function loop(now){
 const PLACES={
   kanpay:{sky:['#ff6a3d','#ffd27a'],sun:['rgba(255,244,200,.35)','#fff1c2',.72,.5],hills:['#5fae55','#3d8f45','#2a7038'],ground:['#9a6a34','#6e4520'],grass:'#4f9e47',leaf:['#1e5a2c','#2e7a3a','#3f9a46','#58b257']},
   jakmel:{sky:['#2fa8e0','#c4eef7'],sun:['rgba(255,250,210,.45)','#fff7c4',.25,.24],sea:true,ground:['#f3d38e','#d9ac5c'],grass:'#e9c37a',leaf:['#1f6a33','#2f8a42','#45a84f','#6cc35f']},
-  kenskoff:{sky:['#0b1736','#3b2f6e'],moon:true,sun:['rgba(220,230,255,.18)','#f4f1dc',.74,.24],hills:['#2c4f63','#1f3b4f','#152a3a'],ground:['#3b2c1f','#24190f'],grass:'#2f5a3a',leaf:['#0f2f1d','#174428','#225a33','#2f6e3e']}
+  kenskoff:{sky:['#0b1736','#3b2f6e'],moon:true,sun:['rgba(220,230,255,.18)','#f4f1dc',.74,.24],hills:['#2c4f63','#1f3b4f','#152a3a'],ground:['#3b2c1f','#24190f'],grass:'#2f5a3a',leaf:['#0f2f1d','#174428','#225a33','#2f6e3e']},
+  nyc:{sky:['#3a2f7a','#ff9d6c'],sun:['rgba(255,200,150,.35)','#ffd9a8',.3,.42],deco:'city',ground:['#62666e','#3c3f45'],grass:'#3f8f45',leaf:['#1e5a2c','#2e7a3a','#3f9a46','#58b257']},
+  pari:{sky:['#86bdf2','#ffe1ee'],sun:['rgba(255,255,230,.4)','#fffbe0',.22,.2],deco:'paris',ground:['#c9b896','#9e8c6a'],grass:'#5aa64f',leaf:['#24603a','#337a45','#4b9650','#6db360']},
+  meksik:{sky:['#ff8a3c','#ffe08a'],sun:['rgba(255,240,180,.4)','#fff3c0',.78,.3],hills:['#e8b46a','#d39a4c','#bd8238'],deco:'pyramid',ground:['#d9a35a','#a8732f'],grass:'#8aa63a',leaf:['#2f6a2a','#3f8335','#5a9c3f','#7cb84e']},
+  afrik:{sky:['#ff5e3a','#ffc76b'],sun:['rgba(255,220,150,.35)','#ffe6a0',.5,.5],hills:['#c9a04a','#ad8533','#8f6b28'],deco:'acacia',ground:['#b5853f','#835a25'],grass:'#a3a83c',leaf:['#40601f','#557a28','#6e9433','#8aad3f']},
+  montreal:{sky:['#9cc2e8','#eef6ff'],sun:['rgba(255,255,255,.35)','#ffffff',.8,.18],hills:['#f4f8fc','#dfe9f3','#c9d8e8'],deco:'snow',ground:['#ffffff','#d5e1ec'],grass:'#e6eef6',leaf:['#1d4a3a','#2a5f4a','#e9f3fb','#ffffff']}
+};
+// scenery for the world places
+const DECO={
+  city(){
+    let s=5;const r=()=>(s=s*16807%2147483647)/2147483647,b=H*.9,ws=Math.max(2,W*.008);
+    // tall tower with a spire
+    const tx3=W*.64,tw=W*.08;ctx.fillStyle='#4a3f86';
+    ctx.fillRect(tx3,b-H*.52,tw,H*.52);ctx.fillRect(tx3+tw*.2,b-H*.58,tw*.6,H*.06);ctx.fillRect(tx3+tw*.38,b-H*.66,tw*.24,H*.08);ctx.fillRect(tx3+tw*.47,b-H*.74,tw*.06,H*.08);
+    [['#4a3f86',.36,0],['#2b2456',.28,1]].forEach(([col,hm,lit])=>{
+      let x=-W*.02;
+      while(x<W){const w=W*(.08+r()*.08),h=H*(.1+r()*hm);ctx.fillStyle=col;ctx.fillRect(x,b-h,w-W*.006,h);
+        if(lit){ctx.fillStyle='rgba(255,214,120,.85)';for(let wy=b-h+ws*3;wy<b-ws*3;wy+=ws*4)for(let wx=x+ws*2;wx<x+w-ws*3;wx+=ws*3.2)if(r()<.4)ctx.fillRect(wx,wy,ws*1.4,ws*2)}
+        x+=w}
+    });
+  },
+  paris(){
+    const x=W*.7,b=H*.9,h=H*.58,w=h*.44;ctx.fillStyle='#6a5a7e';
+    ctx.beginPath();ctx.moveTo(x-w/2,b);ctx.quadraticCurveTo(x-w*.12,b-h*.45,x-w*.035,b-h);ctx.lineTo(x+w*.035,b-h);ctx.quadraticCurveTo(x+w*.12,b-h*.45,x+w/2,b);
+    ctx.lineTo(x+w*.3,b);ctx.quadraticCurveTo(x,b-h*.26,x-w*.3,b);ctx.closePath();ctx.fill();
+    ctx.fillRect(x-w*.33,b-h*.3,w*.66,h*.025);ctx.fillRect(x-w*.17,b-h*.6,w*.34,h*.02);ctx.fillRect(x-w*.012,b-h*1.08,w*.024,h*.1);
+    // rooftops in front
+    let s=3;const r=()=>(s=s*16807%2147483647)/2147483647;let x2=-W*.02;
+    while(x2<W){const bw=W*(.12+r()*.06),bh=H*(.07+r()*.06);
+      ctx.fillStyle='#efe3cc';ctx.fillRect(x2,b-bh,bw-W*.008,bh);
+      ctx.fillStyle='#6f7f99';ctx.beginPath();ctx.moveTo(x2-W*.004,b-bh);ctx.lineTo(x2+bw*.12,b-bh-H*.035);ctx.lineTo(x2+bw*.8,b-bh-H*.035);ctx.lineTo(x2+bw-W*.004,b-bh);ctx.fill();
+      ctx.fillStyle='rgba(80,90,120,.55)';for(let k=0;k<3;k++)ctx.fillRect(x2+bw*(.15+k*.27),b-bh*.7,bw*.12,bh*.3);
+      x2+=bw}
+  },
+  pyramid(){
+    const x=W*.38,b=H*.9,w=W*.56,h=H*.3,n=6;
+    for(let i=0;i<n;i++){const ww=w*(1-i/n*.8),y=b-h*(i+1)/n;ctx.fillStyle=i%2?'#b5773a':'#a86c33';ctx.fillRect(x-ww/2,y,ww,h/n+1);
+      ctx.fillStyle='rgba(70,35,10,.25)';ctx.fillRect(x+ww*.1,y,ww*.4,h/n+1)}
+    ctx.fillStyle='#8f5a28';ctx.fillRect(x-w*.06,b-h,w*.12,h);ctx.fillStyle='#7a4a20';ctx.fillRect(x-w*.06,b-h-H*.035,w*.12,H*.035);
+    const cactus=(cx,ch)=>{const cw=W*.035;ctx.fillStyle='#3f8a3a';
+      ctx.beginPath();ctx.roundRect(cx-cw/2,b-ch,cw,ch,cw/2);ctx.fill();
+      ctx.beginPath();ctx.roundRect(cx-cw*1.6,b-ch*.65,cw*.8,ch*.35,cw*.4);ctx.fill();ctx.fillRect(cx-cw*1.6,b-ch*.4,cw*1.2,cw*.7);
+      ctx.beginPath();ctx.roundRect(cx+cw*.8,b-ch*.8,cw*.8,ch*.38,cw*.4);ctx.fill();ctx.fillRect(cx+cw*.3,b-ch*.5,cw*1.3,cw*.7)};
+    cactus(W*.82,H*.24);cactus(W*.95,H*.15);
+  },
+  acacia(){
+    const tree=(x,h)=>{const b=H*.9;ctx.strokeStyle='#3b2a1a';ctx.lineCap='round';ctx.lineWidth=Math.max(3,h*.05);
+      ctx.beginPath();ctx.moveTo(x,b);ctx.lineTo(x,b-h*.6);ctx.lineTo(x-h*.25,b-h*.92);ctx.moveTo(x,b-h*.6);ctx.lineTo(x+h*.28,b-h*.95);ctx.stroke();
+      ctx.fillStyle='#3b3a1a';ctx.beginPath();ctx.ellipse(x,b-h,h*.55,h*.1,0,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(x-h*.2,b-h*1.04,h*.3,h*.08,0,0,7);ctx.fill()};
+    tree(W*.22,H*.36);tree(W*.82,H*.24);
+  },
+  snow(){
+    const b=H*.9,pine=(x,h)=>{const w=h*.45;for(let i=0;i<3;i++){const y=b-h*(.25+i*.25),ww=w*(1-i*.25);
+      ctx.fillStyle='#1f4d3c';ctx.beginPath();ctx.moveTo(x-ww/2,y+h*.2);ctx.lineTo(x,y-h*.2);ctx.lineTo(x+ww/2,y+h*.2);ctx.fill();
+      ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(x-ww*.2,y-h*.04);ctx.lineTo(x,y-h*.2);ctx.lineTo(x+ww*.2,y-h*.04);ctx.fill()}
+      ctx.fillStyle='#5a3d22';ctx.fillRect(x-h*.03,b-h*.06,h*.06,h*.06)};
+    pine(W*.12,H*.3);pine(W*.26,H*.22);pine(W*.86,H*.27);
+    let s=9;const r=()=>(s=s*16807%2147483647)/2147483647;ctx.fillStyle='rgba(255,255,255,.9)';
+    for(let i=0;i<50;i++){const sp=.03+r()*.05,x=(r()*W+Math.sin(t+i)*W*.02+W)%W,y=(r()*H+t*H*sp)%H,z=Math.max(1.5,W*.005)*(.6+r());ctx.beginPath();ctx.arc(x,y,z,0,7);ctx.fill()}
+  }
 };
 function place(){return PLACES[prog.eq.place]||PLACES.kanpay}
 function drawBg(){
@@ -530,13 +627,14 @@ function drawBg(){
     ctx.strokeStyle='rgba(255,255,255,.45)';ctx.lineWidth=2;
     for(let r=0;r<5;r++){const y=H*(.62+r*.06),o=(t*20+r*37)%60;ctx.beginPath();for(let x=-60+o;x<W;x+=60){ctx.moveTo(x,y);ctx.quadraticCurveTo(x+15,y-5,x+30,y)}ctx.stroke()}
     palm(W*.08,H*.9,H*.42,1);palm(W*.94,H*.9,H*.36,-1);
-  }else{
+  }else if(P.hills){
     P.hills.forEach((c,k)=>{const h=hills[k];
       ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(0,H);ctx.lineTo(0,h[0].y*H);
       for(let j=1;j<h.length;j++){const a=h[j-1],b=h[j];ctx.quadraticCurveTo((a.x+b.x)/2*W,Math.min(a.y,b.y)*H-H*(P.moon?.1:.05),b.x*W,b.y*H)}
       ctx.lineTo(W,H);ctx.fill();
     });
   }
+  if(P.deco)DECO[P.deco]();
   g=ctx.createLinearGradient(0,H*.88,0,H);g.addColorStop(0,P.ground[0]);g.addColorStop(1,P.ground[1]);
   ctx.fillStyle=g;ctx.fillRect(0,H*.9,W,H*.1);
   ctx.fillStyle=P.grass;ctx.fillRect(0,H*.895,W,H*.012);
@@ -601,6 +699,26 @@ function drawItem(it){
       ctx.strokeStyle='#6b4a1e';ctx.lineWidth=2;ctx.beginPath();pts.forEach(p=>{ctx.moveTo(0,-r*1.15);ctx.lineTo(p[0]*r,p[1]*r)});ctx.stroke();
       pts.forEach(p=>{ctx.save();ctx.translate(p[0]*r,p[1]*r);ctx.fillStyle=grad(gold?GOLD:['#d6ef8a','#7fb236','#3e6a17']);ctx.beginPath();ctx.arc(0,0,r*.42,0,7);ctx.fill();ctx.restore()});
       ctx.fillStyle='#3aa34a';ctx.beginPath();ctx.ellipse(r*.35,-r*1.15,r*.4,r*.14,-.4,0,7);ctx.fill();
+    }else if(f==='pom'){
+      ctx.fillStyle=grad(gold?GOLD:['#ff9b8f','#e0262f','#7a0f16']);
+      [[-r*.3,0,r*.66],[r*.3,0,r*.66]].forEach(([cx,cy,cr])=>{ctx.beginPath();ctx.arc(cx,cy,cr,0,7);ctx.fill()});
+      ctx.beginPath();ctx.ellipse(0,r*.2,r*.82,r*.72,0,0,7);ctx.fill();
+      if(!gold){ctx.fillStyle='rgba(255,255,255,.3)';ctx.beginPath();ctx.ellipse(-r*.4,-r*.2,r*.12,r*.25,.4,0,7);ctx.fill()}
+      ctx.strokeStyle='#5a3a12';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-r*.5);ctx.lineTo(r*.12,-r*1.05);ctx.stroke();
+      ctx.fillStyle='#3aa34a';ctx.beginPath();ctx.ellipse(r*.45,-r*.9,r*.38,r*.14,-.5,0,7);ctx.fill();
+    }else if(f==='fig'){
+      ctx.fillStyle=grad(gold?GOLD:['#fff3a0','#ffd83a','#c99a12']);
+      ctx.beginPath();ctx.moveTo(-r*1.05,-r*.45);ctx.quadraticCurveTo(-r*.2,r*1.45,r*1.05,-r*.6);ctx.quadraticCurveTo(-r*.05,r*.5,-r*1.05,-r*.45);ctx.fill();
+      ctx.fillStyle='#5a3a12';ctx.beginPath();ctx.arc(-r*1.02,-r*.46,r*.09,0,7);ctx.fill();ctx.fillRect(r*.95,-r*.82,r*.14,r*.26);
+    }else if(f==='kokoye'){
+      ctx.fillStyle=grad(gold?GOLD:['#b88a5c','#6b4423','#3a2210']);ctx.beginPath();ctx.arc(0,0,r*.92,0,7);ctx.fill();
+      if(!gold){ctx.strokeStyle='rgba(40,20,5,.45)';ctx.lineWidth=1.5;for(let i=0;i<6;i++){ctx.beginPath();ctx.arc(0,0,r*(.3+i*.1),-2.4+i*.2,-1.2+i*.15);ctx.stroke()}}
+      ctx.fillStyle='#2a160a';[[-.22,-.45],[.12,-.52],[-.04,-.25]].forEach(([ex,ey])=>{ctx.beginPath();ctx.arc(ex*r,ey*r,r*.09,0,7);ctx.fill()});
+    }else if(f==='seriz'){
+      ctx.strokeStyle='#4f7a1e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-r*.42,r*.15);ctx.quadraticCurveTo(-r*.3,-r*.6,r*.1,-r*1.05);ctx.moveTo(r*.45,r*.25);ctx.quadraticCurveTo(r*.35,-r*.5,r*.1,-r*1.05);ctx.stroke();
+      [[-r*.42,r*.35],[r*.45,r*.45]].forEach(([cx,cy])=>{ctx.save();ctx.translate(cx,cy);ctx.fillStyle=grad(gold?GOLD:['#ff8f9a','#d1172e','#6e0714']);ctx.beginPath();ctx.arc(0,0,r*.5,0,7);ctx.fill();
+        if(!gold){ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.arc(-r*.17,-r*.17,r*.1,0,7);ctx.fill()}ctx.restore()});
+      ctx.fillStyle='#3aa34a';ctx.beginPath();ctx.ellipse(r*.42,-r*1.05,r*.36,r*.13,-.3,0,7);ctx.fill();
     }else{
       ctx.fillStyle=grad(gold?GOLD:['#ffe07a','#ff9a1f','#e2462a']);ctx.beginPath();ctx.ellipse(0,0,r*.82,r,.35,0,7);ctx.fill();
       if(!gold){ctx.fillStyle='rgba(120,170,60,.55)';ctx.beginPath();ctx.ellipse(-r*.15,-r*.75,r*.35,r*.2,.35,0,7);ctx.fill()}
@@ -654,14 +772,39 @@ function drawBasket(x,y,w,kind,gy){
 // ---- progression: coins + shop ----
 const SHOP={
   basket:[{id:'panye',name:'Panye pay',price:0},{id:'drapo',name:'Panye ble-wouj',price:100},{id:'kivet',name:'Kivèt metal',price:200},{id:'chapo',name:'Chapo pay',price:350}],
-  fruit:[{id:'mango',name:'Mango',price:0},{id:'zaboka',name:'Zaboka',price:120},{id:'kenep',name:'Kenèp',price:250}],
-  place:[{id:'kanpay',name:'Kanpay',price:0},{id:'jakmel',name:'Plaj Jakmèl',price:200},{id:'kenskoff',name:'Kenskoff lannwit',price:400}]
+  fruit:[{id:'mango',price:0},{id:'zaboka',price:120},{id:'pom',price:150},{id:'fig',price:180},{id:'kenep',price:250},{id:'seriz',price:300},{id:'kokoye',price:350}],
+  place:[{id:'kanpay',price:0},{id:'jakmel',price:200},{id:'nyc',price:300},{id:'meksik',price:300},{id:'pari',price:350},{id:'afrik',price:350},{id:'kenskoff',price:400},{id:'montreal',price:450}]
 };
+// "Home": where the player lives (time zone) picks a free starter place; their language picks a fruit from their culture.
+// Nothing leaves the device: no location permission, no network.
+let HOME={place:'kanpay',fruit:'mango'};
+function homeOf(){
+  let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+  const l0=String((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();
+  const US=/^America\/(New_York|Detroit|Chicago|Denver|Phoenix|Los_Angeles|Anchorage|Boise|Juneau|Indiana|Kentucky|North_Dakota|Menominee|Nome|Sitka|Yakutat|Adak|Metlakatla)|^Pacific\/Honolulu$/;
+  const CA=/^America\/(Toronto|Montreal|Vancouver|Winnipeg|Halifax|Edmonton|Regina|St_Johns|Moncton|Glace_Bay|Goose_Bay|Whitehorse|Yellowknife|Iqaluit|Dawson|Swift_Current|Rankin_Inlet|Cambridge_Bay|Inuvik|Atikokan|Blanc-Sablon|Creston|Fort_Nelson|Rainy_River|Thunder_Bay|Nipigon|Pangnirtung|Resolute)$/;
+  const MX=/^America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana|Guatemala|El_Salvador|Tegucigalpa|Managua|Costa_Rica|Belize)$/;
+  let place='kanpay';
+  if(US.test(tz))place='nyc';else if(CA.test(tz))place='montreal';else if(MX.test(tz))place='meksik';
+  else if(/^Europe\//.test(tz))place='pari';else if(/^Africa\//.test(tz))place='afrik';
+  let fruit='mango';
+  if(l0.startsWith('ht')||tz==='America/Port-au-Prince')fruit='mango';
+  else if(place==='afrik')fruit='kokoye';
+  else if(l0.startsWith('fr'))fruit='seriz';
+  else if(l0.startsWith('es'))fruit=place==='meksik'?'zaboka':'fig';
+  else if(l0.startsWith('en'))fruit='pom';
+  return{place,fruit};
+}
 let prog={coins:0,own:['panye','mango','kanpay'],eq:{basket:'panye',fruit:'mango',place:'kanpay'}},tab='basket';
 function loadProg(d){
   let p=d&&d.prog;
   try{const s=localStorage.getItem('ramase-mango-prog');if(s){const q=JSON.parse(s);if(!p||(q.coins+q.own.length>=p.coins+p.own.length))p=q}}catch(e){}
-  if(p&&Array.isArray(p.own)&&p.eq){prog={coins:Math.max(0,Number(p.coins)||0),own:p.own.map(String),eq:{basket:String(p.eq.basket||'panye'),fruit:String(p.eq.fruit||'mango'),place:String(p.eq.place||'kanpay')}}}
+  const had=!!(p&&Array.isArray(p.own)&&p.eq);
+  if(had){prog={coins:Math.max(0,Number(p.coins)||0),own:p.own.map(String),eq:{basket:String(p.eq.basket||'panye'),fruit:String(p.eq.fruit||'mango'),place:String(p.eq.place||'kanpay')}}}
+  // free gift: your home place and fruit; new players start with them
+  HOME=homeOf();let gave=false;
+  for(const k of ['place','fruit'])if(!prog.own.includes(HOME[k])){prog.own.push(HOME[k]);gave=true;if(!had)prog.eq[k]=HOME[k]}
+  if(gave)saveProg();
 }
 function saveProg(){try{localStorage.setItem('ramase-mango-prog',JSON.stringify(prog))}catch(e){}}
 const coinsEl=$('coins'),walletEl=$('wallet'),listEl=$('shopList');
@@ -680,7 +823,7 @@ function renderShop(){
   listEl.innerHTML=SHOP[tab].map(it=>{
     const own=prog.own.includes(it.id),eq=prog.eq[tab]===it.id,poor=!own&&prog.coins<it.price;
     const label=eq?T('using'):own?T('choose'):poor?T('missing')(it.price-prog.coins):T('buy');
-    return '<button type="button" class="it'+(eq?' eq':'')+'" data-id="'+it.id+'"'+(poor?' disabled':'')+'><canvas width="144" height="144"></canvas><span>'+T('items')[it.id]+'</span><span class="pr">'+(own?(eq?'✓':T('yours')):it.price+' '+T('unit'))+'</span><span class="lb">'+label+'</span></button>';
+    return '<button type="button" class="it'+(eq?' eq':'')+'" data-id="'+it.id+'"'+(poor?' disabled':'')+'><canvas width="144" height="144"></canvas><span>'+T('items')[it.id]+(HOME[tab]===it.id?' 🏠':'')+'</span><span class="pr">'+(own?(eq?'✓':T('yours')):it.price+' '+T('unit'))+'</span><span class="lb">'+label+'</span></button>';
   }).join('');
   listEl.querySelectorAll('.it').forEach(b=>preview(b.querySelector('canvas'),tab,b.dataset.id));
 }
@@ -771,6 +914,7 @@ window.addEventListener('keydown',e=>{
   if(!$('pm').hidden||(e.target.closest&&e.target.closest('input,select,textarea')))return;
   if(e.key==='ArrowLeft'||e.key==='a'){keyDir=-1;e.preventDefault()}
   else if(e.key==='ArrowRight'||e.key==='d'){keyDir=1;e.preventDefault()}
+  else if((e.key==='Escape'||e.key==='p')&&state==='play'){e.preventDefault();pause()}
   else if((e.key===' '||e.key==='Enter')&&state!=='play'&&!(document.activeElement instanceof HTMLButtonElement)){e.preventDefault();act()}
 });
 window.addEventListener('keyup',e=>{if(['ArrowLeft','ArrowRight','a','d'].includes(e.key))keyDir=0});
@@ -780,7 +924,17 @@ const hold=(el,d)=>{
 };
 hold($('kl'),-1);hold($('kr'),1);
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden&&state==='play'){state='paused';musicOff();ovMode='paused';paintOv();ov.hidden=false}
+  if(document.hidden)pause();
+});
+$('pz').addEventListener('click',pause);
+$('quit').addEventListener('click',()=>{if(state==='paused')over()});
+// exit: end any game (coins kept), save, then close the app if the browser allows it
+$('exit').addEventListener('click',()=>{
+  if(state==='play')pause();
+  if(state==='paused')over();
+  saveProg();saveProf();musicOff();
+  state='idle';ovMode='bye';paintOv();ov.hidden=false;$('pz').hidden=true;
+  try{window.close()}catch(e){}
 });
 go.addEventListener('click',act);
 $('share').addEventListener('click',async()=>{
@@ -802,4 +956,3 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.ser
 </script>
 </body>
 </html>
-
