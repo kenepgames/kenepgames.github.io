@@ -1,0 +1,20 @@
+﻿{
+  "name": "Ramase Mango",
+  "short_name": "Ramase Mango",
+  "description": "Ranmase mango, zaboka ak kenèp nan panye a, evite wòch yo, debloke lòt kote an Ayiti.",
+  "lang": "ht",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d3a28",
+  "theme_color": "#0d3a28",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
+

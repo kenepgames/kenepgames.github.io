@@ -1,0 +1,805 @@
+﻿<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d3a28">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Ramase Mango</title>
+<meta name="claude:search" content="Yon ti jwèt arcade kote ou deplase yon panye anba yon pye mango pou ranmase mango k ap tonbe, epi evite wòch yo. Mango lò bay 5 pwen, epi jwèt la vin pi vit pandan ou ap jwe, ak mizik ak efè son. Pwen yo vin kòb pou achte lòt panye, lòt fwi (zaboka, kenèp) ak lòt kote (plaj, mòn lannwit) nan boutik la, epi twa objektif chak jou bay plis kòb. Chak jwè gen yon pwofil ak pseudo, koulè ak estatistik. Apre chak pati, ou ka defye yon zanmi sou WhatsApp ak yon lyen ki gen pwen pou l bat. Disponib an kreyòl, franse (Attrape-Mangue), anglè (Mango Catch) ak panyòl (Atrapa Mangos). Sèn kanpay nan solèy kouche ak mòn vèt. Kalite jwèt catch / falling objects.">
+<style>
+/* VOICE occasion: a bright, warm countryside arcade game
+   IDEA a hand-painted roadside sign + a real mango tree at sunset
+   PICTURE the game board itself: sunset sky, layered green hills, tree canopy dropping mangoes into a woven basket
+   COLOUR deep leaf green ground, mango orange accent, sunset gold, warm off-white ink
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT laptop: board left (max 520px), how-to-play and money notes right; phone: title, board, notes */
+:root{color-scheme:dark;--bg:#0d3a28;--panel:#13493a;--ink:#fff6e4;--soft:#cfe3d2;--mango:#ff9a1f;--gold:#ffd23f;--red:#ff5a4e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding:max(clamp(16px,3vw,40px),env(safe-area-inset-top)) max(4vw,16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(4vw,16px,env(safe-area-inset-left))}
+html{-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+body{-webkit-user-select:none;user-select:none}
+.wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+h1{font:800 clamp(32px,5vw,48px)/1.05 "Baloo 2",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 4px;color:var(--gold)}
+.sub{margin:0 0 16px;color:var(--soft)}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--panel);border-radius:14px 14px 0 0;padding:10px 16px;font-weight:700}
+.hud b{font:800 24px/1 "Baloo 2",sans-serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.lives{font-size:20px;letter-spacing:2px;color:var(--red);white-space:nowrap}
+.game{position:relative;aspect-ratio:3/4;max-height:72svh;width:100%;margin:0 auto;border-radius:0 0 14px 14px;overflow:hidden;touch-action:none;background:#ffb257}
+.game canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:none}
+.ov{position:absolute;inset:auto 16px 22%;background:rgba(13,58,40,.92);border-radius:16px;padding:18px 20px;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.ov[hidden]{display:none}
+.ov h2{font:800 30px/1.05 "Baloo 2",sans-serif;margin:0 0 6px;color:var(--gold)}
+.ov p{margin:0 0 14px;color:var(--soft)}
+button{font:800 18px/1 "Baloo 2",sans-serif;background:var(--mango);color:#3a1a00;border:0;border-radius:12px;min-height:48px;padding:12px 26px;cursor:pointer;box-shadow:0 4px 0 #b85f00}
+button:hover{filter:brightness(1.08)}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #b85f00}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.snd{font-size:20px;min-height:44px;min-width:44px;padding:6px 10px;background:#1d5c48;color:var(--ink);box-shadow:none}
+.snd:active{transform:none;box-shadow:none}
+.hud{flex-wrap:wrap}
+.ovb{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+button.alt{background:#1d5c48;color:var(--ink);box-shadow:0 4px 0 #0a2a1f}
+.wal{margin:0 0 6px;color:var(--soft)}
+.wal b{color:var(--gold);font:800 20px/1 "Baloo 2",sans-serif}
+.tabs{display:flex;gap:6px;margin:10px 0 12px}
+.tab{flex:1;background:#1d5c48;color:var(--ink);box-shadow:none;font-size:16px;min-height:44px;padding:8px}
+.tab:active{transform:none;box-shadow:none}
+.tab[aria-selected=true]{background:var(--gold);color:#3a2a00}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.it{display:flex;flex-direction:column;align-items:center;gap:4px;background:#0f3f30;border:2px solid transparent;border-radius:12px;padding:10px 8px;color:var(--ink);font:700 14px/1.2 Nunito,sans-serif;box-shadow:none;min-height:0;text-align:center}
+.it:active{transform:none;box-shadow:none}
+.it canvas{width:72px;height:72px;border-radius:10px}
+.it.eq{border-color:var(--gold)}
+.it .pr{font:800 15px/1.1 "Baloo 2",sans-serif;color:var(--gold);white-space:nowrap}
+.it .lb{font-size:13px;color:var(--soft)}
+.it:disabled{opacity:.55;cursor:not-allowed;filter:none}
+[hidden]{display:none!important}
+.topr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pbtn{display:inline-flex;align-items:center;gap:8px;background:#13493a;color:var(--ink);border:2px solid #2a6a55;box-shadow:none;font:700 16px/1 Nunito,system-ui,sans-serif;min-height:44px;padding:4px 14px 4px 4px;border-radius:24px;max-width:220px}
+.pbtn:active{transform:none;box-shadow:none}
+.pbtn span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.av{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font:800 18px/1 "Baloo 2",sans-serif;color:#2a1600;background:var(--mango)}
+.modal{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px;background:rgba(4,20,14,.72)}
+.pcard{width:min(420px,100%);background:var(--panel);border-radius:18px;padding:22px 22px 20px;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+.pcard h2{font:800 28px/1.1 "Baloo 2",sans-serif;color:var(--gold);margin:0 0 14px}
+.pcard label,.pcard .lbl{display:block;font-weight:700;margin:0 0 6px}
+.pcard input{width:100%;font:700 18px Nunito,system-ui,sans-serif;min-height:48px;padding:8px 12px;border-radius:10px;border:2px solid #2a6a55;background:#0f3f30;color:var(--ink)}
+.pcard input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.err{color:#ffb3ac;font-size:14px;margin:6px 0 0}
+.pcard .lbl{margin-top:16px}
+.cols{display:flex;gap:10px;flex-wrap:wrap}
+.cols button{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:3px solid transparent;box-shadow:none}
+.cols button[aria-checked=true]{border-color:var(--ink);outline:2px solid var(--bg)}
+.pst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0}
+.pst div{background:#0f3f30;border-radius:10px;padding:10px;text-align:center;font-size:13px;color:var(--soft)}
+.pst b{display:block;font:800 22px/1.1 "Baloo 2",sans-serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.shr{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.wa{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:12px;background:#25d366;color:#06301a;font:800 18px/1 "Baloo 2",sans-serif;text-decoration:none;box-shadow:0 4px 0 #128c4a}
+.wa:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.lang{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft)}
+.lang select{font:700 16px Nunito,system-ui,sans-serif;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid #2a6a55;background:#13493a;color:var(--ink)}
+.lang select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.dh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cd{font-size:13px;color:var(--soft);white-space:nowrap}
+.goals{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:12px}
+.goal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.goal p{margin:0;font-weight:700}
+.goal .rw{color:var(--gold);font:800 15px/1 "Baloo 2",sans-serif;white-space:nowrap}
+.bar{grid-column:1;height:10px;border-radius:6px;background:#0f3f30;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--mango);border-radius:6px;transition:width .3s}
+.goal.ok .bar i{background:var(--gold)}
+.goal .n{font-size:13px;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.claim{grid-column:2;grid-row:1/span 2;font-size:15px;min-height:44px;padding:8px 14px}
+.goal.done{opacity:.6}
+.goal.bonus{border-top:1px solid #2a6a55;padding-top:12px}
+.keys{display:none;gap:10px;margin-top:10px}
+.keys button{flex:1;font-size:24px;padding:10px}
+@media(pointer:coarse){.keys{display:flex}}
+.side h2{font:800 24px/1.1 "Baloo 2",sans-serif;margin:0 0 10px;color:var(--gold)}
+.card{background:var(--panel);border-radius:14px;padding:18px 20px;margin-bottom:18px}
+.legend{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.legend li{display:flex;align-items:center;gap:12px}
+.legend svg{flex:none}
+.money{margin:0;padding-left:1.2em}
+.money li{margin-bottom:8px}
+.note{font-size:14px;color:var(--soft);margin:8px 0 0}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}.game{max-height:none}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+</head>
+<body>
+<main class="band">
+<div class="wrap">
+  <section>
+    <div class="top">
+      <h1 data-i="title">Ramase Mango</h1>
+      <div class="topr">
+      <button type="button" id="pbtn" class="pbtn"><span class="av" id="pav">?</span><span id="pname">Jwè</span></button>
+      <label class="lang"><span data-i="langLabel">Lang</span>
+        <select id="lang">
+          <option value="ht">Kreyòl</option>
+          <option value="fr">Français</option>
+          <option value="en">English</option>
+          <option value="es">Español</option>
+        </select>
+      </label>
+      </div>
+    </div>
+    <p class="sub" data-i="sub">Deplase panye a pou ranmase fwi yo. Pa kite wòch tonbe ladan l!</p>
+    <div class="hud" aria-live="polite">
+      <span><span data-i="pts">Pwen</span> <b id="score">0</b></span>
+      <span class="lives" id="lives" aria-label="3 lavi">♥♥♥</span>
+      <span><span data-i="best">Rekò</span> <b id="best">0</b></span>
+      <span><span data-i="coins">Kòb</span> <b id="coins">0</b></span>
+      <button type="button" id="snd" class="snd" aria-pressed="true" aria-label="Son limen"></button>
+    </div>
+    <div class="game" id="game">
+      <canvas id="cv" data-ia="board" aria-label="Tablo jwèt Ramase Mango"></canvas>
+      <div class="ov" id="ov">
+        <h2 id="ovT">Ou pare?</h2>
+        <p id="ovP">Glise dwèt ou oswa sourit la, oswa sèvi ak flèch ← → sou klavye a.</p>
+        <div class="ovb"><button id="go" type="button">Kòmanse</button><button id="toShop" type="button" class="alt" data-i="shop">Boutik</button><button id="share" type="button" class="alt" data-i="challenge" hidden>Defye yon zanmi</button></div>
+        <div class="shr" id="shr" hidden><a id="wa" class="wa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a><button id="cp" type="button" class="alt" data-i="copy">Kopye lyen an</button></div>
+      </div>
+    </div>
+    <div class="keys">
+      <button type="button" id="kl" data-ia="left" aria-label="Ale agoch">←</button>
+      <button type="button" id="kr" data-ia="right" aria-label="Ale adwat">→</button>
+    </div>
+  </section>
+  <aside class="side">
+    <div class="card" id="daily">
+      <div class="dh"><h2 data-i="daily">Objektif jodi a</h2><span class="cd" id="cd"></span></div>
+      <ul class="goals" id="goals"></ul>
+    </div>
+    <div class="card" id="shop">
+      <h2 data-i="shop">Boutik</h2>
+      <p class="wal"><span data-i="have">Ou gen</span> <b id="wallet">0</b> <span data-i="walletTail">kòb. Chak pwen ou fè nan yon pati vin 1 kòb.</span></p>
+      <div class="tabs" role="tablist" data-ia="cats" aria-label="Kategori boutik">
+        <button type="button" class="tab" role="tab" data-tab="basket" data-i="tabB">Panye</button>
+        <button type="button" class="tab" role="tab" data-tab="fruit" data-i="tabF">Fwi</button>
+        <button type="button" class="tab" role="tab" data-tab="place" data-i="tabP">Kote</button>
+      </div>
+      <div class="shop" id="shopList"></div>
+    </div>
+    <div class="card">
+      <h2 data-i="how">Kijan pou jwe</h2>
+      <ul class="legend">
+        <li><svg width="34" height="34" viewBox="0 0 34 34"><ellipse cx="17" cy="19" rx="11" ry="13" fill="#ff9a1f"/><ellipse cx="13" cy="14" rx="4" ry="6" fill="#ffd36b"/><path d="M17 6 q6-5 11-1 q-6 4-11 1" fill="#3aa34a"/></svg><span data-ih="legF"><b>Fwi</b> (mango, zaboka, kenèp): +1 pwen. Si ou kite youn tonbe atè, ou pèdi yon lavi.</span></li>
+        <li><svg width="34" height="34" viewBox="0 0 34 34"><ellipse cx="17" cy="19" rx="11" ry="13" fill="#ffd23f"/><ellipse cx="13" cy="14" rx="4" ry="6" fill="#fff4b0"/><path d="M27 6 l1.5 3 3 1.5 -3 1.5 -1.5 3 -1.5-3 -3-1.5 3-1.5z" fill="#fff"/></svg><span data-ih="legG"><b>Fwi lò</b>: +5 pwen. Li ra, kidonk pa rate l!</span></li>
+        <li><svg width="34" height="34" viewBox="0 0 34 34"><path d="M6 20 L10 9 L22 6 L30 15 L27 27 L13 29 Z" fill="#7b7f86"/><path d="M10 9 L22 6 L20 14 Z" fill="#a3a7ad"/></svg><span data-ih="legR"><b>Wòch</b>: si l tonbe nan panye a, ou pèdi yon lavi.</span></li>
+      </ul>
+      <p class="note" data-i="note">Plis ou fè pwen, plis jwèt la vin vit, e plis mizik la akselere. Si ou ranmase plizyè fwi youn apre lòt, son an monte. Bouton son an anlè adwat.</p>
+    </div>
+  </aside>
+</div>
+</main>
+<div class="modal" id="pm" hidden role="dialog" aria-modal="true" aria-labelledby="pmT">
+  <form class="pcard" id="pf" novalidate>
+    <h2 id="pmT" data-i="profile">Pwofil ou</h2>
+    <label for="nick" data-i="nick">Pseudo (non jwè w)</label>
+    <input id="nick" maxlength="16" autocomplete="nickname" spellcheck="false">
+    <p class="err" id="perr" hidden data-i="needName"></p>
+    <p class="lbl" data-i="color">Koulè</p>
+    <div class="cols" id="cols" role="radiogroup"></div>
+    <div class="pst" id="pst"></div>
+    <div class="ovb"><button type="submit" data-i="save">Anrejistre</button></div>
+  </form>
+</div>
+<script>
+{
+const cv=document.getElementById('cv'),box=document.getElementById('game');let ctx=cv.getContext('2d');const mainCtx=ctx;
+const $=id=>document.getElementById(id);
+// ---- languages: Kreyòl, Français, English, Español ----
+const L10N={
+ht:{title:'Ramase Mango',langLabel:'Lang',sub:'Deplase panye a pou ranmase fwi yo. Pa kite wòch tonbe ladan l!',pts:'Pwen',best:'Rekò',coins:'Kòb',unit:'kòb',
+  sndOn:'Son limen',sndOff:'Son etenn',board:'Tablo jwèt Ramase Mango',ready:'Ou pare?',help:'Glise dwèt ou oswa sourit la, oswa sèvi ak flèch ← → sou klavye a.',
+  start:'Kòmanse',shop:'Boutik',left:'Ale agoch',right:'Ale adwat',daily:'Objektif jodi a',have:'Ou gen',walletTail:'kòb. Chak pwen ou fè nan yon pati vin 1 kòb.',
+  cats:'Kategori boutik',tabB:'Panye',tabF:'Fwi',tabP:'Kote',how:'Kijan pou jwe',
+  legF:'<b>Fwi</b> (mango, zaboka, kenèp): +1 pwen. Si ou kite youn tonbe atè, ou pèdi yon lavi.',
+  legG:'<b>Fwi lò</b>: +5 pwen. Li ra, kidonk pa rate l!',legR:'<b>Wòch</b>: si l tonbe nan panye a, ou pèdi yon lavi.',
+  note:'Plis ou fè pwen, plis jwèt la vin vit, e plis mizik la akselere. Si ou ranmase plizyè fwi youn apre lòt, son an monte. Bouton son an anlè adwat.',
+  lives:n=>n+' lavi',newRec:'Nouvo rekò!',over:'Jwèt la fini',
+  overMsg:(s,b,r)=>'Ou fè '+s+' pwen, sa ba ou +'+s+' kòb.'+(r?' Bravo!':' Rekò a se '+b+'.'),
+  again:'Jwe ankò',ouch:'Aouch!',fell:'Tonbe!',goalDone:'Objektif fini!',using:'Ou sèvi avè l',choose:'Chwazi l',missing:n=>'Manke '+n+' kòb',buy:'Achte',yours:'Pa w',
+  paused:'Poz',pausedMsg:s=>'Pwen ou: '+s+'.',resume:'Kontinye',cd:(h,m)=>'Nouvo nan '+h+'è '+m+'m',
+  g_fruit:n=>'Ranmase '+n+' fwi',g_best:n=>'Fè '+n+' pwen nan yon sèl pati',g_gold:n=>'Ranmase '+n+' fwi lò',g_games:n=>'Jwe '+n+' pati',g_combo:n=>'Ranmase '+n+' fwi youn dèyè lòt san rate',
+  bonus:'Bonis: fini tout 3 objektif yo',claim:'Pran kòb la',claimBonus:'Pran bonis la',claimed:'✓ Pran',
+  challenge:'Defye yon zanmi',copy:'Kopye lyen an',copied:'Kopye!',chTitle:n=>n?n+' defye w!':'Yon zanmi defye w!',chBanner:n=>'Li fè '+n+' pwen. Èske w ka bat li?',
+  chWin:n=>' Ou bat '+(n||'zanmi w')+'!',chLose:(d,n)=>' Ou manke '+d+' pwen pou bat '+(n||'zanmi w')+'.',
+  profile:'Pwofil ou',nick:'Pseudo (non jwè w)',needName:'Ekri yon pseudo ant 2 ak 16 karaktè.',color:'Koulè',save:'Anrejistre',guest:'Jwè',
+  stG:'Pati jwe',stF:'Fwi ranmase',beat:'Ou bat li!',chText:(s,u)=>'Mwen fè '+s+' pwen nan Ramase Mango 🥭 Ou ka bat mwen? '+u,
+  items:{panye:'Panye pay',drapo:'Panye ble-wouj',kivet:'Kivèt metal',chapo:'Chapo pay',mango:'Mango',zaboka:'Zaboka',kenep:'Kenèp',kanpay:'Kanpay',jakmel:'Plaj Jakmèl',kenskoff:'Kenskoff lannwit'}},
+fr:{title:'Attrape-Mangue',langLabel:'Langue',sub:'Déplace le panier pour attraper les fruits. Ne laisse pas tomber de pierres dedans !',pts:'Points',best:'Record',coins:'Pièces',unit:'pièces',
+  sndOn:'Son activé',sndOff:'Son coupé',board:'Plateau de jeu Attrape-Mangue',ready:'Prêt ?',help:'Glisse le doigt ou la souris, ou utilise les flèches ← → du clavier.',
+  start:'Jouer',shop:'Boutique',left:'Aller à gauche',right:'Aller à droite',daily:'Objectifs du jour',have:'Tu as',walletTail:'pièces. Chaque point marqué dans une partie vaut 1 pièce.',
+  cats:'Catégories de la boutique',tabB:'Paniers',tabF:'Fruits',tabP:'Lieux',how:'Comment jouer',
+  legF:'<b>Fruits</b> (mangue, avocat, quenette) : +1 point. Si tu en laisses tomber un, tu perds une vie.',
+  legG:'<b>Fruit doré</b> : +5 points. Il est rare, ne le rate pas !',legR:'<b>Pierre</b> : si elle tombe dans le panier, tu perds une vie.',
+  note:'Plus tu marques, plus le jeu et la musique accélèrent. Attrape plusieurs fruits d’affilée et le son monte. Le bouton du son est en haut à droite.',
+  lives:n=>n+(n>1?' vies':' vie'),newRec:'Nouveau record !',over:'Partie terminée',
+  overMsg:(s,b,r)=>'Tu as marqué '+s+' points : +'+s+' pièces.'+(r?' Bravo !':' Le record est de '+b+'.'),
+  again:'Rejouer',ouch:'Aïe !',fell:'Raté !',goalDone:'Objectif atteint !',using:'Équipé',choose:'Choisir',missing:n=>'Il manque '+n+' pièces',buy:'Acheter',yours:'À toi',
+  paused:'Pause',pausedMsg:s=>'Ton score : '+s+'.',resume:'Continuer',cd:(h,m)=>'Nouveaux dans '+h+' h '+m,
+  g_fruit:n=>'Attrape '+n+' fruits',g_best:n=>'Marque '+n+' points en une partie',g_gold:n=>'Attrape '+n+' fruits dorés',g_games:n=>'Joue '+n+' parties',g_combo:n=>'Attrape '+n+' fruits d’affilée sans en rater',
+  bonus:'Bonus : termine les 3 objectifs',claim:'Récupérer',claimBonus:'Récupérer le bonus',claimed:'✓ Récupéré',
+  challenge:'Défier un ami',copy:'Copier le lien',copied:'Copié !',chTitle:n=>n?n+' te lance un défi !':'On te lance un défi !',chBanner:n=>'Score à battre : '+n+' points. Peux-tu faire mieux ?',
+  chWin:n=>n?' Tu as battu '+n+' !':' Défi réussi !',chLose:(d,n)=>' Il te manquait '+d+' points pour battre '+(n||'ce score')+'.',
+  profile:'Ton profil',nick:'Pseudo',needName:'Écris un pseudo de 2 à 16 caractères.',color:'Couleur',save:'Enregistrer',guest:'Joueur',
+  stG:'Parties jouées',stF:'Fruits attrapés',beat:'Défi battu !',chText:(s,u)=>'J’ai marqué '+s+' points à Attrape-Mangue 🥭 Tu peux me battre ? '+u,
+  items:{panye:'Panier en paille',drapo:'Panier bleu et rouge',kivet:'Bassine en métal',chapo:'Chapeau de paille',mango:'Mangue',zaboka:'Avocat',kenep:'Quenette',kanpay:'Campagne',jakmel:'Plage de Jacmel',kenskoff:'Kenskoff la nuit'}},
+en:{title:'Mango Catch',langLabel:'Language',sub:'Move the basket to catch the fruit. Don’t let any rocks fall in!',pts:'Score',best:'Best',coins:'Coins',unit:'coins',
+  sndOn:'Sound on',sndOff:'Sound off',board:'Mango Catch game board',ready:'Ready?',help:'Slide your finger or mouse, or use the ← → arrow keys.',
+  start:'Play',shop:'Shop',left:'Move left',right:'Move right',daily:'Today’s goals',have:'You have',walletTail:'coins. Every point you score in a game earns 1 coin.',
+  cats:'Shop categories',tabB:'Baskets',tabF:'Fruit',tabP:'Places',how:'How to play',
+  legF:'<b>Fruit</b> (mango, avocado, genip): +1 point. Let one hit the ground and you lose a life.',
+  legG:'<b>Golden fruit</b>: +5 points. It’s rare, so don’t miss it!',legR:'<b>Rock</b>: if it lands in your basket, you lose a life.',
+  note:'The more you score, the faster the game and the music get. Catch several fruits in a row and the sound climbs. The sound button is at the top right.',
+  lives:n=>n+(n===1?' life':' lives'),newRec:'New record!',over:'Game over',
+  overMsg:(s,b,r)=>'You scored '+s+' points: +'+s+' coins.'+(r?' Well done!':' Your best is '+b+'.'),
+  again:'Play again',ouch:'Ouch!',fell:'Dropped!',goalDone:'Goal complete!',using:'Equipped',choose:'Use',missing:n=>'Need '+n+' more',buy:'Buy',yours:'Owned',
+  paused:'Paused',pausedMsg:s=>'Your score: '+s+'.',resume:'Resume',cd:(h,m)=>'New in '+h+'h '+m+'m',
+  g_fruit:n=>'Catch '+n+' fruits',g_best:n=>'Score '+n+' points in one game',g_gold:n=>'Catch '+n+' golden fruits',g_games:n=>'Play '+n+' games',g_combo:n=>'Catch '+n+' fruits in a row without missing',
+  bonus:'Bonus: finish all 3 goals',claim:'Claim',claimBonus:'Claim bonus',claimed:'✓ Claimed',
+  challenge:'Challenge a friend',copy:'Copy link',copied:'Copied!',chTitle:n=>n?n+' challenged you!':'You’ve been challenged!',chBanner:n=>'Score to beat: '+n+' points. Can you do better?',
+  chWin:n=>' You beat '+(n||'your friend')+'!',chLose:(d,n)=>' You were '+d+' points short of beating '+(n||'your friend')+'.',
+  profile:'Your profile',nick:'Nickname',needName:'Enter a nickname of 2 to 16 characters.',color:'Colour',save:'Save',guest:'Player',
+  stG:'Games played',stF:'Fruit caught',beat:'Challenge beaten!',chText:(s,u)=>'I scored '+s+' in Mango Catch 🥭 Can you beat me? '+u,
+  items:{panye:'Straw basket',drapo:'Blue and red basket',kivet:'Metal bowl',chapo:'Straw hat',mango:'Mango',zaboka:'Avocado',kenep:'Genip',kanpay:'Countryside',jakmel:'Jacmel beach',kenskoff:'Kenskoff at night'}},
+es:{title:'Atrapa Mangos',langLabel:'Idioma',sub:'Mueve la canasta para atrapar la fruta. ¡No dejes que caigan piedras dentro!',pts:'Puntos',best:'Récord',coins:'Monedas',unit:'monedas',
+  sndOn:'Sonido activado',sndOff:'Sonido desactivado',board:'Tablero de Atrapa Mangos',ready:'¿Listo?',help:'Desliza el dedo o el ratón, o usa las flechas ← → del teclado.',
+  start:'Jugar',shop:'Tienda',left:'Mover a la izquierda',right:'Mover a la derecha',daily:'Objetivos de hoy',have:'Tienes',walletTail:'monedas. Cada punto que haces en una partida te da 1 moneda.',
+  cats:'Categorías de la tienda',tabB:'Canastas',tabF:'Frutas',tabP:'Lugares',how:'Cómo jugar',
+  legF:'<b>Frutas</b> (mango, aguacate, mamoncillo): +1 punto. Si dejas caer una, pierdes una vida.',
+  legG:'<b>Fruta dorada</b>: +5 puntos. Es rara, ¡no la dejes escapar!',legR:'<b>Piedra</b>: si cae en la canasta, pierdes una vida.',
+  note:'Cuantos más puntos hagas, más rápido van el juego y la música. Atrapa varias frutas seguidas y el sonido sube. El botón de sonido está arriba a la derecha.',
+  lives:n=>n+(n===1?' vida':' vidas'),newRec:'¡Nuevo récord!',over:'Fin del juego',
+  overMsg:(s,b,r)=>'Hiciste '+s+' puntos: +'+s+' monedas.'+(r?' ¡Bravo!':' Tu récord es '+b+'.'),
+  again:'Jugar otra vez',ouch:'¡Ay!',fell:'¡Se cayó!',goalDone:'¡Objetivo cumplido!',using:'Equipado',choose:'Usar',missing:n=>'Faltan '+n+' monedas',buy:'Comprar',yours:'Tuyo',
+  paused:'Pausa',pausedMsg:s=>'Tus puntos: '+s+'.',resume:'Continuar',cd:(h,m)=>'Nuevos en '+h+' h '+m+' min',
+  g_fruit:n=>'Atrapa '+n+' frutas',g_best:n=>'Haz '+n+' puntos en una partida',g_gold:n=>'Atrapa '+n+' frutas doradas',g_games:n=>'Juega '+n+' partidas',g_combo:n=>'Atrapa '+n+' frutas seguidas sin fallar',
+  bonus:'Bono: completa los 3 objetivos',claim:'Cobrar',claimBonus:'Cobrar bono',claimed:'✓ Cobrado',
+  challenge:'Reta a un amigo',copy:'Copiar enlace',copied:'¡Copiado!',chTitle:n=>n?'¡'+n+' te reta!':'¡Te han retado!',chBanner:n=>'Puntos a superar: '+n+'. ¿Puedes hacerlo mejor?',
+  chWin:n=>n?' ¡Le ganaste a '+n+'!':' ¡Ganaste el reto!',chLose:(d,n)=>' Te faltaron '+d+' puntos para '+(n?'ganarle a '+n:'ganar el reto')+'.',
+  profile:'Tu perfil',nick:'Apodo',needName:'Escribe un apodo de 2 a 16 caracteres.',color:'Color',save:'Guardar',guest:'Jugador',
+  stG:'Partidas jugadas',stF:'Frutas atrapadas',beat:'¡Reto superado!',chText:(s,u)=>'Hice '+s+' puntos en Atrapa Mangos 🥭 ¿Me ganas? '+u,
+  items:{panye:'Canasta de paja',drapo:'Canasta azul y roja',kivet:'Palangana de metal',chapo:'Sombrero de paja',mango:'Mango',zaboka:'Aguacate',kenep:'Mamoncillo',kanpay:'Campo',jakmel:'Playa de Jacmel',kenskoff:'Kenskoff de noche'}}
+};
+let lang='ht';
+try{const s=localStorage.getItem('ramase-mango-lang');if(L10N[s])lang=s;else{const n=(navigator.languages||[navigator.language||'']).map(x=>String(x).slice(0,2).toLowerCase()).find(x=>L10N[x]);if(n)lang=n}}catch(e){}
+const T=k=>L10N[lang][k]!==undefined?L10N[lang][k]:L10N.ht[k];
+let ovMode='idle',ovRec=false;
+// ---- challenge a friend: the link carries the score to beat as #defi-NN ----
+const SITE='https://kenepgames.github.io/';// public address of the game
+let target=0,beatShown=false,rival='';
+// the nickname travels in the link as hex, since a link anchor may only hold letters, digits and hyphens
+const toHex=s=>Array.from(new TextEncoder().encode(s)).map(b=>b.toString(16).padStart(2,'0')).join('');
+const fromHex=h=>{try{return new TextDecoder().decode(new Uint8Array(h.match(/../g).map(x=>parseInt(x,16))))}catch(e){return ''}};
+const cleanName=s=>String(s||'').replace(/[<>"'&\u0000-\u001f]/g,'').replace(/\s+/g,' ').trim().slice(0,16);
+{const m=location.hash.match(/^#defi-(\d{1,4})(?:-([0-9a-f]{2,64}))?$/);if(m){target=+m[1];if(m[2])rival=cleanName(fromHex(m[2]))}}
+function shareUrl(){
+  let base=SITE;
+  if(!base){base=location.origin+location.pathname}
+  return base+'#defi-'+score+(prof.name?'-'+toHex(prof.name):'');
+}
+// ---- player profile: nickname, colour and stats, kept on this device ----
+const PCOLS=['#ff9a1f','#e2462a','#3aa34a','#2b6fe0','#9b4dca','#ffd23f'];
+let prof={name:'',color:0,games:0,fruits:0},pendingStart=false;
+function loadProf(d){
+  let p=d&&d.prof;
+  try{const s=localStorage.getItem('ramase-mango-profile');if(s)p=JSON.parse(s)}catch(e){}
+  if(p)prof={name:cleanName(p.name),color:Math.min(PCOLS.length-1,Math.max(0,p.color|0)),games:Math.max(0,p.games|0),fruits:Math.max(0,p.fruits|0)};
+}
+function saveProf(){try{localStorage.setItem('ramase-mango-profile',JSON.stringify(prof))}catch(e){}}
+function paintProf(){
+  $('pname').textContent=prof.name||T('guest');
+  $('pav').textContent=(prof.name||'?').charAt(0).toUpperCase();
+  $('pav').style.background=PCOLS[prof.color];
+  $('pbtn').setAttribute('aria-label',T('profile')+': '+(prof.name||T('guest')));
+}
+let pickCol=0;
+function paintCols(){
+  $('cols').innerHTML=PCOLS.map((c,i)=>'<button type="button" role="radio" aria-checked="'+(i===pickCol)+'" aria-label="'+T('color')+' '+(i+1)+'" data-c="'+i+'" style="background:'+c+'"></button>').join('');
+}
+function openProf(){
+  pickCol=prof.color;$('nick').value=prof.name;$('perr').hidden=true;paintCols();
+  $('pst').innerHTML='<div><b>'+prof.games+'</b>'+T('stG')+'</div><div><b>'+prof.fruits+'</b>'+T('stF')+'</div><div><b>'+best+'</b>'+T('best')+'</div>';
+  $('pm').hidden=false;setTimeout(()=>$('nick').focus(),30);
+}
+function closeProf(){$('pm').hidden=true;$('pbtn').focus({preventScroll:true})}
+$('cols').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;pickCol=+b.dataset.c;paintCols()});
+$('pf').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=cleanName($('nick').value);
+  if(n.length<2){$('perr').hidden=false;$('nick').focus();return}
+  prof.name=n;prof.color=pickCol;saveProf();paintProf();$('pm').hidden=true;
+  if(pendingStart){pendingStart=false;act()}
+});
+$('pbtn').addEventListener('click',openProf);
+$('pm').addEventListener('keydown',e=>{if(e.key==='Escape'&&prof.name){e.stopPropagation();closeProf()}});
+$('pm').addEventListener('click',e=>{if(e.target.id==='pm'&&prof.name)closeProf()});
+function paintOv(){
+  $('share').hidden=ovMode!=='over'||score<1;
+  if(ovMode!=='over')$('shr').hidden=true;
+  if(ovMode==='idle'){
+    ovT.textContent=target?T('chTitle')(rival):T('ready');ovP.textContent=target?T('chBanner')(target):T('help');go.textContent=T('start')}
+  else if(ovMode==='over'){
+    ovT.textContent=ovRec?T('newRec'):T('over');
+    ovP.textContent=T('overMsg')(score,best,ovRec)+(target?(score>target?T('chWin')(rival):T('chLose')(target-score+1,rival)):'');
+    go.textContent=T('again')}
+  else if(ovMode==='paused'){ovT.textContent=T('paused');ovP.textContent=T('pausedMsg')(score);go.textContent=T('resume')}
+}
+function applyLang(){
+  document.documentElement.lang=lang;$('lang').value=lang;document.title=T('title');
+  document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=T(e.dataset.i)});
+  document.querySelectorAll('[data-ih]').forEach(e=>{e.innerHTML=T(e.dataset.ih)});
+  document.querySelectorAll('[data-ia]').forEach(e=>{e.setAttribute('aria-label',T(e.dataset.ia))});
+}
+function setLang(l){
+  if(!L10N[l])return;lang=l;try{localStorage.setItem('ramase-mango-lang',l)}catch(e){}
+  applyLang();paintOv();paintSnd();setLives();renderShop();renderGoals();tick();paintProf();
+}
+const ov=$('ov'),ovT=$('ovT'),ovP=$('ovP'),go=$('go'),scEl=$('score'),bestEl=$('best'),livesEl=$('lives');
+let W=0,H=0,DPR=1;
+let state='idle',score=0,lives=3,best=0,items=[],pops=[],bx=0,tx=0,spawnT=0,keyDir=0,last=0,t=0,hills=[];
+// ---- sound: all synthesized with Web Audio, no files ----
+let ac=null,muted=false,musicTimer=0,nextBeat=0,step=0;
+try{muted=localStorage.getItem('ramase-mango-mute')==='1'}catch(e){}
+function audio(){
+  if(muted)return null;
+  if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}
+  if(ac.state==='suspended')ac.resume().catch(()=>{});
+  return ac;
+}
+function tone(f1,f2,dur,type,vol,delay,at){
+  const a=audio();if(!a)return;
+  const t0=at!==undefined?at:a.currentTime+(delay||0);
+  const o=a.createOscillator(),g=a.createGain();
+  o.type=type;o.frequency.setValueAtTime(f1,t0);o.frequency.exponentialRampToValueAtTime(f2,t0+dur);
+  g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+.01);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+  o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+dur+.03);
+}
+let noiseBuf=null;
+function noise(dur,vol,freq,at){
+  const a=audio();if(!a)return;
+  if(!noiseBuf){noiseBuf=a.createBuffer(1,a.sampleRate*.5,a.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  const t0=at!==undefined?at:a.currentTime;
+  const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();
+  s.buffer=noiseBuf;f.type=freq>2000?'highpass':'lowpass';f.frequency.value=freq;
+  g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+  s.connect(f);f.connect(g);g.connect(a.destination);s.start(t0);s.stop(t0+dur+.03);
+}
+const sfx={
+  start:()=>[523,659,784].forEach((f,i)=>tone(f,f,.12,'triangle',.18,i*.09)),
+  catch:()=>{const k=Math.pow(2,Math.min(combo,12)/12);tone(523*k,1046*k,.1,'triangle',.22);tone(1046*k,1568*k,.08,'sine',.08,.05)},
+  gold:()=>[784,988,1175,1568].forEach((f,i)=>tone(f,f*1.01,.14,'square',.07,i*.06)),
+  rock:()=>{noise(.25,.5,500);tone(170,55,.28,'sawtooth',.14)},
+  miss:()=>tone(420,170,.32,'sine',.22),
+  over:()=>[523,440,349,262].forEach((f,i)=>tone(f,f*.98,.24,'triangle',.2,i*.17)),
+  record:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,f,.16,'square',.08,i*.1))
+};
+// island groove while playing: 4 bars of C - Am - F - G, 8 steps (eighth notes) per bar
+let combo=0;
+const CH=[[262,330,392],[220,262,330],[175,220,262],[196,247,294]];
+const ROOT=[131,110,87,98];
+const BASSP=[1,0,1.5,1,0,1,1.5,0];
+const MEL=[659,0,784,659,587,523,0,587, 523,0,440,523,0,659,587,0, 523,0,440,392,440,523,0,0, 587,659,0,784,0,659,587,0];
+function music(){
+  const a=audio();if(!a)return;
+  const spb=60/(116+Math.min(30,score*.5))/2;
+  while(nextBeat<a.currentTime+.25){
+    const s=step%32,bar=Math.floor(s/8),b=s%8,T=nextBeat;
+    // drums
+    if(b%2===0)tone(150,45,.16,'sine',.32,0,T);
+    if(b===2||b===6)noise(.09,.16,2500,T);
+    noise(.04,b%2?.05:.08,7000,T);
+    // bass
+    const m=BASSP[b];if(m)tone(ROOT[bar]*m,ROOT[bar]*m*.99,spb*.85,'triangle',.16,0,T);
+    // guitar stabs on the off-beats
+    if(b%2)CH[bar].forEach(f=>tone(f*2,f*2,.09,'square',.025,0,T));
+    // melody, kicks in after the first loop
+    const f=MEL[s];if(f&&step>=32)tone(f,f,spb*.9,'triangle',.07,0,T);
+    nextBeat+=spb;step++;
+  }
+}
+function musicOn(){const a=audio();if(!a||musicTimer)return;nextBeat=a.currentTime+.05;step=0;musicTimer=setInterval(music,80)}
+function musicOff(){clearInterval(musicTimer);musicTimer=0}
+const sndBtn=document.getElementById('snd');
+function paintSnd(){
+  sndBtn.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>'+(muted?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 5.5a9 9 0 0 1 0 13"/>')+'</svg>';
+  sndBtn.setAttribute('aria-pressed',String(!muted));sndBtn.setAttribute('aria-label',muted?T('sndOff'):T('sndOn'));
+}
+sndBtn.addEventListener('click',()=>{
+  muted=!muted;try{localStorage.setItem('ramase-mango-mute',muted?'1':'0')}catch(e){}
+  if(muted){musicOff();if(ac)ac.suspend().catch(()=>{})}else{audio();sfx.catch();if(state==='play')musicOn()}
+  paintSnd();
+});
+paintSnd();
+
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+
+function loadBest(d){
+  let v=Number(d&&d.best)||0;
+  try{v=Math.max(v,Number(localStorage.getItem('ramase-mango-best'))||0)}catch(e){}
+  best=v;bestEl.textContent=best;
+}
+function saveBest(){try{localStorage.setItem('ramase-mango-best',String(best))}catch(e){}}
+
+function resize(){
+  const r=box.getBoundingClientRect();DPR=Math.min(2,window.devicePixelRatio||1);
+  const oldW=W;W=r.width;H=r.height;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  if(oldW){bx=bx/oldW*W;tx=tx/oldW*W;items.forEach(i=>i.x=i.x/oldW*W)}else{bx=tx=W/2}
+  seed=7;hills=[0,1,2].map(k=>Array.from({length:7},(_,j)=>({x:j/6,y:.55+k*.08+rnd()*.06})));
+  if(state==='idle')poseScene();else if(state!=='play')draw();
+}
+const ro=new ResizeObserver(resize);ro.observe(box);
+
+const R=()=>Math.max(14,Math.min(26,W*.045));
+const BW=()=>Math.max(80,Math.min(130,W*.26));
+const BY=()=>H*.86;
+
+function spawn(){
+  const p=rnd(),rockP=.2+Math.min(.15,score*.004);
+  const type=p<rockP?'rock':p<rockP+.06?'gold':'mango';
+  const r=R()*(type==='rock'?.9:1);
+  const shape=Array.from({length:7},(_,k)=>.75+rnd()*.3);
+  items.push({x:r+rnd()*(W-2*r),y:H*.12,vy:H*(.32+Math.min(.75,score*.012))*(.9+rnd()*.25),r,type,rot:rnd()*6,spin:(rnd()-.5)*2,shape});
+}
+
+function setLives(){livesEl.textContent='♥'.repeat(lives)+'♡'.repeat(3-lives);livesEl.setAttribute('aria-label',T('lives')(lives))}
+
+function start(){
+  checkDay();beatShown=false;$('shr').hidden=true;$('share').hidden=true;score=0;lives=3;items=[];pops=[];spawnT=0;bx=tx=W/2;state='play';
+  combo=0;sfx.start();musicOff();musicOn();
+  scEl.textContent=0;setLives();ov.hidden=true;last=performance.now();requestAnimationFrame(loop);
+}
+function act(){
+  if(state!=='paused'&&!prof.name){pendingStart=true;openProf();return}
+  if(state==='paused'){state='play';musicOn();ov.hidden=true;last=performance.now();requestAnimationFrame(loop)}
+  else start();
+}
+function over(){
+  state='over';musicOff();
+  const rec=score>best;
+  setTimeout(rec?sfx.record:sfx.over,250);
+  if(rec){best=score;bestEl.textContent=best;saveBest()}
+  prog.coins+=score;saveProg();renderShop();track('games',1);prof.games++;saveProf();
+  ovMode='over';ovRec=rec;paintOv();ov.hidden=false;go.focus({preventScroll:true});
+}
+
+function loop(now){
+  if(state!=='play')return;
+  const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
+  if(keyDir)tx=Math.max(0,Math.min(W,tx+keyDir*W*1.2*dt));
+  bx+=(tx-bx)*Math.min(1,dt*14);
+  const bw=BW(),by=BY();bx=Math.max(bw/2,Math.min(W-bw/2,bx));
+  spawnT-=dt;
+  if(spawnT<=0){spawn();spawnT=Math.max(.38,1.05-score*.015)}
+  for(const it of items){
+    it.y+=it.vy*dt;it.rot+=it.spin*dt;
+    if(!it.done&&it.y>=by-it.r*.4&&it.y<=by+it.r&&Math.abs(it.x-bx)<bw/2+it.r*.2){
+      it.done=true;
+      if(it.type==='rock'){lives--;combo=0;sfx.rock();pops.push({x:it.x,y:by-20,txt:T('ouch'),c:'#ff5a4e',a:1});setLives()}
+      else{const g=it.type==='gold'?5:1;score+=g;combo++;g>1?sfx.gold():sfx.catch();scEl.textContent=score;
+        if(target&&!beatShown&&score>target){beatShown=true;pops.push({x:W/2,y:H*.32,txt:T('beat'),c:'#25d366',a:1.8});setTimeout(sfx.record,150)}
+        prof.fruits++;track('fruit',1);if(g>1)track('gold',1);track('combo',combo,true);track('best',score,true);pops.push({x:it.x,y:by-20,txt:'+'+g,c:g>1?'#ffd23f':'#fff6e4',a:1})}
+    }
+    if(!it.done&&it.y>H+it.r){
+      it.done=true;
+      if(it.type!=='rock'){lives--;combo=0;sfx.miss();setLives();pops.push({x:it.x,y:H-40,txt:T('fell'),c:'#ff5a4e',a:1})}
+    }
+  }
+  items=items.filter(i=>!i.done);
+  pops.forEach(p=>{p.y-=50*dt;p.a-=dt*1.2});pops=pops.filter(p=>p.a>0);
+  draw();
+  if(lives<=0){over();return}
+  requestAnimationFrame(loop);
+}
+
+// ---- places (backgrounds) ----
+const PLACES={
+  kanpay:{sky:['#ff6a3d','#ffd27a'],sun:['rgba(255,244,200,.35)','#fff1c2',.72,.5],hills:['#5fae55','#3d8f45','#2a7038'],ground:['#9a6a34','#6e4520'],grass:'#4f9e47',leaf:['#1e5a2c','#2e7a3a','#3f9a46','#58b257']},
+  jakmel:{sky:['#2fa8e0','#c4eef7'],sun:['rgba(255,250,210,.45)','#fff7c4',.25,.24],sea:true,ground:['#f3d38e','#d9ac5c'],grass:'#e9c37a',leaf:['#1f6a33','#2f8a42','#45a84f','#6cc35f']},
+  kenskoff:{sky:['#0b1736','#3b2f6e'],moon:true,sun:['rgba(220,230,255,.18)','#f4f1dc',.74,.24],hills:['#2c4f63','#1f3b4f','#152a3a'],ground:['#3b2c1f','#24190f'],grass:'#2f5a3a',leaf:['#0f2f1d','#174428','#225a33','#2f6e3e']}
+};
+function place(){return PLACES[prog.eq.place]||PLACES.kanpay}
+function drawBg(){
+  const P=place();
+  let g=ctx.createLinearGradient(0,0,0,H*.75);g.addColorStop(0,P.sky[0]);g.addColorStop(1,P.sky[1]);
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  if(P.moon){
+    let s2=11;const r2=()=>(s2=s2*16807%2147483647)/2147483647;
+    for(let i=0;i<60;i++){const x=r2()*W,y=r2()*H*.6,s=r2()*1.6+.4;ctx.fillStyle='rgba(255,255,255,'+(.4+r2()*.6)+')';ctx.fillRect(x,y,s,s)}
+  }
+  const[sx,sy]=[P.sun[2],P.sun[3]];
+  ctx.fillStyle=P.sun[0];ctx.beginPath();ctx.arc(W*sx,H*sy,W*.2,0,7);ctx.fill();
+  ctx.save();
+  if(P.moon){ctx.beginPath();ctx.rect(0,0,W,H);ctx.arc(W*sx+W*.05,H*sy-W*.03,W*.1,0,7);ctx.clip('evenodd')}
+  ctx.fillStyle=P.sun[1];ctx.beginPath();ctx.arc(W*sx,H*sy,W*.11,0,7);ctx.fill();
+  ctx.restore();
+  if(P.sea){
+    g=ctx.createLinearGradient(0,H*.58,0,H*.9);g.addColorStop(0,'#1a7fc0');g.addColorStop(1,'#3cc4d8');
+    ctx.fillStyle=g;ctx.fillRect(0,H*.58,W,H*.33);
+    ctx.strokeStyle='rgba(255,255,255,.45)';ctx.lineWidth=2;
+    for(let r=0;r<5;r++){const y=H*(.62+r*.06),o=(t*20+r*37)%60;ctx.beginPath();for(let x=-60+o;x<W;x+=60){ctx.moveTo(x,y);ctx.quadraticCurveTo(x+15,y-5,x+30,y)}ctx.stroke()}
+    palm(W*.08,H*.9,H*.42,1);palm(W*.94,H*.9,H*.36,-1);
+  }else{
+    P.hills.forEach((c,k)=>{const h=hills[k];
+      ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(0,H);ctx.lineTo(0,h[0].y*H);
+      for(let j=1;j<h.length;j++){const a=h[j-1],b=h[j];ctx.quadraticCurveTo((a.x+b.x)/2*W,Math.min(a.y,b.y)*H-H*(P.moon?.1:.05),b.x*W,b.y*H)}
+      ctx.lineTo(W,H);ctx.fill();
+    });
+  }
+  g=ctx.createLinearGradient(0,H*.88,0,H);g.addColorStop(0,P.ground[0]);g.addColorStop(1,P.ground[1]);
+  ctx.fillStyle=g;ctx.fillRect(0,H*.9,W,H*.1);
+  ctx.fillStyle=P.grass;ctx.fillRect(0,H*.895,W,H*.012);
+}
+function palm(x,y,h,d){
+  ctx.strokeStyle='#7a5530';ctx.lineWidth=Math.max(5,W*.022);ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+d*h*.25,y-h*.5,x+d*h*.12,y-h);ctx.stroke();
+  const tx2=x+d*h*.12,ty=y-h;ctx.fillStyle='#2f8a42';
+  for(let i=0;i<6;i++){const a=-Math.PI/2+(i-2.5)*.55;ctx.save();ctx.translate(tx2,ty);ctx.rotate(a);ctx.beginPath();ctx.ellipse(h*.16,0,h*.17,h*.035,.25,0,7);ctx.fill();ctx.restore()}
+}
+
+function draw(){
+  if(!W)return;
+  drawBg();
+  // tree canopy
+  drawCanopy();
+  // items
+  for(const it of items)drawItem(it);
+  // basket
+  drawBasket(bx,BY(),BW());
+  // pops
+  ctx.textAlign='center';ctx.font='800 '+Math.round(R()*1.2)+'px "Baloo 2",sans-serif';
+  for(const p of pops){ctx.globalAlpha=Math.max(0,p.a);ctx.lineWidth=4;ctx.strokeStyle='rgba(60,20,0,.6)';ctx.strokeText(p.txt,p.x,p.y);ctx.fillStyle=p.c;ctx.fillText(p.txt,p.x,p.y)}
+  ctx.globalAlpha=1;
+}
+
+function drawCanopy(){
+  const n=Math.ceil(W/70)+2,L=place().leaf;
+  ctx.fillStyle=L[0];ctx.fillRect(0,0,W,H*.07);
+  for(let i=0;i<n;i++){
+    const x=i*W/(n-1),y=H*(.06+((i*37)%5)*.008),r=W/(n-1)*.8;
+    ctx.fillStyle=L[0];ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
+    ctx.fillStyle=L[1];ctx.beginPath();ctx.arc(x-r*.2,y-r*.15,r*.7,0,7);ctx.fill();
+  }
+  for(let i=0;i<n*2;i++){
+    const x=(i*53%97)/97*W,y=H*.06+(i*29%11)/11*H*.06;
+    ctx.save();ctx.translate(x,y);ctx.rotate(((i*41)%10)/10*3-1.5);
+    ctx.fillStyle=i%3?L[2]:L[3];ctx.beginPath();ctx.ellipse(0,0,R()*1.1,R()*.38,0,0,7);ctx.fill();ctx.restore();
+  }
+}
+
+function drawItem(it){
+  const r=it.r;ctx.save();ctx.translate(it.x,it.y);ctx.rotate(it.rot*.3);
+  // shadow
+  if(it.type==='rock'){
+    ctx.fillStyle='#6d7178';ctx.beginPath();
+    it.shape.forEach((s,k)=>{const a=k/7*Math.PI*2;const px=Math.cos(a)*r*s,py=Math.sin(a)*r*s;k?ctx.lineTo(px,py):ctx.moveTo(px,py)});
+    ctx.closePath();ctx.fill();
+    ctx.fillStyle='#9ca1a8';ctx.beginPath();ctx.moveTo(-r*.5,-r*.3);ctx.lineTo(r*.2,-r*.7);ctx.lineTo(r*.1,-r*.1);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#4f535a';ctx.beginPath();ctx.ellipse(r*.25,r*.35,r*.35,r*.15,0,0,7);ctx.fill();
+  }else{
+    const gold=it.type==='gold',f=it.fruit||prog.eq.fruit;
+    const grad=(cols)=>{const g=ctx.createRadialGradient(-r*.35,-r*.4,r*.1,0,0,r*1.2);cols.forEach((c,i)=>g.addColorStop(i/(cols.length-1),c));return g};
+    const GOLD=['#fff6b8','#ffd23f','#d99a00'];
+    if(f==='zaboka'){
+      ctx.fillStyle=grad(gold?GOLD:['#b9e06a','#4f8f2a','#22471a']);
+      ctx.beginPath();ctx.ellipse(0,r*.25,r*.85,r*.8,0,0,7);ctx.ellipse(0,-r*.45,r*.5,r*.55,0,0,7);ctx.fill();
+      if(!gold){ctx.fillStyle='rgba(255,255,255,.18)';ctx.beginPath();ctx.ellipse(-r*.35,-r*.1,r*.15,r*.35,.3,0,7);ctx.fill()}
+      ctx.strokeStyle='#5a3a12';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-r*.95);ctx.lineTo(r*.1,-r*1.2);ctx.stroke();
+    }else if(f==='kenep'){
+      const pts=[[-.38,.25],[.38,.25],[0,-.2],[0,.6]];
+      ctx.strokeStyle='#6b4a1e';ctx.lineWidth=2;ctx.beginPath();pts.forEach(p=>{ctx.moveTo(0,-r*1.15);ctx.lineTo(p[0]*r,p[1]*r)});ctx.stroke();
+      pts.forEach(p=>{ctx.save();ctx.translate(p[0]*r,p[1]*r);ctx.fillStyle=grad(gold?GOLD:['#d6ef8a','#7fb236','#3e6a17']);ctx.beginPath();ctx.arc(0,0,r*.42,0,7);ctx.fill();ctx.restore()});
+      ctx.fillStyle='#3aa34a';ctx.beginPath();ctx.ellipse(r*.35,-r*1.15,r*.4,r*.14,-.4,0,7);ctx.fill();
+    }else{
+      ctx.fillStyle=grad(gold?GOLD:['#ffe07a','#ff9a1f','#e2462a']);ctx.beginPath();ctx.ellipse(0,0,r*.82,r,.35,0,7);ctx.fill();
+      if(!gold){ctx.fillStyle='rgba(120,170,60,.55)';ctx.beginPath();ctx.ellipse(-r*.15,-r*.75,r*.35,r*.2,.35,0,7);ctx.fill()}
+      ctx.strokeStyle='#5a3a12';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(r*.25,-r*.9);ctx.lineTo(r*.35,-r*1.2);ctx.stroke();
+      ctx.fillStyle='#3aa34a';ctx.beginPath();ctx.ellipse(r*.7,-r*1.15,r*.45,r*.16,-.4,0,7);ctx.fill();
+    }
+    if(gold){
+      ctx.fillStyle='#fff';const s=r*.35+Math.sin(t*8)*r*.08;
+      ctx.beginPath();ctx.moveTo(-r,-r*.9-s);ctx.lineTo(-r+s*.25,-r*.9-s*.25);ctx.lineTo(-r+s,-r*.9);ctx.lineTo(-r+s*.25,-r*.9+s*.25);ctx.lineTo(-r,-r*.9+s);ctx.lineTo(-r-s*.25,-r*.9+s*.25);ctx.lineTo(-r-s,-r*.9);ctx.lineTo(-r-s*.25,-r*.9-s*.25);ctx.closePath();ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
+function drawBasket(x,y,w,kind,gy){
+  kind=kind||prog.eq.basket;const h=w*.42;
+  ctx.fillStyle='rgba(30,15,5,.3)';ctx.beginPath();ctx.ellipse(x,gy!==undefined?gy:H*.905,w*.5,h*.14,0,0,7);ctx.fill();
+  if(kind==='kivet'){
+    const g=ctx.createLinearGradient(x-w/2,0,x+w/2,0);g.addColorStop(0,'#7d8790');g.addColorStop(.35,'#eef2f5');g.addColorStop(.6,'#aeb8c1');g.addColorStop(1,'#5f6871');
+    ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x-w/2,y);ctx.bezierCurveTo(x-w/2,y+h*1.3,x+w/2,y+h*1.3,x+w/2,y);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#d5dde3';ctx.beginPath();ctx.ellipse(x,y,w/2,h*.16,0,0,7);ctx.fill();
+    ctx.fillStyle='#4a525a';ctx.beginPath();ctx.ellipse(x,y,w*.45,h*.1,0,0,7);ctx.fill();
+    return;
+  }
+  if(kind==='chapo'){
+    ctx.fillStyle='#c99a45';ctx.beginPath();ctx.ellipse(x,y,w*.62,h*.22,0,0,7);ctx.fill();
+    ctx.save();ctx.beginPath();ctx.moveTo(x-w*.36,y);ctx.bezierCurveTo(x-w*.36,y+h*1.25,x+w*.36,y+h*1.25,x+w*.36,y);ctx.closePath();
+    const g=ctx.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'#f0cd7a');g.addColorStop(1,'#b88a3a');ctx.fillStyle=g;ctx.fill();ctx.clip();
+    ctx.fillStyle='#d4243b';ctx.fillRect(x-w/2,y+h*.12,w,h*.18);
+    ctx.strokeStyle='rgba(120,80,20,.45)';ctx.lineWidth=1.5;for(let i=-8;i<=8;i++){ctx.beginPath();ctx.moveTo(x+i*w/18,y);ctx.lineTo(x+i*w/24,y+h*1.2);ctx.stroke()}
+    ctx.restore();
+    ctx.strokeStyle='rgba(120,80,20,.5)';ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(x,y,w*.55,h*.17,0,0,7);ctx.stroke();
+    ctx.fillStyle='#6b4a1a';ctx.beginPath();ctx.ellipse(x,y,w*.34,h*.1,0,0,7);ctx.fill();
+    return;
+  }
+  const blue=kind==='drapo';
+  // handle
+  ctx.strokeStyle=blue?'#14307e':'#7a4a1c';ctx.lineWidth=Math.max(4,w*.05);ctx.beginPath();ctx.ellipse(x,y,w*.42,h*.9,0,Math.PI,0);ctx.stroke();
+  // body
+  ctx.save();ctx.beginPath();ctx.moveTo(x-w/2,y);ctx.lineTo(x+w/2,y);ctx.lineTo(x+w*.38,y+h);ctx.lineTo(x-w*.38,y+h);ctx.closePath();
+  if(blue){ctx.fillStyle='#1d43b5';ctx.fill();ctx.clip();ctx.fillStyle='#d4243b';ctx.fillRect(x-w/2,y+h/2,w,h/2)}
+  else{const g=ctx.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'#d99a4e');g.addColorStop(1,'#9a5f25');ctx.fillStyle=g;ctx.fill();ctx.clip()}
+  ctx.strokeStyle=blue?'rgba(255,255,255,.3)':'rgba(90,50,15,.55)';ctx.lineWidth=2;
+  for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(x-w/2,y+h*i/4);ctx.lineTo(x+w/2,y+h*i/4);ctx.stroke()}
+  for(let i=-6;i<=6;i++){ctx.beginPath();ctx.moveTo(x+i*w/12,y);ctx.lineTo(x+i*w/12*.76,y+h);ctx.stroke()}
+  ctx.restore();
+  ctx.fillStyle=blue?'#2b55cc':'#b8752f';ctx.beginPath();ctx.ellipse(x,y,w/2,h*.16,0,0,7);ctx.fill();
+  ctx.fillStyle=blue?'#0e2160':'#5c3410';ctx.beginPath();ctx.ellipse(x,y,w*.44,h*.1,0,0,7);ctx.fill();
+}
+
+// ---- progression: coins + shop ----
+const SHOP={
+  basket:[{id:'panye',name:'Panye pay',price:0},{id:'drapo',name:'Panye ble-wouj',price:100},{id:'kivet',name:'Kivèt metal',price:200},{id:'chapo',name:'Chapo pay',price:350}],
+  fruit:[{id:'mango',name:'Mango',price:0},{id:'zaboka',name:'Zaboka',price:120},{id:'kenep',name:'Kenèp',price:250}],
+  place:[{id:'kanpay',name:'Kanpay',price:0},{id:'jakmel',name:'Plaj Jakmèl',price:200},{id:'kenskoff',name:'Kenskoff lannwit',price:400}]
+};
+let prog={coins:0,own:['panye','mango','kanpay'],eq:{basket:'panye',fruit:'mango',place:'kanpay'}},tab='basket';
+function loadProg(d){
+  let p=d&&d.prog;
+  try{const s=localStorage.getItem('ramase-mango-prog');if(s){const q=JSON.parse(s);if(!p||(q.coins+q.own.length>=p.coins+p.own.length))p=q}}catch(e){}
+  if(p&&Array.isArray(p.own)&&p.eq){prog={coins:Math.max(0,Number(p.coins)||0),own:p.own.map(String),eq:{basket:String(p.eq.basket||'panye'),fruit:String(p.eq.fruit||'mango'),place:String(p.eq.place||'kanpay')}}}
+}
+function saveProg(){try{localStorage.setItem('ramase-mango-prog',JSON.stringify(prog))}catch(e){}}
+const coinsEl=$('coins'),walletEl=$('wallet'),listEl=$('shopList');
+function preview(c,kind,id){
+  const s=c.width,saved=[ctx,W,H,t];ctx=c.getContext('2d');W=s;H=s;
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,s,s);
+  if(kind==='place'){const e=prog.eq.place;prog.eq.place=id;drawBg();drawCanopy();prog.eq.place=e}
+  else{ctx.fillStyle='#0f3f30';ctx.fillRect(0,0,s,s);
+    if(kind==='fruit')drawItem({x:s/2,y:s*.55,r:s*.26,type:'mango',fruit:id,rot:0});
+    else drawBasket(s/2,s*.42,s*.72,id,s*.86);}
+  [ctx,W,H,t]=saved;
+}
+function renderShop(){
+  coinsEl.textContent=prog.coins;walletEl.textContent=prog.coins;
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));
+  listEl.innerHTML=SHOP[tab].map(it=>{
+    const own=prog.own.includes(it.id),eq=prog.eq[tab]===it.id,poor=!own&&prog.coins<it.price;
+    const label=eq?T('using'):own?T('choose'):poor?T('missing')(it.price-prog.coins):T('buy');
+    return '<button type="button" class="it'+(eq?' eq':'')+'" data-id="'+it.id+'"'+(poor?' disabled':'')+'><canvas width="144" height="144"></canvas><span>'+T('items')[it.id]+'</span><span class="pr">'+(own?(eq?'✓':T('yours')):it.price+' '+T('unit'))+'</span><span class="lb">'+label+'</span></button>';
+  }).join('');
+  listEl.querySelectorAll('.it').forEach(b=>preview(b.querySelector('canvas'),tab,b.dataset.id));
+}
+listEl.addEventListener('click',e=>{
+  const b=e.target.closest('.it');if(!b||b.disabled)return;
+  const it=SHOP[tab].find(i=>i.id===b.dataset.id);if(!it)return;
+  if(!prog.own.includes(it.id)){if(prog.coins<it.price)return;prog.coins-=it.price;prog.own.push(it.id);sfx.record()}
+  else sfx.catch();
+  prog.eq[tab]=it.id;saveProg();renderShop();
+  if(state==='idle')poseScene();else if(state!=='play')draw();
+});
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;renderShop()}));
+// ---- daily goals ----
+const GT={
+  fruit:{txt:n=>T('g_fruit')(n),ns:[30,50,80],rw:[40,60,90]},
+  best:{txt:n=>T('g_best')(n),ns:[20,35,50],rw:[50,80,120]},
+  gold:{txt:n=>T('g_gold')(n),ns:[2,4,6],rw:[40,70,100]},
+  games:{txt:n=>T('g_games')(n),ns:[3,5,7],rw:[30,50,70]},
+  combo:{txt:n=>T('g_combo')(n),ns:[10,15,25],rw:[50,80,120]}
+};
+const BONUS=50;
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function makeDay(date){
+  let s=0;for(const c of date)s=(s*31+c.charCodeAt(0))%2147483647;s=s||1;
+  const r=()=>(s=s*16807%2147483647)/2147483647;
+  const keys=Object.keys(GT);
+  for(let i=keys.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[keys[i],keys[j]]=[keys[j],keys[i]]}
+  return{date,goals:keys.slice(0,3).map(k=>{const l=Math.floor(r()*GT[k].ns.length);return{k,n:GT[k].ns[l],rw:GT[k].rw[l],v:0,claimed:false}}),bonus:false};
+}
+let day=makeDay(today());
+function loadDay(d){
+  let q=d&&d.day;
+  try{const s=localStorage.getItem('ramase-mango-daily');if(s)q=JSON.parse(s)}catch(e){}
+  if(q&&q.date===today()&&Array.isArray(q.goals)&&q.goals.length===3&&q.goals.every(g=>g&&GT[g.k]&&g.n>0))day=q;else day=makeDay(today());
+}
+function saveDay(){try{localStorage.setItem('ramase-mango-daily',JSON.stringify(day))}catch(e){}}
+function checkDay(){if(day.date!==today()){day=makeDay(today());saveDay();renderGoals()}}
+function track(k,val,max){
+  let hit=false;
+  day.goals.forEach(g=>{if(g.k!==k||g.claimed)return;const was=g.v>=g.n;g.v=max?Math.max(g.v,val):g.v+val;if(!was&&g.v>=g.n)hit=true});
+  if(hit){if(state==='play')pops.push({x:W/2,y:H*.4,txt:T('goalDone'),c:'#ffd23f',a:1.6});setTimeout(sfx.record,120)}
+  saveDay();renderGoals();
+}
+const goalsEl=$('goals');
+function renderGoals(){
+  const all=day.goals.every(g=>g.claimed);
+  goalsEl.innerHTML=day.goals.map((g,i)=>{
+    const v=Math.min(g.v,g.n),ok=v>=g.n;
+    return '<li class="goal'+(g.claimed?' done':ok?' ok':'')+'"><p>'+GT[g.k].txt(g.n)+' <span class="rw">+'+g.rw+' '+T('unit')+'</span></p>'+
+      (g.claimed?'<span class="n claim">'+T('claimed')+'</span>':ok?'<button type="button" class="claim" data-g="'+i+'">'+T('claim')+'</button>':'<span class="n claim">'+v+' / '+g.n+'</span>')+
+      '<div class="bar"><i style="width:'+(v/g.n*100)+'%"></i></div></li>';
+  }).join('')+
+  '<li class="goal bonus'+(day.bonus?' done':all?' ok':'')+'"><p>'+T('bonus')+' <span class="rw">+'+BONUS+' '+T('unit')+'</span></p>'+
+  (day.bonus?'<span class="n claim">'+T('claimed')+'</span>':all?'<button type="button" class="claim" data-g="b">'+T('claimBonus')+'</button>':'<span class="n claim">'+day.goals.filter(g=>g.claimed).length+' / 3</span>')+
+  '<div class="bar"><i style="width:'+(day.goals.filter(g=>g.claimed).length/3*100)+'%"></i></div></li>';
+}
+goalsEl.addEventListener('click',e=>{
+  const b=e.target.closest('.claim[data-g]');if(!b)return;
+  if(b.dataset.g==='b'){if(day.bonus||!day.goals.every(g=>g.claimed))return;day.bonus=true;prog.coins+=BONUS}
+  else{const g=day.goals[+b.dataset.g];if(!g||g.claimed||g.v<g.n)return;g.claimed=true;prog.coins+=g.rw}
+  sfx.gold();saveDay();saveProg();renderGoals();renderShop();
+});
+const cdEl=$('cd');
+function tick(){
+  checkDay();
+  const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),s=Math.max(0,(m-n)/1000|0);
+  cdEl.textContent=T('cd')(Math.floor(s/3600),String(Math.floor(s%3600/60)).padStart(2,'0'));
+}
+setInterval(tick,30000);
+
+$('toShop').addEventListener('click',()=>{$('shop').scrollIntoView({behavior:'smooth',block:'start'});listEl.querySelector('.it')?.focus({preventScroll:true})});
+
+function poseScene(){
+  // a vivid moment of play for the start screen
+  const r=R();items=[
+    {x:W*.22,y:H*.3,r,type:'mango',rot:.4,shape:[]},
+    {x:W*.62,y:H*.22,r,type:'gold',rot:-.3,shape:[]},
+    {x:W*.8,y:H*.42,r:r*.9,type:'rock',rot:0,shape:[.9,1,.8,.95,.85,1,.9]},
+    {x:W*.45,y:H*.62,r,type:'mango',rot:1.2,shape:[]}];
+  bx=tx=W*.45;draw();items=[];
+}
+
+// input
+function pointTo(e){const r=cv.getBoundingClientRect();tx=e.clientX-r.left}
+cv.addEventListener('pointermove',pointTo);
+cv.addEventListener('pointerdown',e=>{pointTo(e);try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+window.addEventListener('keydown',e=>{
+  if(!$('pm').hidden||(e.target.closest&&e.target.closest('input,select,textarea')))return;
+  if(e.key==='ArrowLeft'||e.key==='a'){keyDir=-1;e.preventDefault()}
+  else if(e.key==='ArrowRight'||e.key==='d'){keyDir=1;e.preventDefault()}
+  else if((e.key===' '||e.key==='Enter')&&state!=='play'&&!(document.activeElement instanceof HTMLButtonElement)){e.preventDefault();act()}
+});
+window.addEventListener('keyup',e=>{if(['ArrowLeft','ArrowRight','a','d'].includes(e.key))keyDir=0});
+const hold=(el,d)=>{
+  el.addEventListener('pointerdown',e=>{e.preventDefault();keyDir=d});
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,()=>{if(keyDir===d)keyDir=0}));
+};
+hold($('kl'),-1);hold($('kr'),1);
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&state==='play'){state='paused';musicOff();ovMode='paused';paintOv();ov.hidden=false}
+});
+go.addEventListener('click',act);
+$('share').addEventListener('click',async()=>{
+  const txt=T('chText')(score,shareUrl());
+  $('wa').href='https://wa.me/?text='+encodeURIComponent(txt);
+  $('cp').textContent=T('copy');$('shr').hidden=false;
+  if(navigator.share){try{await navigator.share({text:txt})}catch(e){}}
+});
+$('cp').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(T('chText')(score,shareUrl()));$('cp').textContent=T('copied')}catch(e){$('cp').textContent=shareUrl()}
+});
+
+$('lang').addEventListener('change',e=>setLang(e.target.value));
+function boot(d){loadBest(d);loadProg(d);loadDay(d);loadProf(d);paintProf();applyLang();paintOv();paintSnd();setLives();resize();poseScene();renderShop();renderGoals();tick()}
+window.claude?.hot?.snapshot?.(()=>({best,prog,day,prof}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
+
