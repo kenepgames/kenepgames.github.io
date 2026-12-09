@@ -18,11 +18,12 @@
    COLOUR white ground, rosa mexicano dominant, turquesa support, cempasúchil gold accent; night plum
    TYPE Baloo 2 for numbers and titles + Nunito text
    LAYOUT laptop: rosa band with Ajo and title, grade tabs, topic cards grid; play = card left, answers right. Phone: stacked card then 2x2 answers */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1024);--ink:light-dark(#2a1630,#fdf3fa);--soft:light-dark(#6d5a72,#c9b5cf);--rosa:#e4007c;--rosa2:light-dark(#ffe3f1,#3a1734);--turq:#00a19a;--turq2:light-dark(#dff6f4,#123532);--sol:#ffb300;--card:light-dark(#ffffff,#24162e);--line:light-dark(#f1d9e8,#3b2a44);--grid:light-dark(#eef4fb,#21152b)}
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#2a1630;--soft:#6d5a72;--rosa:#e4007c;--rosa2:#ffe3f1;--turq:#00a19a;--turq2:#dff6f4;--sol:#ffb300;--card:#ffffff;--line:#f1d9e8;--grid:#eef4fb}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1024);--ink:light-dark(#2a1630,#fdf3fa);--soft:light-dark(#6d5a72,#c9b5cf);--rosa:#e4007c;--rosa2:light-dark(#ffe3f1,#3a1734);--turq:#00a19a;--turq2:light-dark(#dff6f4,#123532);--sol:#ffb300;--card:light-dark(#ffffff,#24162e);--line:light-dark(#f1d9e8,#3b2a44);--grid:light-dark(#eef4fb,#21152b)}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
 [hidden]{display:none!important}
 h1,h2,.num{font-family:"Baloo 2",system-ui,sans-serif;letter-spacing:-.01em}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -178,9 +179,12 @@ main{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px) 40px}
 @media(prefers-reduced-motion:reduce){.tc,.a{transition:none}.ajo{animation:none!important}}
 @keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-10px)}}
 .ajo.hop{animation:hop .5s ease}
+button svg,a svg,.tc .mini *{pointer-events:none}
+#jserr{position:fixed;left:0;right:0;bottom:0;z-index:99;background:#b00020;color:#fff;font:14px/1.3 sans-serif;padding:8px 12px}
 </style>
 </head>
 <body>
+<script>window.addEventListener('error',function(e){var d=document.getElementById('jserr');if(!d){d=document.createElement('div');d.id='jserr';(document.body||document.documentElement).appendChild(d)}d.textContent='Error: '+(e.message||'')+' ('+(e.lineno||'')+')'});</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="mg" viewBox="0 0 40 40"><ellipse cx="20" cy="23" rx="13" ry="14" fill="#ffb300"/><ellipse cx="15" cy="18" rx="4.5" ry="6" fill="#ffe08a"/><path d="M20 9q6-7 13-2q-7 5-13 2" fill="#2fa84f"/></symbol>
@@ -202,10 +206,10 @@ main{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px) 40px}
 </svg>
 
 <header class="top band">
-  <svg class="ajo" id="ajoTop" viewBox="0 0 120 100" aria-hidden="true"><use href="#ax"/><path d="M50 66q10 9 20 0" stroke="#2a1630" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
+  <svg class="ajo" id="ajoTop" viewBox="0 0 120 100" aria-hidden="true"><use href="#ax" xlink:href="#ax"/><path d="M50 66q10 9 20 0" stroke="#2a1630" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
   <div><h1>Matemáticas Divertidas</h1><p>Aprende jugando con Ajo, el ajolote</p></div>
   <div class="hr"><div class="lv" id="lv"></div>
-  <div class="tot" aria-label="Estrellas ganadas"><svg aria-hidden="true"><use href="#sr"/></svg><span id="tot">0</span></div>
+  <div class="tot" aria-label="Estrellas ganadas"><svg aria-hidden="true"><use href="#sr" xlink:href="#sr"/></svg><span id="tot">0</span></div>
   <a class="adl" href="#adultos">Adultos</a></div>
 </header>
 
@@ -213,7 +217,7 @@ main{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px) 40px}
   <section id="home">
     <p class="welcome" id="wel" hidden></p>
     <div class="kids" id="kids" hidden></div>
-    <div class="hi"><svg class="ajo" id="ajoHi" viewBox="0 0 120 100" aria-hidden="true"><use href="#ax"/><path d="M48 64q12 12 24 0" stroke="#2a1630" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><div class="hit"><h2 id="hiT">¡Hola! ¿Jugamos?</h2><p id="hiP"></p></div><div class="fits" id="fits" role="group" aria-label="Ropa de Ajo"></div></div>
+    <div class="hi"><svg class="ajo" id="ajoHi" viewBox="0 0 120 100" aria-hidden="true"><use href="#ax" xlink:href="#ax"/><path d="M48 64q12 12 24 0" stroke="#2a1630" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><div class="hit"><h2 id="hiT">¡Hola! ¿Jugamos?</h2><p id="hiP"></p></div><div class="fits" id="fits" role="group" aria-label="Ropa de Ajo"></div></div>
     <div class="tarea" id="tarea" hidden></div>
     <div class="tabs" role="tablist" aria-label="Grado escolar" id="tabs"></div>
     <div class="riv" id="riv" hidden></div>
@@ -260,7 +264,7 @@ main{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px) 40px}
       <div class="q" id="card" aria-live="polite"><span class="n" id="qn"></span><div class="tm" id="tm" hidden><i id="tmb"></i></div><div class="qt" id="qt"></div><div class="qv" id="qv"></div></div>
       <div>
         <div class="ans" id="ans"></div>
-        <div class="fb"><svg class="ajo" id="ajo" viewBox="0 0 120 100" aria-hidden="true"><use href="#ax"/><path id="mouth" d="M50 66q10 9 20 0" stroke="#2a1630" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><div class="bub" id="bub">¡Tú puedes! Elige la respuesta correcta.</div></div>
+        <div class="fb"><svg class="ajo" id="ajo" viewBox="0 0 120 100" aria-hidden="true"><use href="#ax" xlink:href="#ax"/><path id="mouth" d="M50 66q10 9 20 0" stroke="#2a1630" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><div class="bub" id="bub">¡Tú puedes! Elige la respuesta correcta.</div></div>
         <button class="next" id="next" type="button" hidden>Siguiente →</button>
       </div>
     </div>
@@ -268,7 +272,7 @@ main{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px) 40px}
 
   <section id="end" hidden>
     <div class="end">
-      <svg class="ajo hop" viewBox="0 0 120 100" width="120" height="100" aria-hidden="true"><use href="#ax"/><path d="M48 64q12 12 24 0" stroke="#2a1630" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
+      <svg class="ajo hop" viewBox="0 0 120 100" width="120" height="100" aria-hidden="true"><use href="#ax" xlink:href="#ax"/><path d="M48 64q12 12 24 0" stroke="#2a1630" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
       <h2 id="et"></h2>
       <div class="big" id="es"></div>
       <p id="ep"></p>
@@ -314,14 +318,14 @@ const near=(n,d,lo=0)=>{const r=[];for(let k=-d;k<=d;k++)if(k&&n+k>=lo)r.push(n+
 // ---- drawings ----
 function objs(n,sym='mg',cross=0){
   const c=Math.min(n,5),rows=Math.ceil(n/5),S=44;let g='';
-  for(let i=0;i<n;i++){const x=(i%5)*S,y=Math.floor(i/5)*S;g+=`<use href="#${sym}" x="${x+2}" y="${y+2}" width="40" height="40"/>`;
+  for(let i=0;i<n;i++){const x=(i%5)*S,y=Math.floor(i/5)*S;g+=`<use href="#${sym}" xlink:href="#${sym}" x="${x+2}" y="${y+2}" width="40" height="40"/>`;
     if(i>=n-cross)g+=`<path d="M${x+6} ${y+6}L${x+38} ${y+38}M${x+38} ${y+6}L${x+6} ${y+38}" stroke="#2a1630" stroke-width="4" stroke-linecap="round"/>`}
   return `<svg viewBox="0 0 ${c*S} ${rows*S}" width="${c*S*1.15}">${g}</svg>`;
 }
 function groups(g,n,sym=C.f2[0]){
   const P=[[[0,0]],[[-9,0],[9,0]],[[-10,8],[10,8],[0,-9]],[[-9,-9],[9,-9],[-9,9],[9,9]],[[-10,-10],[10,-10],[0,0],[-10,10],[10,10]]];
   let s='';for(let i=0;i<g;i++){const cx=36+i*72;s+=`<circle cx="${cx}" cy="36" r="31" class="f-c s-i" stroke-width="3"/>`;
-    for(const [dx,dy] of P[n-1])s+=`<use href="#${sym}" x="${cx+dx-10}" y="${36+dy-10}" width="20" height="20"/>`}
+    for(const [dx,dy] of P[n-1])s+=`<use href="#${sym}" xlink:href="#${sym}" x="${cx+dx-10}" y="${36+dy-10}" width="20" height="20"/>`}
   return `<svg viewBox="0 0 ${g*72} 72" width="${g*72*1.2}">${s}</svg>`;
 }
 function clock(h,m){
@@ -407,7 +411,7 @@ const G={
  {id:'series',name:'Secuencias',d:'¿Qué número sigue?',mini:()=>big('2,4,8,?'),gen(){let l,r,e;if(Math.random()<.6){const a=rnd(1,30),d=rnd(2,12);l=[0,1,2,3].map(i=>a+i*d);r=a+4*d;e=`Cada vez suma ${d}: ${l[3]} + ${d} = ${r}.`}else{const a=rnd(1,5),q=pick([2,3]);l=[0,1,2,3].map(i=>a*q**i);r=a*q**4;e=`Cada vez se multiplica por ${q}: ${l[3]} × ${q} = ${r}.`}return{t:l.join(', ')+', ?',v:'',a:r,o:opts(r,[r+1,r-1,r+2,r-2,l[3]*2,l[3]+l[2]].filter(x=>x>0&&x!==r)),e}}},
  {id:'misterio',name:'Número misterioso',d:'Encuentra el □',mini:()=>big('□+7=12'),gen(){if(Math.random()<.5){const x=rnd(5,60),b=rnd(5,40);return{t:`□ + ${b} = ${x+b}`,v:'',a:x,o:opts(x,near(x,3,0).concat([x+b])),e:`□ = ${x+b} − ${b} = ${x}.`}}const x=rnd(2,12),b=rnd(2,12);return{t:`□ × ${b} = ${x*b}`,v:'',a:x,o:opts(x,near(x,2,1)),e:`□ = ${x*b} ÷ ${b} = ${x}.`}}}
 ]};
-const ALL=Object.values(G).flat();
+const ALL=[].concat.apply([],Object.values(G));
 const POOL=()=>ALL.filter(t=>!t.timed&&t.id!=='figuras'&&t.id!=='contar');
 
 // ---- levels for the whole family ----
@@ -436,7 +440,7 @@ function load(d){loadPF();d=d||{};let p=d.prog;try{const s=localStorage.getItem(
   try{const g=localStorage.getItem('mate-grado');if(G[g])grade=g;const c=localStorage.getItem('mate-pais');if(CO[c])pais=c}catch(e){}
   C=CO[pais]}
 function save(){try{localStorage.setItem(PKEY(),JSON.stringify(prog));localStorage.setItem('mate-grado',grade);localStorage.setItem('mate-pais',pais)}catch(e){}}
-const starRow=(n,size)=>[0,1,2].map(i=>`<svg aria-hidden="true"${size?` width="${size}" height="${size}"`:''}><use href="#${i<n?'sr':'se'}"/></svg>`).join('');
+const starRow=(n,size)=>[0,1,2].map(i=>`<svg aria-hidden="true"${size?` width="${size}" height="${size}"`:''}><use href="#${i<n?'sr':'se'}" xlink:href="#${i<n?'sr':'se'}"/></svg>`).join('');
 function show(id){['home','play','end','prof','adultos'].forEach(s=>$(s).hidden=s!==id);window.scrollTo(0,0)}
 function stopT(){if(tmr){clearInterval(tmr);tmr=null}}
 
@@ -658,7 +662,7 @@ function renderFun(){
   $('hiT').textContent=`¡Hola${k.n?', '+k.n:''}! ¿Jugamos?`;
   $('hiP').textContent=(n>1?`Llevas ${n} días seguidos jugando. ¡No pierdas tu racha! `:n===1?'¡Ya jugaste hoy! Vuelve mañana para empezar una racha. ':'Juega hoy para empezar una racha de días. ')+(next?`Con ${next[2]} estrellas Ajo gana: ${next[1].toLowerCase()}.`:'¡Ajo ya tiene toda su ropa!');
   $('fits').innerHTML=FIT.map(f=>{const lock=st<f[2],on=(prog.fit||'nada')===f[0];
-    return `<button type="button" class="fitb${on?' on':''}" data-f="${f[0]}" ${lock?'disabled':''} aria-pressed="${on}" aria-label="${f[1]}${lock?`, se gana con ${f[2]} estrellas`:''}"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#ax"/><path d="M50 66q10 9 20 0" stroke="#2a1630" stroke-width="3.5" fill="none" stroke-linecap="round"/>${f[3]}</svg><span>${lock?`${f[2]} ★`:esc(f[1])}</span></button>`}).join('');
+    return `<button type="button" class="fitb${on?' on':''}" data-f="${f[0]}" ${lock?'disabled':''} aria-pressed="${on}" aria-label="${f[1]}${lock?`, se gana con ${f[2]} estrellas`:''}"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#ax" xlink:href="#ax"/><path d="M50 66q10 9 20 0" stroke="#2a1630" stroke-width="3.5" fill="none" stroke-linecap="round"/>${f[3]}</svg><span>${lock?`${f[2]} ★`:esc(f[1])}</span></button>`}).join('');
   dress();
 }
 $('fits').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b||b.disabled)return;prog.fit=b.dataset.f;save();renderFun();const a=$('ajoHi');a.classList.remove('hop');void a.getBoundingClientRect();a.classList.add('hop');sfx.ok()});
