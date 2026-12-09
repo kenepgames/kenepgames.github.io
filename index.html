@@ -8,7 +8,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Ramase Mango</title>
-<script>(function(){var A=window.AudioContext||window.webkitAudioContext;if(!A)return;var L=[],on=false;function W(o){var c=o?new A(o):new A();L.push(c);if(on)kick(c);return c}W.prototype=A.prototype;window.AudioContext=W;window.webkitAudioContext=W;function kick(c){try{if(c.state!=='running'&&c.resume){var p=c.resume();if(p&&p.catch)p.catch(function(){})}}catch(e){}try{var b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);if(s.start)s.start(0);else s.noteOn(0)}catch(e){}}var el=null;function u(){on=true;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(!el){try{el=document.createElement('audio');el.setAttribute('playsinline','');el.setAttribute('x-webkit-airplay','deny');el.loop=true;el.src='data:audio/wav;base64,UklGRvQHAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YdAHAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';var p=el.play();if(p&&p.catch)p.catch(function(){el=null})}catch(e){el=null}}for(var i=0;i<L.length;i++)kick(L[i])}['touchstart','touchend','mousedown','click','keydown'].forEach(function(t){document.addEventListener(t,u,true)});document.addEventListener('visibilitychange',function(){if(document.hidden){if(el)try{el.pause()}catch(e){}}else{if(el)try{var p=el.play();if(p&&p.catch)p.catch(function(){})}catch(e){}for(var i=0;i<L.length;i++)kick(L[i])}})})();</script>
+<script>(function(){var A=window.AudioContext||window.webkitAudioContext;if(!A)return;var L=[],on=false;function W(o){var c=o?new A(o):new A();L.push(c);try{c.addEventListener('statechange',function(){if(on&&!document.hidden&&c.state!=='running'&&c.state!=='closed')setTimeout(function(){kick(c)},60)})}catch(e){}if(on)kick(c);return c}W.prototype=A.prototype;window.AudioContext=W;window.webkitAudioContext=W;function kick(c){try{if(c.state!=='running'&&c.resume){var p=c.resume();if(p&&p.catch)p.catch(function(){})}}catch(e){}try{var b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);if(s.start)s.start(0);else s.noteOn(0)}catch(e){}}var el=null;function u(){on=true;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(!el){try{el=document.createElement('audio');el.setAttribute('playsinline','');el.setAttribute('x-webkit-airplay','deny');el.loop=true;el.src='data:audio/wav;base64,UklGRvQHAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YdAHAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';var p=el.play();if(p&&p.then)p.then(function(){for(var i=0;i<L.length;i++)kick(L[i]);setTimeout(function(){for(var i=0;i<L.length;i++)kick(L[i])},300)},function(){el=null})}catch(e){el=null}}for(var i=0;i<L.length;i++)kick(L[i])}['touchstart','touchend','mousedown','click','keydown'].forEach(function(t){document.addEventListener(t,u,true)});document.addEventListener('visibilitychange',function(){if(document.hidden){if(el)try{el.pause()}catch(e){}}else{if(el)try{var p=el.play();if(p&&p.catch)p.catch(function(){})}catch(e){}for(var i=0;i<L.length;i++)kick(L[i])}})})();</script>
 <script>(function(){var ok=true;try{new Function('const a=1;let b=(x=>x)(2);class C{};return ``')()}catch(e){ok=false}if(!ok){document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;z-index:1000;background:#fff;color:#222;font:18px/1.4 sans-serif;padding:30px;text-align:center';d.innerHTML='<p><b>Este telefono es muy antiguo para este juego.</b></p><p>Telefòn sa a twò ansyen pou jwèt sa a. Mete telefòn nan ajou (Réglages / Settings), oswa eseye ak Chrome.</p>';document.body.appendChild(d)})}})();</script>
 <script>(function(){function s(m){try{var d=document.getElementById('jserr');if(!d){d=document.createElement('div');d.id='jserr';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:999;background:#b00020;color:#fff;font:14px/1.3 sans-serif;padding:8px 12px';(document.body||document.documentElement).appendChild(d)}d.textContent='Error: '+m}catch(x){}}window.addEventListener('error',function(e){s((e.message||'')+' ('+(e.lineno||'')+':'+(e.colno||'')+')')});window.addEventListener('unhandledrejection',function(e){s('promise: '+(e.reason&&e.reason.message||e.reason))})})();</script>
 <meta name="claude:search" content="Yon ti jwèt arcade kote ou deplase yon panye anba yon pye mango pou ranmase mango k ap tonbe, epi evite wòch yo. Mango lò bay 5 pwen, epi jwèt la vin pi vit pandan ou ap jwe, ak mizik ak efè son. Pwen yo vin kòb pou achte lòt panye, lòt fwi (zaboka, kenèp) ak lòt kote (plaj, mòn lannwit) nan boutik la, epi twa objektif chak jou bay plis kòb. Chak jwè gen yon pwofil ak pseudo, koulè ak estatistik. Apre chak pati, ou ka defye yon zanmi sou WhatsApp ak yon lyen ki gen pwen pou l bat. Disponib an kreyòl, franse (Attrape-Mangue), anglè (Mango Catch) ak panyòl (Atrapa Mangos). Sèn kanpay nan solèy kouche ak mòn vèt. Kalite jwèt catch / falling objects.">
@@ -60,6 +60,7 @@ button.alt{background:#1d5c48;color:var(--ink);box-shadow:0 4px 0 #0a2a1f}
 .it.eq{border-color:var(--gold)}
 .it .pr{font:800 15px/1.1 "Baloo 2",sans-serif;color:var(--gold);white-space:nowrap}
 .it .lb{font-size:13px;color:var(--soft)}
+.it .stt{font-size:12px;letter-spacing:-.02em;opacity:.95;white-space:nowrap}
 .it:disabled{opacity:.55;cursor:not-allowed;filter:none}
 [hidden]{display:none!important}
 .topr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -233,7 +234,7 @@ const L10N={
 ht:{title:'Ramase Mango',langLabel:'Lang',sub:'Deplase panye a pou ranmase fwi yo. Pa kite wòch tonbe ladan l!',pts:'Pwen',best:'Rekò',coins:'Kòb',unit:'kòb',
   sndOn:'Son limen',sndOff:'Son etenn',board:'Tablo jwèt Ramase Mango',ready:'Ou pare?',help:'Glise dwèt ou oswa sourit la, oswa sèvi ak flèch ← → sou klavye a.',
   start:'Kòmanse',shop:'Boutik',left:'Ale agoch',right:'Ale adwat',daily:'Objektif jodi a',have:'Ou gen',walletTail:'kòb. Chak pwen ou fè nan yon pati vin 1 kòb.',
-  cats:'Kategori boutik',tabB:'Panye',tabF:'Fwi',tabP:'Kote',tabA:'Bèt',petLock:n=>'🔒 Nivo '+n,petInfo:'Bèt ou a kouri manje fwi ki prèt pou tonbe atè, e chak fwi li manje ba ou pwen. Chak bèt gen yon nivo ou dwe rive anvan ou ka achte l.',how:'Kijan pou jwe',
+  cats:'Kategori boutik',tabB:'Panye',tabF:'Fwi',tabP:'Kote',tabA:'Bèt',petLock:n=>'🔒 Nivo '+n,petInfo:'Bèt ou a kouri manje fwi ki prèt pou tonbe atè, e chak fwi li manje ba ou pwen. Pri a depann de 4 kalite bèt la: 📏 gwosè (li rive pi lwen), 🍽️ kapasite (li manje pi souvan), 💪 fòs (li kouri pi vit), 🧠 entèlijans (3+: li chèche fwi lò yo; 5: li ranmase kè yo pou ou). Bèt ki pi fò yo mande yon nivo pi wo.',how:'Kijan pou jwe',
   legF:'<b>Fwi</b> (mango, zaboka, kenèp): +1 pwen. Si ou kite youn tonbe atè, ou pèdi yon lavi.',
   legG:'<b>Fwi lò</b>: +5 pwen. Li ra, kidonk pa rate l!',legR:'<b>Wòch</b>: si l tonbe nan panye a, ou pèdi yon lavi.',
   note:'Plis ou fè pwen, plis jwèt la vin vit, e plis mizik la akselere. Si ou ranmase plizyè fwi youn apre lòt, son an monte. Bouton son an anlè adwat.',
@@ -246,12 +247,12 @@ ht:{title:'Ramase Mango',langLabel:'Lang',sub:'Deplase panye a pou ranmase fwi y
   challenge:'Defye yon zanmi',copy:'Kopye lyen an',copied:'Kopye!',chTitle:n=>n?n+' defye w!':'Yon zanmi defye w!',chBanner:n=>'Li fè '+n+' pwen. Èske w ka bat li?',
   chWin:n=>' Ou bat '+(n||'zanmi w')+'!',chLose:(d,n)=>' Ou manke '+d+' pwen pou bat '+(n||'zanmi w')+'.',
   profile:'Pwofil ou',nick:'Pseudo (non jwè w)',needName:'Ekri yon pseudo ant 2 ak 16 karaktè.',color:'Koulè',save:'Anrejistre',guest:'Jwè',
-  lv:{bwonz:'Bwonz',ajan:'Ajan',lo:'Lò',diaman:'Diaman',lejand:'Lejand'},lvTitle:'Nivo ou',lvNext:(n,x)=>'Ankò '+x+' pwen pou w rive '+n,lvMax:'Ou rive nan pi wo nivo a!',lvUp:(n,ic,rw)=>' '+ic+' Nouvo nivo: '+n+'! Prim: +'+rw+' kòb.',lvHow:'Chak pwen ou fè fè w monte nivo. Chak nouvo nivo ba ou yon prim kòb.',lvRw:rw=>'+'+rw+' kòb',exit:'Soti',byeT:'Mèsi paske w jwe! 👋',byeP:'Tout kòb ak pwogrè w sove. Pou fèmen jwèt la, peze bouton retou oswa lakay telefòn ou, oswa fèmen paj la.',stay:'Rete jwe',qrT:'Envite zanmi w',qrP:'Montre kòd sa a bay yon moun: li eskane l ak kamera telefòn li, epi li antre dirèkteman nan jwèt la.',stage:n=>"Nivo "+n+"!",lifeUp:"+1 lavi ♥",legH:"<b>Kè</b>: chak 25 pwen, ou monte yon nivo. Si w te pèdi yon lavi, yon kè tonbe: ranmase l pou w jwenn lavi a ankò!",stG:'Pati jwe',stF:'Fwi ranmase',beat:'Ou bat li!',chText:(s,u)=>'Mwen fè '+s+' pwen nan Ramase Mango 🥭 Ou ka bat mwen? '+u,
-  items:{okenn:'Pa gen bèt',poul:'Poul',kabrit:'Kabrit',kochon:'Kochon',chwal:'Chwal',jako:'Jako',panye:'Panye pay',drapo:'Panye ble-wouj',kivet:'Kivèt metal',chapo:'Chapo pay',mango:'Mango',zaboka:'Zaboka',kenep:'Kenèp',kanpay:'Kanpay',jakmel:'Plaj Jakmèl',kenskoff:'Kenskoff lannwit',pom:'Pòm',fig:'Fig',kokoye:'Kokoye',seriz:'Seriz',nyc:'Nouyòk',pari:'Pari',meksik:'Meksik',afrik:'Savann Afrik',montreal:'Monreyal ivè'}},
+  lv:{bwonz:'Bwonz',ajan:'Ajan',lo:'Lò',diaman:'Diaman',lejand:'Lejand',chanpyon:'Chanpyon'},lvBonus:(b,p)=>' Bonis nivo (+'+p+'%): +'+b+' kòb.',tease:(n,x,e,p)=>' Ankò '+x+' pwen pou w rive '+n+(e?': w ap debloke '+e:'')+(p?' ak +'+p+'% kòb chak pati':'')+'!',newPets:e=>' Nouvo bèt debloke: '+e+'!',lvPerk:p=>'+'+p+'% kòb',lvTitle:'Nivo ou',lvNext:(n,x)=>'Ankò '+x+' pwen pou w rive '+n,lvMax:'Ou rive nan pi wo nivo a!',lvUp:(n,ic,rw)=>' '+ic+' Nouvo nivo: '+n+'! Prim: +'+rw+' kòb.',lvHow:'Chak pwen ou fè fè w monte nivo. Chak nouvo nivo ba ou yon prim kòb.',lvRw:rw=>'+'+rw+' kòb',exit:'Soti',byeT:'Mèsi paske w jwe! 👋',byeP:'Tout kòb ak pwogrè w sove. Pou fèmen jwèt la, peze bouton retou oswa lakay telefòn ou, oswa fèmen paj la.',stay:'Rete jwe',qrT:'Envite zanmi w',qrP:'Montre kòd sa a bay yon moun: li eskane l ak kamera telefòn li, epi li antre dirèkteman nan jwèt la.',stage:n=>"Nivo "+n+"!",lifeUp:"+1 lavi ♥",legH:"<b>Kè</b>: chak 25 pwen, ou monte yon nivo. Si w te pèdi yon lavi, yon kè tonbe: ranmase l pou w jwenn lavi a ankò!",stG:'Pati jwe',stF:'Fwi ranmase',beat:'Ou bat li!',chText:(s,u)=>'Mwen fè '+s+' pwen nan Ramase Mango 🥭 Ou ka bat mwen? '+u,
+  items:{lejip:'Piramid Ejip',lond:'Lond, Angletè',rio:'Rio, Brezil',chin:'Gran Miray Chin',end:'Taj Mahal, End',chili:'Mòn Andes, Chili',puntakana:'Punta Cana, Dominikani',potoprens:'Pòtoprens',labadi:'Plaj Labadi',fore:'Forè Amazòn',deze:'Dezè',plajlannwit:'Plaj lannwit',tokyo:'Tokyo lannwit',okenn:'Pa gen bèt',lapen:'Lapen',chat:'Chat',chen:'Chen',makak:'Makak',bef:'Bèf',lyon:'Lyon',elefan:'Elefan',poul:'Poul',kabrit:'Kabrit',kochon:'Kochon',chwal:'Chwal',jako:'Jako',panye:'Panye pay',drapo:'Panye ble-wouj',kivet:'Kivèt metal',chapo:'Chapo pay',mango:'Mango',zaboka:'Zaboka',kenep:'Kenèp',kanpay:'Kanpay',jakmel:'Plaj Jakmèl',kenskoff:'Kenskoff lannwit',pom:'Pòm',fig:'Fig',kokoye:'Kokoye',seriz:'Seriz',nyc:'Nouyòk',pari:'Pari',meksik:'Meksik',afrik:'Savann Afrik',montreal:'Monreyal ivè'}},
 fr:{title:'Attrape-Mangue',langLabel:'Langue',sub:'Déplace le panier pour attraper les fruits. Ne laisse pas tomber de pierres dedans !',pts:'Points',best:'Record',coins:'Pièces',unit:'pièces',
   sndOn:'Son activé',sndOff:'Son coupé',board:'Plateau de jeu Attrape-Mangue',ready:'Prêt ?',help:'Glisse le doigt ou la souris, ou utilise les flèches ← → du clavier.',
   start:'Jouer',shop:'Boutique',left:'Aller à gauche',right:'Aller à droite',daily:'Objectifs du jour',have:'Tu as',walletTail:'pièces. Chaque point marqué dans une partie vaut 1 pièce.',
-  cats:'Catégories de la boutique',tabB:'Paniers',tabF:'Fruits',tabP:'Lieux',tabA:'Animaux',petLock:n=>'🔒 Niveau '+n,petInfo:'Ton animal court manger les fruits qui vont tomber par terre, et chaque fruit mangé te donne des points. Chaque animal demande un niveau avant de pouvoir l’acheter.',how:'Comment jouer',
+  cats:'Catégories de la boutique',tabB:'Paniers',tabF:'Fruits',tabP:'Lieux',tabA:'Animaux',petLock:n=>'🔒 Niveau '+n,petInfo:'Ton animal court manger les fruits qui vont tomber par terre, et chaque fruit mangé te donne des points. Le prix dépend de ses 4 qualités : 📏 taille (il attrape plus loin), 🍽️ appétit (il mange plus souvent), 💪 force (il court plus vite), 🧠 intelligence (3+ : il vise les fruits en or ; 5 : il attrape les cœurs pour toi). Les animaux les plus forts demandent un niveau plus haut.',how:'Comment jouer',
   legF:'<b>Fruits</b> (mangue, avocat, quenette) : +1 point. Si tu en laisses tomber un, tu perds une vie.',
   legG:'<b>Fruit doré</b> : +5 points. Il est rare, ne le rate pas !',legR:'<b>Pierre</b> : si elle tombe dans le panier, tu perds une vie.',
   note:'Plus tu marques, plus le jeu et la musique accélèrent. Attrape plusieurs fruits d’affilée et le son monte. Le bouton du son est en haut à droite.',
@@ -264,12 +265,12 @@ fr:{title:'Attrape-Mangue',langLabel:'Langue',sub:'Déplace le panier pour attra
   challenge:'Défier un ami',copy:'Copier le lien',copied:'Copié !',chTitle:n=>n?n+' te lance un défi !':'On te lance un défi !',chBanner:n=>'Score à battre : '+n+' points. Peux-tu faire mieux ?',
   chWin:n=>n?' Tu as battu '+n+' !':' Défi réussi !',chLose:(d,n)=>' Il te manquait '+d+' points pour battre '+(n||'ce score')+'.',
   profile:'Ton profil',nick:'Pseudo',needName:'Écris un pseudo de 2 à 16 caractères.',color:'Couleur',save:'Enregistrer',guest:'Joueur',
-  lv:{bwonz:'Bronze',ajan:'Argent',lo:'Or',diaman:'Diamant',lejand:'Légende'},lvTitle:'Ton niveau',lvNext:(n,x)=>'Encore '+x+' points pour atteindre '+n,lvMax:'Tu as atteint le niveau le plus haut !',lvUp:(n,ic,rw)=>' '+ic+' Nouveau niveau : '+n+' ! Prime : +'+rw+' pièces.',lvHow:'Chaque point te fait monter de niveau. Chaque nouveau niveau te donne une prime en pièces.',lvRw:rw=>'+'+rw+' pièces',exit:'Quitter',byeT:'Merci d’avoir joué ! 👋',byeP:'Tes pièces et ta progression sont enregistrées. Pour fermer le jeu, appuie sur le bouton retour ou accueil de ton téléphone, ou ferme la page.',stay:'Continuer à jouer',qrT:'Invite tes amis',qrP:'Montre ce code à quelqu’un : il le scanne avec l’appareil photo de son téléphone et arrive directement dans le jeu.',stage:n=>"Niveau "+n+" !",lifeUp:"+1 vie ♥",legH:"<b>Cœur</b> : tous les 25 points, tu montes d’un niveau. Si tu as perdu une vie, un cœur tombe : attrape-le pour la récupérer !",stG:'Parties jouées',stF:'Fruits attrapés',beat:'Défi battu !',chText:(s,u)=>'J’ai marqué '+s+' points à Attrape-Mangue 🥭 Tu peux me battre ? '+u,
-  items:{okenn:'Aucun animal',poul:'Poule',kabrit:'Chèvre',kochon:'Cochon',chwal:'Cheval',jako:'Perroquet',panye:'Panier en paille',drapo:'Panier bleu et rouge',kivet:'Bassine en métal',chapo:'Chapeau de paille',mango:'Mangue',zaboka:'Avocat',kenep:'Quenette',kanpay:'Campagne',jakmel:'Plage de Jacmel',kenskoff:'Kenskoff la nuit',pom:'Pomme',fig:'Banane',kokoye:'Noix de coco',seriz:'Cerise',nyc:'New York',pari:'Paris',meksik:'Mexique',afrik:'Savane africaine',montreal:'Montréal en hiver'}},
+  lv:{bwonz:'Bronze',ajan:'Argent',lo:'Or',diaman:'Diamant',lejand:'Légende',chanpyon:'Champion'},lvBonus:(b,p)=>' Bonus de niveau (+'+p+'%) : +'+b+' pièces.',tease:(n,x,e,p)=>' Encore '+x+' points pour atteindre '+n+(e?' : tu débloques '+e:'')+(p?' et +'+p+'% de pièces par partie':'')+' !',newPets:e=>' Nouveaux animaux débloqués : '+e+' !',lvPerk:p=>'+'+p+'% pièces',lvTitle:'Ton niveau',lvNext:(n,x)=>'Encore '+x+' points pour atteindre '+n,lvMax:'Tu as atteint le niveau le plus haut !',lvUp:(n,ic,rw)=>' '+ic+' Nouveau niveau : '+n+' ! Prime : +'+rw+' pièces.',lvHow:'Chaque point te fait monter de niveau. Chaque nouveau niveau te donne une prime en pièces.',lvRw:rw=>'+'+rw+' pièces',exit:'Quitter',byeT:'Merci d’avoir joué ! 👋',byeP:'Tes pièces et ta progression sont enregistrées. Pour fermer le jeu, appuie sur le bouton retour ou accueil de ton téléphone, ou ferme la page.',stay:'Continuer à jouer',qrT:'Invite tes amis',qrP:'Montre ce code à quelqu’un : il le scanne avec l’appareil photo de son téléphone et arrive directement dans le jeu.',stage:n=>"Niveau "+n+" !",lifeUp:"+1 vie ♥",legH:"<b>Cœur</b> : tous les 25 points, tu montes d’un niveau. Si tu as perdu une vie, un cœur tombe : attrape-le pour la récupérer !",stG:'Parties jouées',stF:'Fruits attrapés',beat:'Défi battu !',chText:(s,u)=>'J’ai marqué '+s+' points à Attrape-Mangue 🥭 Tu peux me battre ? '+u,
+  items:{lejip:'Pyramides d’Égypte',lond:'Londres, Angleterre',rio:'Rio, Brésil',chin:'Grande Muraille, Chine',end:'Taj Mahal, Inde',chili:'Andes, Chili',puntakana:'Punta Cana, Rép. dominicaine',potoprens:'Port-au-Prince',labadi:'Plage de Labadie',fore:'Forêt amazonienne',deze:'Désert',plajlannwit:'Plage de nuit',tokyo:'Tokyo la nuit',okenn:'Aucun animal',lapen:'Lapin',chat:'Chat',chen:'Chien',makak:'Singe',bef:'Vache',lyon:'Lion',elefan:'Éléphant',poul:'Poule',kabrit:'Chèvre',kochon:'Cochon',chwal:'Cheval',jako:'Perroquet',panye:'Panier en paille',drapo:'Panier bleu et rouge',kivet:'Bassine en métal',chapo:'Chapeau de paille',mango:'Mangue',zaboka:'Avocat',kenep:'Quenette',kanpay:'Campagne',jakmel:'Plage de Jacmel',kenskoff:'Kenskoff la nuit',pom:'Pomme',fig:'Banane',kokoye:'Noix de coco',seriz:'Cerise',nyc:'New York',pari:'Paris',meksik:'Mexique',afrik:'Savane africaine',montreal:'Montréal en hiver'}},
 en:{title:'Mango Catch',langLabel:'Language',sub:'Move the basket to catch the fruit. Don’t let any rocks fall in!',pts:'Score',best:'Best',coins:'Coins',unit:'coins',
   sndOn:'Sound on',sndOff:'Sound off',board:'Mango Catch game board',ready:'Ready?',help:'Slide your finger or mouse, or use the ← → arrow keys.',
   start:'Play',shop:'Shop',left:'Move left',right:'Move right',daily:'Today’s goals',have:'You have',walletTail:'coins. Every point you score in a game earns 1 coin.',
-  cats:'Shop categories',tabB:'Baskets',tabF:'Fruit',tabP:'Places',tabA:'Pets',petLock:n=>'🔒 Level '+n,petInfo:'Your pet runs to eat fruit that is about to hit the ground, and every fruit it eats gives you points. Each pet needs a level before you can buy it.',how:'How to play',
+  cats:'Shop categories',tabB:'Baskets',tabF:'Fruit',tabP:'Places',tabA:'Pets',petLock:n=>'🔒 Level '+n,petInfo:'Your pet runs to eat fruit that is about to hit the ground, and every fruit it eats gives you points. The price depends on its 4 qualities: 📏 size (reaches farther), 🍽️ appetite (eats more often), 💪 strength (runs faster), 🧠 intelligence (3+: goes for gold fruit; 5: catches hearts for you). Stronger pets need a higher level.',how:'How to play',
   legF:'<b>Fruit</b> (mango, avocado, genip): +1 point. Let one hit the ground and you lose a life.',
   legG:'<b>Golden fruit</b>: +5 points. It’s rare, so don’t miss it!',legR:'<b>Rock</b>: if it lands in your basket, you lose a life.',
   note:'The more you score, the faster the game and the music get. Catch several fruits in a row and the sound climbs. The sound button is at the top right.',
@@ -282,12 +283,12 @@ en:{title:'Mango Catch',langLabel:'Language',sub:'Move the basket to catch the f
   challenge:'Challenge a friend',copy:'Copy link',copied:'Copied!',chTitle:n=>n?n+' challenged you!':'You’ve been challenged!',chBanner:n=>'Score to beat: '+n+' points. Can you do better?',
   chWin:n=>' You beat '+(n||'your friend')+'!',chLose:(d,n)=>' You were '+d+' points short of beating '+(n||'your friend')+'.',
   profile:'Your profile',nick:'Nickname',needName:'Enter a nickname of 2 to 16 characters.',color:'Colour',save:'Save',guest:'Player',
-  lv:{bwonz:'Bronze',ajan:'Silver',lo:'Gold',diaman:'Diamond',lejand:'Legend'},lvTitle:'Your level',lvNext:(n,x)=>x+' more points to reach '+n,lvMax:'You reached the top level!',lvUp:(n,ic,rw)=>' '+ic+' New level: '+n+'! Prize: +'+rw+' coins.',lvHow:'Every point you score levels you up. Each new level gives you a coin prize.',lvRw:rw=>'+'+rw+' coins',exit:'Exit',byeT:'Thanks for playing! 👋',byeP:'Your coins and progress are saved. To close the game, press your phone’s back or home button, or close the page.',stay:'Keep playing',qrT:'Invite your friends',qrP:'Show this code to someone: they scan it with their phone camera and go straight into the game.',stage:n=>"Level "+n+"!",lifeUp:"+1 life ♥",legH:"<b>Heart</b>: every 25 points you reach a new level. If you lost a life, a heart falls: catch it to get the life back!",stG:'Games played',stF:'Fruit caught',beat:'Challenge beaten!',chText:(s,u)=>'I scored '+s+' in Mango Catch 🥭 Can you beat me? '+u,
-  items:{okenn:'No pet',poul:'Hen',kabrit:'Goat',kochon:'Pig',chwal:'Horse',jako:'Parrot',panye:'Straw basket',drapo:'Blue and red basket',kivet:'Metal bowl',chapo:'Straw hat',mango:'Mango',zaboka:'Avocado',kenep:'Genip',kanpay:'Countryside',jakmel:'Jacmel beach',kenskoff:'Kenskoff at night',pom:'Apple',fig:'Banana',kokoye:'Coconut',seriz:'Cherry',nyc:'New York',pari:'Paris',meksik:'Mexico',afrik:'African savanna',montreal:'Montreal in winter'}},
+  lv:{bwonz:'Bronze',ajan:'Silver',lo:'Gold',diaman:'Diamond',lejand:'Legend',chanpyon:'Champion'},lvBonus:(b,p)=>' Level bonus (+'+p+'%): +'+b+' coins.',tease:(n,x,e,p)=>' '+x+' more points to reach '+n+(e?': unlocks '+e:'')+(p?' and +'+p+'% coins every game':'')+'!',newPets:e=>' New pets unlocked: '+e+'!',lvPerk:p=>'+'+p+'% coins',lvTitle:'Your level',lvNext:(n,x)=>x+' more points to reach '+n,lvMax:'You reached the top level!',lvUp:(n,ic,rw)=>' '+ic+' New level: '+n+'! Prize: +'+rw+' coins.',lvHow:'Every point you score levels you up. Each new level gives you a coin prize.',lvRw:rw=>'+'+rw+' coins',exit:'Exit',byeT:'Thanks for playing! 👋',byeP:'Your coins and progress are saved. To close the game, press your phone’s back or home button, or close the page.',stay:'Keep playing',qrT:'Invite your friends',qrP:'Show this code to someone: they scan it with their phone camera and go straight into the game.',stage:n=>"Level "+n+"!",lifeUp:"+1 life ♥",legH:"<b>Heart</b>: every 25 points you reach a new level. If you lost a life, a heart falls: catch it to get the life back!",stG:'Games played',stF:'Fruit caught',beat:'Challenge beaten!',chText:(s,u)=>'I scored '+s+' in Mango Catch 🥭 Can you beat me? '+u,
+  items:{lejip:'Pyramids of Egypt',lond:'London, England',rio:'Rio, Brazil',chin:'Great Wall, China',end:'Taj Mahal, India',chili:'Andes, Chile',puntakana:'Punta Cana, Dominican Rep.',potoprens:'Port-au-Prince',labadi:'Labadee Beach',fore:'Amazon forest',deze:'Desert',plajlannwit:'Night beach',tokyo:'Tokyo at night',okenn:'No pet',lapen:'Rabbit',chat:'Cat',chen:'Dog',makak:'Monkey',bef:'Cow',lyon:'Lion',elefan:'Elephant',poul:'Hen',kabrit:'Goat',kochon:'Pig',chwal:'Horse',jako:'Parrot',panye:'Straw basket',drapo:'Blue and red basket',kivet:'Metal bowl',chapo:'Straw hat',mango:'Mango',zaboka:'Avocado',kenep:'Genip',kanpay:'Countryside',jakmel:'Jacmel beach',kenskoff:'Kenskoff at night',pom:'Apple',fig:'Banana',kokoye:'Coconut',seriz:'Cherry',nyc:'New York',pari:'Paris',meksik:'Mexico',afrik:'African savanna',montreal:'Montreal in winter'}},
 es:{title:'Atrapa Mangos',langLabel:'Idioma',sub:'Mueve la canasta para atrapar la fruta. ¡No dejes que caigan piedras dentro!',pts:'Puntos',best:'Récord',coins:'Monedas',unit:'monedas',
   sndOn:'Sonido activado',sndOff:'Sonido desactivado',board:'Tablero de Atrapa Mangos',ready:'¿Listo?',help:'Desliza el dedo o el ratón, o usa las flechas ← → del teclado.',
   start:'Jugar',shop:'Tienda',left:'Mover a la izquierda',right:'Mover a la derecha',daily:'Objetivos de hoy',have:'Tienes',walletTail:'monedas. Cada punto que haces en una partida te da 1 moneda.',
-  cats:'Categorías de la tienda',tabB:'Canastas',tabF:'Frutas',tabP:'Lugares',tabA:'Animales',petLock:n=>'🔒 Nivel '+n,petInfo:'Tu animal corre a comerse las frutas que van a caer al suelo, y cada fruta que se come te da puntos. Cada animal pide un nivel antes de poder comprarlo.',how:'Cómo jugar',
+  cats:'Categorías de la tienda',tabB:'Canastas',tabF:'Frutas',tabP:'Lugares',tabA:'Animales',petLock:n=>'🔒 Nivel '+n,petInfo:'Tu animal corre a comerse las frutas que van a caer al suelo, y cada fruta que se come te da puntos. El precio depende de sus 4 cualidades: 📏 tamaño (alcanza más lejos), 🍽️ apetito (come más seguido), 💪 fuerza (corre más rápido), 🧠 inteligencia (3+: busca las frutas de oro; 5: atrapa los corazones por ti). Los animales más fuertes piden un nivel más alto.',how:'Cómo jugar',
   legF:'<b>Frutas</b> (mango, aguacate, mamoncillo): +1 punto. Si dejas caer una, pierdes una vida.',
   legG:'<b>Fruta dorada</b>: +5 puntos. Es rara, ¡no la dejes escapar!',legR:'<b>Piedra</b>: si cae en la canasta, pierdes una vida.',
   note:'Cuantos más puntos hagas, más rápido van el juego y la música. Atrapa varias frutas seguidas y el sonido sube. El botón de sonido está arriba a la derecha.',
@@ -300,13 +301,16 @@ es:{title:'Atrapa Mangos',langLabel:'Idioma',sub:'Mueve la canasta para atrapar 
   challenge:'Reta a un amigo',copy:'Copiar enlace',copied:'¡Copiado!',chTitle:n=>n?'¡'+n+' te reta!':'¡Te han retado!',chBanner:n=>'Puntos a superar: '+n+'. ¿Puedes hacerlo mejor?',
   chWin:n=>n?' ¡Le ganaste a '+n+'!':' ¡Ganaste el reto!',chLose:(d,n)=>' Te faltaron '+d+' puntos para '+(n?'ganarle a '+n:'ganar el reto')+'.',
   profile:'Tu perfil',nick:'Apodo',needName:'Escribe un apodo de 2 a 16 caracteres.',color:'Color',save:'Guardar',guest:'Jugador',
-  lv:{bwonz:'Bronce',ajan:'Plata',lo:'Oro',diaman:'Diamante',lejand:'Leyenda'},lvTitle:'Tu nivel',lvNext:(n,x)=>'Te faltan '+x+' puntos para llegar a '+n,lvMax:'¡Llegaste al nivel más alto!',lvUp:(n,ic,rw)=>' '+ic+' ¡Nuevo nivel: '+n+'! Premio: +'+rw+' monedas.',lvHow:'Cada punto te sube de nivel. Cada nivel nuevo te da un premio en monedas.',lvRw:rw=>'+'+rw+' monedas',exit:'Salir',byeT:'¡Gracias por jugar! 👋',byeP:'Tus monedas y tu progreso están guardados. Para cerrar el juego, pulsa el botón atrás o inicio de tu teléfono, o cierra la página.',stay:'Seguir jugando',qrT:'Invita a tus amigos',qrP:'Muestra este código a alguien: lo escanea con la cámara de su teléfono y entra directo al juego.',stage:n=>"¡Nivel "+n+"!",lifeUp:"+1 vida ♥",legH:"<b>Corazón</b>: cada 25 puntos subes de nivel. Si perdiste una vida, cae un corazón: ¡atrápalo para recuperarla!",stG:'Partidas jugadas',stF:'Frutas atrapadas',beat:'¡Reto superado!',chText:(s,u)=>'Hice '+s+' puntos en Atrapa Mangos 🥭 ¿Me ganas? '+u,
-  items:{okenn:'Sin animal',poul:'Gallina',kabrit:'Cabra',kochon:'Cerdo',chwal:'Caballo',jako:'Loro',panye:'Canasta de paja',drapo:'Canasta azul y roja',kivet:'Palangana de metal',chapo:'Sombrero de paja',mango:'Mango',zaboka:'Aguacate',kenep:'Mamoncillo',kanpay:'Campo',jakmel:'Playa de Jacmel',kenskoff:'Kenskoff de noche',pom:'Manzana',fig:'Plátano',kokoye:'Coco',seriz:'Cereza',nyc:'Nueva York',pari:'París',meksik:'México',afrik:'Sabana africana',montreal:'Montreal en invierno'}}
+  lv:{bwonz:'Bronce',ajan:'Plata',lo:'Oro',diaman:'Diamante',lejand:'Leyenda',chanpyon:'Campeón'},lvBonus:(b,p)=>' Bono de nivel (+'+p+'%): +'+b+' monedas.',tease:(n,x,e,p)=>' Faltan '+x+' puntos para llegar a '+n+(e?': desbloqueas '+e:'')+(p?' y +'+p+'% de monedas por partida':'')+'!',newPets:e=>' ¡Nuevos animales: '+e+'!',lvPerk:p=>'+'+p+'% monedas',lvTitle:'Tu nivel',lvNext:(n,x)=>'Te faltan '+x+' puntos para llegar a '+n,lvMax:'¡Llegaste al nivel más alto!',lvUp:(n,ic,rw)=>' '+ic+' ¡Nuevo nivel: '+n+'! Premio: +'+rw+' monedas.',lvHow:'Cada punto te sube de nivel. Cada nivel nuevo te da un premio en monedas.',lvRw:rw=>'+'+rw+' monedas',exit:'Salir',byeT:'¡Gracias por jugar! 👋',byeP:'Tus monedas y tu progreso están guardados. Para cerrar el juego, pulsa el botón atrás o inicio de tu teléfono, o cierra la página.',stay:'Seguir jugando',qrT:'Invita a tus amigos',qrP:'Muestra este código a alguien: lo escanea con la cámara de su teléfono y entra directo al juego.',stage:n=>"¡Nivel "+n+"!",lifeUp:"+1 vida ♥",legH:"<b>Corazón</b>: cada 25 puntos subes de nivel. Si perdiste una vida, cae un corazón: ¡atrápalo para recuperarla!",stG:'Partidas jugadas',stF:'Frutas atrapadas',beat:'¡Reto superado!',chText:(s,u)=>'Hice '+s+' puntos en Atrapa Mangos 🥭 ¿Me ganas? '+u,
+  items:{lejip:'Pirámides de Egipto',lond:'Londres, Inglaterra',rio:'Río, Brasil',chin:'Gran Muralla, China',end:'Taj Mahal, India',chili:'Andes, Chile',puntakana:'Punta Cana, Rep. Dominicana',potoprens:'Puerto Príncipe',labadi:'Playa Labadee',fore:'Selva amazónica',deze:'Desierto',plajlannwit:'Playa de noche',tokyo:'Tokio de noche',okenn:'Sin animal',lapen:'Conejo',chat:'Gato',chen:'Perro',makak:'Mono',bef:'Vaca',lyon:'León',elefan:'Elefante',poul:'Gallina',kabrit:'Cabra',kochon:'Cerdo',chwal:'Caballo',jako:'Loro',panye:'Canasta de paja',drapo:'Canasta azul y roja',kivet:'Palangana de metal',chapo:'Sombrero de paja',mango:'Mango',zaboka:'Aguacate',kenep:'Mamoncillo',kanpay:'Campo',jakmel:'Playa de Jacmel',kenskoff:'Kenskoff de noche',pom:'Manzana',fig:'Plátano',kokoye:'Coco',seriz:'Cereza',nyc:'Nueva York',pari:'París',meksik:'México',afrik:'Sabana africana',montreal:'Montreal en invierno'}}
 };
 let lang='ht';
 try{const s=localStorage.getItem('ramase-mango-lang');if(L10N[s])lang=s;else{const n=(navigator.languages||[navigator.language||'']).map(x=>String(x).slice(0,2).toLowerCase()).find(x=>L10N[x]);if(n)lang=n}}catch(e){}
 const T=k=>L10N[lang][k]!==undefined?L10N[lang][k]:L10N.ht[k];
-let ovMode='idle',ovRec=false,ovLvl=-1,ovLvlRw=0;
+let ovMode='idle',ovRec=false,ovLvl=-1,ovLvlRw=0,ovLvl0=0,ovBonus=0,ovBonusP=0;
+// pets a level unlocks, and a line that shows what the next level brings
+const petsAt=k=>typeof PETS==='undefined'?'':Object.keys(PETS).filter(p=>PETS[p].lv===k).map(p=>PETS[p].e).join('');
+function tease(){const i=lvlOf(prof.xp),N=LEVELS[i+1];return N?T('tease')(T('lv')[N.id]+' '+N.ic,N.xp-prof.xp,petsAt(i+1),N.bn):''}
 // ---- challenge a friend: the link carries the score to beat as #defi-NN ----
 const SITE='https://kenepgames.github.io/';// public address of the game
 let target=0,beatShown=false,rival='';
@@ -324,7 +328,7 @@ function shareUrl(){
 const PCOLS=['#ff9a1f','#e2462a','#3aa34a','#2b6fe0','#9b4dca','#ffd23f'];
 let prof={name:'',color:0,games:0,fruits:0,xp:0},pendingStart=false;
 // levels: every point scored (xp) climbs the ladder; each new level pays a coin prize
-const LEVELS=[{id:'bwonz',xp:0,ic:'🥉',rw:0},{id:'ajan',xp:300,ic:'🥈',rw:100},{id:'lo',xp:1000,ic:'🥇',rw:250},{id:'diaman',xp:2500,ic:'💎',rw:500},{id:'lejand',xp:6000,ic:'👑',rw:1000}];
+const LEVELS=[{id:'bwonz',xp:0,ic:'🥉',rw:0,bn:0},{id:'ajan',xp:300,ic:'🥈',rw:100,bn:10},{id:'lo',xp:1000,ic:'🥇',rw:250,bn:20},{id:'diaman',xp:2500,ic:'💎',rw:500,bn:35},{id:'lejand',xp:6000,ic:'👑',rw:1000,bn:50},{id:'chanpyon',xp:12000,ic:'🏆',rw:2000,bn:75}];
 const lvlOf=x=>{let i=0;while(i+1<LEVELS.length&&x>=LEVELS[i+1].xp)i++;return i};
 function loadProf(d){
   let p=d&&d.prof;
@@ -337,7 +341,7 @@ function paintLvl(){
   const pct=N?Math.round((prof.xp-L.xp)/(N.xp-L.xp)*100):100;
   $('plv').innerHTML='<div class="lvh"><span class="lvi">'+L.ic+'</span><span><small>'+T('lvTitle')+'</small><b>'+T('lv')[L.id]+'</b></span></div>'+
     '<div class="bar"><i style="width:'+pct+'%"></i></div><p class="lvn">'+(N?T('lvNext')(T('lv')[N.id],N.xp-prof.xp):T('lvMax'))+'</p>'+
-    '<ol class="lvl">'+LEVELS.map((v,k)=>'<li'+(k<=i?' class="ok"':'')+'><span>'+v.ic+'</span>'+T('lv')[v.id]+'<em>'+(v.rw?T('lvRw')(v.rw):'')+'</em></li>').join('')+'</ol><p class="lvn">'+T('lvHow')+'</p>';
+    '<ol class="lvl">'+LEVELS.map((v,k)=>'<li'+(k<=i?' class="ok"':'')+'><span>'+v.ic+'</span>'+T('lv')[v.id]+'<em>'+(v.rw?T('lvRw')(v.rw):'')+(v.bn?' · '+T('lvPerk')(v.bn):'')+(petsAt(k)?' · '+petsAt(k):'')+'</em></li>').join('')+'</ol><p class="lvn">'+T('lvHow')+'</p>';
 }
 function paintProf(){
   $('pname').textContent=(prof.name||T('guest'))+' '+LEVELS[lvlOf(prof.xp)].ic;
@@ -371,10 +375,10 @@ function paintOv(){
   $('quit').hidden=ovMode!=='paused';$('toShop').hidden=ovMode==='paused';
   if(ovMode!=='over')$('shr').hidden=true;
   if(ovMode==='idle'){
-    ovT.textContent=target?T('chTitle')(rival):T('ready');ovP.textContent=target?T('chBanner')(target):T('help');go.textContent=T('start')}
+    ovT.textContent=target?T('chTitle')(rival):T('ready');ovP.textContent=target?T('chBanner')(target):T('help')+(prof.xp?tease():'');go.textContent=T('start')}
   else if(ovMode==='over'){
     ovT.textContent=ovRec?T('newRec'):T('over');
-    ovP.textContent=T('overMsg')(score,best,ovRec)+(target?(score>target?T('chWin')(rival):T('chLose')(target-score+1,rival)):'')+(ovLvl>0?T('lvUp')(T('lv')[LEVELS[ovLvl].id],LEVELS[ovLvl].ic,ovLvlRw):'');
+    ovP.textContent=T('overMsg')(score,best,ovRec)+(target?(score>target?T('chWin')(rival):T('chLose')(target-score+1,rival)):'')+(ovBonus>0?T('lvBonus')(ovBonus,ovBonusP):'')+(ovLvl>0?T('lvUp')(T('lv')[LEVELS[ovLvl].id],LEVELS[ovLvl].ic,ovLvlRw)+(()=>{let e='';for(let k=ovLvl0+1;k<=ovLvl;k++)e+=petsAt(k);return e?T('newPets')(e):''})():'')+tease();
     go.textContent=T('again')}
   else if(ovMode==='paused'){ovT.textContent=T('paused');ovP.textContent=T('pausedMsg')(score);go.textContent=T('resume')}
   else if(ovMode==='bye'){ovT.textContent=T('byeT');ovP.textContent=T('byeP');go.textContent=T('stay')}
@@ -398,7 +402,7 @@ try{muted=localStorage.getItem('ramase-mango-mute')==='1'}catch(e){}
 function audio(){
   if(muted)return null;
   if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}
-  if(ac.state==='suspended')ac.resume().catch(()=>{});
+  if(ac.state!=='running'){try{const p=ac.resume();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
   return ac;
 }
 function tone(f1,f2,dur,type,vol,delay,at){
@@ -526,8 +530,9 @@ function over(){
   setTimeout(rec?sfx.record:sfx.over,250);
   if(rec){best=score;bestEl.textContent=best;saveBest()}
   const l0=lvlOf(prof.xp);prof.xp+=score;const l1=lvlOf(prof.xp);ovLvl=-1;
-  if(l1>l0){let rw=0;for(let k=l0+1;k<=l1;k++)rw+=LEVELS[k].rw;prog.coins+=rw;ovLvl=l1;ovLvlRw=rw;setTimeout(sfx.record,900)}
-  prog.coins+=score;saveProg();renderShop();track('games',1);prof.games++;saveProf();paintProf();
+  if(l1>l0){let rw=0;for(let k=l0+1;k<=l1;k++)rw+=LEVELS[k].rw;prog.coins+=rw;ovLvl=l1;ovLvlRw=rw;ovLvl0=l0;setTimeout(sfx.record,900)}
+  ovBonus=Math.round(score*LEVELS[l0].bn/100);ovBonusP=LEVELS[l0].bn;
+  prog.coins+=score+ovBonus;saveProg();renderShop();track('games',1);prof.games++;saveProf();paintProf();
   ovMode='over';ovRec=rec;paintOv();ov.hidden=false;go.focus({preventScroll:true});
 }
 
@@ -572,10 +577,66 @@ const PLACES={
   pari:{sky:['#86bdf2','#ffe1ee'],sun:['rgba(255,255,230,.4)','#fffbe0',.22,.2],deco:'paris',ground:['#c9b896','#9e8c6a'],grass:'#5aa64f',leaf:['#24603a','#337a45','#4b9650','#6db360']},
   meksik:{sky:['#ff8a3c','#ffe08a'],sun:['rgba(255,240,180,.4)','#fff3c0',.78,.3],hills:['#e8b46a','#d39a4c','#bd8238'],deco:'pyramid',ground:['#d9a35a','#a8732f'],grass:'#8aa63a',leaf:['#2f6a2a','#3f8335','#5a9c3f','#7cb84e']},
   afrik:{sky:['#ff5e3a','#ffc76b'],sun:['rgba(255,220,150,.35)','#ffe6a0',.5,.5],hills:['#c9a04a','#ad8533','#8f6b28'],deco:'acacia',ground:['#b5853f','#835a25'],grass:'#a3a83c',leaf:['#40601f','#557a28','#6e9433','#8aad3f']},
+  potoprens:{sky:['#5ab0f0','#d6f0ff'],sun:['rgba(255,250,210,.4)','#fff6c8',.2,.22],hills:['#5fae55','#3d8f45','#2a7038'],deco:'city',ground:['#9a6a34','#6e4520'],grass:'#4f9e47',leaf:['#1e5a2c','#2e7a3a','#3f9a46','#58b257']},
+  labadi:{sky:['#ff7eb3','#ffd29a'],sun:['rgba(255,230,190,.45)','#fff0c8',.5,.5],sea:true,ground:['#f6d899','#ddb066'],grass:'#ecc781',leaf:['#1f6a33','#2f8a42','#45a84f','#6cc35f']},
+  fore:{sky:['#6fc79b','#e6ffe9'],sun:['rgba(255,255,220,.35)','#fffbe0',.7,.2],hills:['#1f7a3a','#16602d','#0f4a22'],ground:['#5a3d22','#3a2614'],grass:'#2f7a35',leaf:['#0d3b1c','#14522a','#1e6b35','#2f8a42']},
+  deze:{sky:['#ffb86b','#fff0c4'],sun:['rgba(255,240,200,.45)','#fff6d0',.75,.22],hills:['#f0c27a','#e0a95a','#c98c3e'],ground:['#e3b46a','#b9853f'],grass:'#d6a65a',leaf:['#4a6a2a','#5d7f33','#77983f','#93b14c']},
+  plajlannwit:{sky:['#0a1530','#2b2f6b'],moon:true,sun:['rgba(220,230,255,.18)','#f4f1dc',.78,.2],sea:true,seaC:['#0d2a52','#1d5f8a'],ground:['#8c7a5c','#5e4f38'],grass:'#7a6a4e',leaf:['#0f2f1d','#174428','#225a33','#2f6e3e']},
+  tokyo:{sky:['#140c33','#6a2f80'],moon:true,sun:['rgba(255,190,230,.2)','#ffe3f2',.2,.2],deco:'city',ground:['#3c3f4a','#24262d'],grass:'#d45c9a',leaf:['#3a1d4a','#5a2a6a','#ff7fbf','#ffb3d9']},
+  lejip:{sky:['#ffb35c','#ffeec2'],sun:['rgba(255,240,190,.45)','#fff4c8',.18,.22],deco:'egypt',ground:['#e3b46a','#b9853f'],grass:'#d9b06a',leaf:['#3f6a2a','#4f8233','#6a9c3f','#8ab14c']},
+  lond:{sky:['#8fa3b8','#dfe6ee'],sun:['rgba(255,255,255,.3)','#f4f6f8',.25,.2],hills:['#7aa36a','#5f8a55','#4a7045'],deco:'london',ground:['#6b6f78','#4a4d55'],grass:'#5f8a55',leaf:['#2a4a32','#355c3d','#4a7a50','#6a9a6a']},
+  rio:{sky:['#38a7e8','#c9efff'],sun:['rgba(255,250,210,.45)','#fff7c4',.88,.14],sea:true,deco:'rio',ground:['#f3d38e','#d9ac5c'],grass:'#e9c37a',leaf:['#1f6a33','#2f8a42','#45a84f','#6cc35f']},
+  chin:{sky:['#ffcf9a','#fff3dd'],sun:['rgba(255,220,180,.4)','#ffe9c8',.82,.2],hills:['#6aa860','#4f8f4a','#3a7038'],deco:'china',ground:['#8a6a44','#5e4528'],grass:'#5f9a4a',leaf:['#1e5a2c','#2e7a3a','#3f9a46','#58b257']},
+  end:{sky:['#ff9a5a','#ffe0b0'],sun:['rgba(255,220,170,.4)','#ffe8c0',.15,.2],deco:'taj',ground:['#c98a5a','#9a6038'],grass:'#7aa64a',leaf:['#2f6a2a','#3f8335','#5a9c3f','#7cb84e']},
+  chili:{sky:['#5fb2ff','#e2f3ff'],sun:['rgba(255,255,230,.4)','#fffbe0',.15,.16],deco:'andes',ground:['#7a5a3a','#553c24'],grass:'#5aa64f',leaf:['#24603a','#337a45','#4b9650','#6db360']},
+  puntakana:{sky:['#3ec6ff','#e8fbff'],sun:['rgba(255,255,220,.45)','#fffbe0',.8,.16],sea:true,seaC:['#0f9fc0','#5fe0e0'],ground:['#fbf1d8','#e8d3a6'],grass:'#f3e4bd',leaf:['#1f6a33','#2f8a42','#45a84f','#6cc35f']},
   montreal:{sky:['#9cc2e8','#eef6ff'],sun:['rgba(255,255,255,.35)','#ffffff',.8,.18],hills:['#f4f8fc','#dfe9f3','#c9d8e8'],deco:'snow',ground:['#ffffff','#d5e1ec'],grass:'#e6eef6',leaf:['#1d4a3a','#2a5f4a','#e9f3fb','#ffffff']}
 };
 // scenery for the world places
 const DECO={
+  egypt(){
+    const b=H*.9,pyr=(x,w,h)=>{ctx.fillStyle='#d9a35a';ctx.beginPath();ctx.moveTo(x-w/2,b);ctx.lineTo(x,b-h);ctx.lineTo(x+w/2,b);ctx.fill();
+      ctx.fillStyle='#b9853f';ctx.beginPath();ctx.moveTo(x,b-h);ctx.lineTo(x+w/2,b);ctx.lineTo(x+w*.08,b);ctx.fill()};
+    pyr(W*.78,W*.36,H*.2);pyr(W*.3,W*.62,H*.36);pyr(W*.58,W*.48,H*.28);
+    ctx.strokeStyle='#5a3d22';ctx.lineWidth=Math.max(3,W*.012);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(W*.93,b);ctx.quadraticCurveTo(W*.91,b-H*.12,W*.94,b-H*.2);ctx.stroke();
+    ctx.fillStyle='#2f8a42';for(let i=0;i<5;i++){ctx.save();ctx.translate(W*.94,b-H*.2);ctx.rotate(-2.6+i*.55);ctx.beginPath();ctx.ellipse(H*.05,0,H*.055,H*.012,0,0,7);ctx.fill();ctx.restore()}
+  },
+  london(){
+    const b=H*.9,x=W*.74,w=W*.085,h=H*.5;
+    ctx.fillStyle='#8a6a3c';ctx.fillRect(W*.05,b-H*.16,W*.6,H*.16);
+    for(let i=0;i<6;i++){const tx4=W*(.08+i*.1);ctx.fillRect(tx4,b-H*.21,W*.03,H*.05);ctx.beginPath();ctx.moveTo(tx4-W*.005,b-H*.21);ctx.lineTo(tx4+W*.015,b-H*.25);ctx.lineTo(tx4+W*.035,b-H*.21);ctx.fill()}
+    ctx.fillStyle='rgba(255,230,160,.6)';for(let i=0;i<12;i++)ctx.fillRect(W*(.07+i*.048),b-H*.12,W*.015,H*.05);
+    ctx.fillStyle='#7a5a30';ctx.fillRect(x-w/2,b-h,w,h);
+    ctx.beginPath();ctx.moveTo(x-w*.6,b-h);ctx.lineTo(x,b-h-H*.1);ctx.lineTo(x+w*.6,b-h);ctx.fill();
+    const cy=b-h+w*.7;ctx.fillStyle='#fff6dc';ctx.beginPath();ctx.arc(x,cy,w*.36,0,7);ctx.fill();
+    ctx.strokeStyle='#2a1a0a';ctx.lineWidth=Math.max(1.5,w*.05);ctx.beginPath();ctx.moveTo(x,cy);ctx.lineTo(x,cy-w*.26);ctx.moveTo(x,cy);ctx.lineTo(x+w*.18,cy);ctx.stroke();
+  },
+  rio(){
+    const b=H*.62;ctx.fillStyle='#3f7d4a';
+    ctx.beginPath();ctx.moveTo(W*.02,b);ctx.quadraticCurveTo(W*.06,H*.3,W*.2,H*.32);ctx.quadraticCurveTo(W*.3,H*.36,W*.34,b);ctx.fill();
+    ctx.fillStyle='#2f6a3a';ctx.beginPath();ctx.moveTo(W*.48,b);ctx.lineTo(W*.7,H*.26);ctx.lineTo(W*.92,b);ctx.fill();
+    const x=W*.7,y=H*.26,s=H*.07;ctx.fillStyle='#eef0f2';ctx.fillRect(x-s*.09,y-s,s*.18,s);ctx.fillRect(x-s*.45,y-s*.8,s*.9,s*.13);ctx.beginPath();ctx.arc(x,y-s*1.05,s*.11,0,7);ctx.fill();
+  },
+  china(){
+    const pts=[];for(let i=0;i<=24;i++){const x=W*i/24;pts.push([x,H*(.64+.07*Math.sin(i/24*7+1))])}
+    ctx.strokeStyle='#a88d63';ctx.lineWidth=H*.03;ctx.lineJoin='round';ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();
+    ctx.fillStyle='#a88d63';pts.forEach((p,i)=>{if(i%2===0)ctx.fillRect(p[0]-W*.008,p[1]-H*.03,W*.016,H*.015)});
+    [4,12,20].forEach(i=>{const p=pts[i];ctx.fillStyle='#96794f';ctx.fillRect(p[0]-W*.035,p[1]-H*.08,W*.07,H*.08);ctx.fillStyle='#7a2a22';ctx.beginPath();ctx.moveTo(p[0]-W*.05,p[1]-H*.08);ctx.lineTo(p[0],p[1]-H*.12);ctx.lineTo(p[0]+W*.05,p[1]-H*.08);ctx.fill()});
+  },
+  taj(){
+    const b=H*.9,x=W*.5,w=W*.4;ctx.fillStyle='#f4efe6';
+    ctx.fillRect(x-w/2,b-H*.18,w,H*.18);ctx.fillStyle='#ddd3c2';ctx.fillRect(x-w*.12,b-H*.15,w*.24,H*.15);
+    ctx.fillStyle='#f4efe6';ctx.beginPath();ctx.ellipse(x,b-H*.2,w*.2,H*.12,0,Math.PI,0);ctx.fill();ctx.fillRect(x-w*.2,b-H*.2,w*.4,H*.03);
+    ctx.fillRect(x-W*.004,b-H*.36,W*.008,H*.05);
+    [-.62,-.5,.5,.62].forEach(d=>{const mx=x+w*d;ctx.fillStyle='#f4efe6';ctx.fillRect(mx-W*.012,b-H*.3,W*.024,H*.3);ctx.beginPath();ctx.arc(mx,b-H*.3,W*.018,Math.PI,0);ctx.fill()});
+    ctx.fillStyle='rgba(120,190,230,.6)';ctx.fillRect(x-w*.1,b-H*.012,w*.2,H*.012);
+  },
+  andes(){
+    const b=H*.9,peak=(x,w,h,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x-w/2,b);ctx.lineTo(x,b-h);ctx.lineTo(x+w/2,b);ctx.fill();
+      ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(x-w*.14,b-h*.72);ctx.lineTo(x,b-h);ctx.lineTo(x+w*.14,b-h*.72);ctx.lineTo(x+w*.05,b-h*.78);ctx.lineTo(x-w*.03,b-h*.7);ctx.fill()};
+    peak(W*.25,W*.7,H*.52,'#6f7f99');peak(W*.72,W*.8,H*.6,'#5d6c86');peak(W*.5,W*.5,H*.4,'#7d8da6');
+    ctx.fillStyle='#5aa64f';ctx.beginPath();ctx.moveTo(0,b);ctx.quadraticCurveTo(W*.3,H*.76,W*.6,H*.82);ctx.quadraticCurveTo(W*.85,H*.86,W,H*.8);ctx.lineTo(W,b);ctx.fill();
+  },
   city(){
     let s=5;const r=()=>(s=s*16807%2147483647)/2147483647,b=H*.9,ws=Math.max(2,W*.008);
     // tall tower with a spire
@@ -644,7 +705,7 @@ function drawBg(){
   ctx.fillStyle=P.sun[1];ctx.beginPath();ctx.arc(W*sx,H*sy,W*.11,0,7);ctx.fill();
   ctx.restore();
   if(P.sea){
-    g=ctx.createLinearGradient(0,H*.58,0,H*.9);g.addColorStop(0,'#1a7fc0');g.addColorStop(1,'#3cc4d8');
+    g=ctx.createLinearGradient(0,H*.58,0,H*.9);g.addColorStop(0,P.seaC?P.seaC[0]:'#1a7fc0');g.addColorStop(1,P.seaC?P.seaC[1]:'#3cc4d8');
     ctx.fillStyle=g;ctx.fillRect(0,H*.58,W,H*.33);
     ctx.strokeStyle='rgba(255,255,255,.45)';ctx.lineWidth=2;
     for(let r=0;r<5;r++){const y=H*(.62+r*.06),o=(t*20+r*37)%60;ctx.beginPath();for(let x=-60+o;x<W;x+=60){ctx.moveTo(x,y);ctx.quadraticCurveTo(x+15,y-5,x+30,y)}ctx.stroke()}
@@ -801,29 +862,44 @@ function drawBasket(x,y,w,kind,gy){
 const SHOP={
   basket:[{id:'panye',name:'Panye pay',price:0},{id:'drapo',name:'Panye ble-wouj',price:100},{id:'kivet',name:'Kivèt metal',price:200},{id:'chapo',name:'Chapo pay',price:350}],
   fruit:[{id:'mango',price:0},{id:'zaboka',price:120},{id:'pom',price:150},{id:'fig',price:180},{id:'kenep',price:250},{id:'seriz',price:300},{id:'kokoye',price:350}],
-  place:[{id:'kanpay',price:0},{id:'jakmel',price:200},{id:'nyc',price:300},{id:'meksik',price:300},{id:'pari',price:350},{id:'afrik',price:350},{id:'kenskoff',price:400},{id:'montreal',price:450}],
-  pet:[{id:'okenn',price:0},{id:'poul',price:250},{id:'kabrit',price:500},{id:'kochon',price:800},{id:'chwal',price:1200},{id:'jako',price:1800}]
+  place:[{id:'kanpay',price:0},{id:'jakmel',price:200},{id:'nyc',price:300},{id:'meksik',price:300},{id:'pari',price:350},{id:'afrik',price:350},{id:'potoprens',price:300},{id:'labadi',price:400},{id:'kenskoff',price:400},{id:'montreal',price:450},{id:'fore',price:450},{id:'deze',price:500},{id:'plajlannwit',price:550},{id:'tokyo',price:650},{id:'puntakana',price:400},{id:'rio',price:500},{id:'lejip',price:550},{id:'chili',price:550},{id:'chin',price:600},{id:'end',price:600},{id:'lond',price:650}],
+  pet:[]
 };
-// pets: unlocked by player level (LEVELS index), they run to eat fruit about to hit the ground.
-// cd = seconds between two fruits, sp = running speed (share of the board width per second)
-const PETS={okenn:{e:'',lv:0,cd:0,sp:0},poul:{e:'🐔',lv:1,cd:5,sp:.35},kabrit:{e:'🐐',lv:1,cd:4,sp:.45},kochon:{e:'🐷',lv:2,cd:3.2,sp:.5},chwal:{e:'🐴',lv:3,cd:2.5,sp:.7},jako:{e:'🦜',lv:4,cd:1.8,sp:.9,fly:1}};
+// pets: each has 4 qualities from 1 to 5: [size, capacity, strength, intelligence] (+1 = flies).
+// size = how far it reaches and how big it looks; capacity = how often it can eat;
+// strength = how fast it runs; intelligence = goes for gold fruit first (3+), also grabs hearts for you (5).
+// Price and the level needed both grow with the total of the 4 qualities.
+const PSTAT={poul:['🐔',1,2,1,1],lapen:['🐇',1,2,2,2],chat:['🐈',2,2,2,3],kabrit:['🐐',2,3,3,2],jako:['🦜',1,3,2,5,1],kochon:['🐷',3,4,2,2],
+  chen:['🐕',2,3,3,4],makak:['🐒',2,3,3,5],bef:['🐄',5,4,4,1],chwal:['🐴',4,3,5,3],lyon:['🦁',4,4,5,4],elefan:['🐘',5,5,5,4]};
+const PETS={okenn:{e:'',lv:0,cd:0,sp:0,st:[0,0,0,0],price:0}};
+Object.keys(PSTAT).forEach(k=>{const s=PSTAT[k],tot=s[1]+s[2]+s[3]+s[4];
+  PETS[k]={e:s[0],st:[s[1],s[2],s[3],s[4]],fly:!!s[5],size:s[1],cd:6.5-s[2],sp:.25+s[3]*.12,smart:s[4],
+    lv:tot<=7?1:tot<=11?2:tot<=14?3:4,price:Math.round(tot*tot*8/50)*50}});
+SHOP.pet=[{id:'okenn',price:0}].concat(Object.keys(PSTAT).sort((a,b)=>PETS[a].price-PETS[b].price||PETS[a].lv-PETS[b].lv).map(k=>({id:k,price:PETS[k].price})));
+SHOP.place.sort((a,b)=>a.price-b.price);
 let pet={x:0,dir:-1,cd:0,eat:0};
 const petY=()=>PETS[prog.eq.pet]&&PETS[prog.eq.pet].fly?H*.8:H*.985;
 function petStep(dt,bw){
   const P=PETS[prog.eq.pet];if(!P||!P.e)return;
   pet.cd-=dt;pet.eat=Math.max(0,pet.eat-dt);
-  const gy=petY();let tg=null;
-  for(const it of items){if(it.done||it.type==='rock'||it.type==='heart')continue;if(Math.abs(it.x-bx)<bw/2+it.r)continue;if(!tg||it.y>tg.y)tg=it}
+  const gy=petY(),reach=R()*(1.2+P.size*.3);let tg=null,best=-1e9;
+  for(const it of items){
+    if(it.done||it.type==='rock')continue;
+    if(it.type==='heart'&&(P.smart<5||lives>=3))continue;
+    if(it.type!=='heart'&&Math.abs(it.x-bx)<bw/2+it.r)continue;
+    const k=it.y+(P.smart>=3&&(it.type==='gold'||it.type==='heart')?H:0);if(k>best){best=k;tg=it}}
   const goal=tg?tg.x:(bx<W/2?W*.82:W*.18),d=goal-pet.x,sp=W*P.sp*dt;
   if(Math.abs(d)>2){pet.dir=d>0?1:-1;pet.x+=Math.max(-sp,Math.min(sp,d))}
-  if(tg&&pet.cd<=0&&tg.y>=gy-R()*2.6&&Math.abs(tg.x-pet.x)<R()*1.8){
-    tg.done=true;pet.cd=P.cd;pet.eat=.4;const g=tg.type==='gold'?5:1;score+=g;scEl.textContent=score;sfx.catch();
-    prof.fruits++;track('fruit',1);track('best',score,true);pops.push({x:pet.x,y:gy-R()*2.4,txt:'+'+g+' '+P.e,c:'#fff6e4',a:1})}
+  if(tg&&pet.cd<=0&&tg.y>=gy-reach*1.5&&Math.abs(tg.x-pet.x)<reach){
+    tg.done=true;pet.cd=P.cd;pet.eat=.4;
+    if(tg.type==='heart'){lives=Math.min(3,lives+1);setLives();sfx.gold();pops.push({x:pet.x,y:gy-reach*1.4,txt:T('lifeUp')+' '+P.e,c:'#ff6b81',a:1.4});return}
+    const g=tg.type==='gold'?5:1;score+=g;scEl.textContent=score;g>1?sfx.gold():sfx.catch();
+    prof.fruits++;track('fruit',1);if(g>1)track('gold',1);track('best',score,true);pops.push({x:pet.x,y:gy-reach*1.4,txt:'+'+g+' '+P.e,c:g>1?'#ffd23f':'#fff6e4',a:1})}
 }
 function drawPet(){
   const P=PETS[prog.eq.pet];if(!P||!P.e)return;
   if(!pet.x)pet.x=W*.2;
-  const s=Math.round(R()*2.4*(pet.eat>0?1.2:1)),bob=state==='play'?Math.abs(Math.sin(t*10))*R()*.25:0;
+  const s=Math.round(R()*(1.6+P.size*.35)*(pet.eat>0?1.2:1)),bob=state==='play'?Math.abs(Math.sin(t*10))*R()*.25:0;
   ctx.save();ctx.translate(pet.x,petY()-bob);if(pet.dir>0)ctx.scale(-1,1);
   ctx.font=s+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';ctx.textAlign='center';ctx.textBaseline='bottom';
   ctx.globalAlpha=state==='play'&&pet.cd>0?.75:1;ctx.fillText(P.e,0,0);ctx.restore();
@@ -881,7 +957,7 @@ function renderShop(){
     const own=prog.own.includes(it.id),eq=prog.eq[tab]===it.id,poor=!own&&prog.coins<it.price;
     const need=tab==='pet'?PETS[it.id].lv:0,lock=!own&&lvlOf(prof.xp)<need;
     const label=eq?T('using'):own?T('choose'):lock?T('petLock')(T('lv')[LEVELS[need].id]+' '+LEVELS[need].ic):poor?T('missing')(it.price-prog.coins):T('buy');
-    return '<button type="button" class="it'+(eq?' eq':'')+'" data-id="'+it.id+'"'+(poor||lock?' disabled':'')+'><canvas width="144" height="144"></canvas><span>'+T('items')[it.id]+(HOME[tab]===it.id?' 🏠':'')+'</span><span class="pr">'+(own?(eq?'✓':T('yours')):it.price+' '+T('unit'))+'</span><span class="lb">'+label+'</span></button>';
+    return '<button type="button" class="it'+(eq?' eq':'')+'" data-id="'+it.id+'"'+(poor||lock?' disabled':'')+'><canvas width="144" height="144"></canvas><span>'+T('items')[it.id]+(HOME[tab]===it.id?' 🏠':'')+'</span>'+(tab==='pet'&&it.id!=='okenn'?'<span class="stt">📏'+PETS[it.id].st[0]+' 🍽️'+PETS[it.id].st[1]+' 💪'+PETS[it.id].st[2]+' 🧠'+PETS[it.id].st[3]+(PETS[it.id].fly?' 🪶':'')+'</span>':'')+'<span class="pr">'+(own?(eq?'✓':T('yours')):it.price+' '+T('unit'))+'</span><span class="lb">'+label+'</span></button>';
   }).join('');
   $('petInfo').hidden=tab!=='pet';$('petInfo').textContent=T('petInfo');
   listEl.querySelectorAll('.it').forEach(b=>preview(b.querySelector('canvas'),tab,b.dataset.id));
