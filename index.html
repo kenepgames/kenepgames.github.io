@@ -182,7 +182,9 @@ button svg,a svg{pointer-events:none}
         <button type="button" class="tab" role="tab" data-tab="basket" data-i="tabB">Panye</button>
         <button type="button" class="tab" role="tab" data-tab="fruit" data-i="tabF">Fwi</button>
         <button type="button" class="tab" role="tab" data-tab="place" data-i="tabP">Kote</button>
+        <button type="button" class="tab" role="tab" data-tab="pet" data-i="tabA">Bèt</button>
       </div>
+      <p class="note" id="petInfo" hidden></p>
       <div class="shop" id="shopList"></div>
     </div>
     <div class="card qrc">
@@ -231,7 +233,7 @@ const L10N={
 ht:{title:'Ramase Mango',langLabel:'Lang',sub:'Deplase panye a pou ranmase fwi yo. Pa kite wòch tonbe ladan l!',pts:'Pwen',best:'Rekò',coins:'Kòb',unit:'kòb',
   sndOn:'Son limen',sndOff:'Son etenn',board:'Tablo jwèt Ramase Mango',ready:'Ou pare?',help:'Glise dwèt ou oswa sourit la, oswa sèvi ak flèch ← → sou klavye a.',
   start:'Kòmanse',shop:'Boutik',left:'Ale agoch',right:'Ale adwat',daily:'Objektif jodi a',have:'Ou gen',walletTail:'kòb. Chak pwen ou fè nan yon pati vin 1 kòb.',
-  cats:'Kategori boutik',tabB:'Panye',tabF:'Fwi',tabP:'Kote',how:'Kijan pou jwe',
+  cats:'Kategori boutik',tabB:'Panye',tabF:'Fwi',tabP:'Kote',tabA:'Bèt',petLock:n=>'🔒 Nivo '+n,petInfo:'Bèt ou a kouri manje fwi ki prèt pou tonbe atè, e chak fwi li manje ba ou pwen. Chak bèt gen yon nivo ou dwe rive anvan ou ka achte l.',how:'Kijan pou jwe',
   legF:'<b>Fwi</b> (mango, zaboka, kenèp): +1 pwen. Si ou kite youn tonbe atè, ou pèdi yon lavi.',
   legG:'<b>Fwi lò</b>: +5 pwen. Li ra, kidonk pa rate l!',legR:'<b>Wòch</b>: si l tonbe nan panye a, ou pèdi yon lavi.',
   note:'Plis ou fè pwen, plis jwèt la vin vit, e plis mizik la akselere. Si ou ranmase plizyè fwi youn apre lòt, son an monte. Bouton son an anlè adwat.',
@@ -245,11 +247,11 @@ ht:{title:'Ramase Mango',langLabel:'Lang',sub:'Deplase panye a pou ranmase fwi y
   chWin:n=>' Ou bat '+(n||'zanmi w')+'!',chLose:(d,n)=>' Ou manke '+d+' pwen pou bat '+(n||'zanmi w')+'.',
   profile:'Pwofil ou',nick:'Pseudo (non jwè w)',needName:'Ekri yon pseudo ant 2 ak 16 karaktè.',color:'Koulè',save:'Anrejistre',guest:'Jwè',
   lv:{bwonz:'Bwonz',ajan:'Ajan',lo:'Lò',diaman:'Diaman',lejand:'Lejand'},lvTitle:'Nivo ou',lvNext:(n,x)=>'Ankò '+x+' pwen pou w rive '+n,lvMax:'Ou rive nan pi wo nivo a!',lvUp:(n,ic,rw)=>' '+ic+' Nouvo nivo: '+n+'! Prim: +'+rw+' kòb.',lvHow:'Chak pwen ou fè fè w monte nivo. Chak nouvo nivo ba ou yon prim kòb.',lvRw:rw=>'+'+rw+' kòb',exit:'Soti',byeT:'Mèsi paske w jwe! 👋',byeP:'Tout kòb ak pwogrè w sove. Pou fèmen jwèt la, peze bouton retou oswa lakay telefòn ou, oswa fèmen paj la.',stay:'Rete jwe',qrT:'Envite zanmi w',qrP:'Montre kòd sa a bay yon moun: li eskane l ak kamera telefòn li, epi li antre dirèkteman nan jwèt la.',stage:n=>"Nivo "+n+"!",lifeUp:"+1 lavi ♥",legH:"<b>Kè</b>: chak 25 pwen, ou monte yon nivo. Si w te pèdi yon lavi, yon kè tonbe: ranmase l pou w jwenn lavi a ankò!",stG:'Pati jwe',stF:'Fwi ranmase',beat:'Ou bat li!',chText:(s,u)=>'Mwen fè '+s+' pwen nan Ramase Mango 🥭 Ou ka bat mwen? '+u,
-  items:{panye:'Panye pay',drapo:'Panye ble-wouj',kivet:'Kivèt metal',chapo:'Chapo pay',mango:'Mango',zaboka:'Zaboka',kenep:'Kenèp',kanpay:'Kanpay',jakmel:'Plaj Jakmèl',kenskoff:'Kenskoff lannwit',pom:'Pòm',fig:'Fig',kokoye:'Kokoye',seriz:'Seriz',nyc:'Nouyòk',pari:'Pari',meksik:'Meksik',afrik:'Savann Afrik',montreal:'Monreyal ivè'}},
+  items:{okenn:'Pa gen bèt',poul:'Poul',kabrit:'Kabrit',kochon:'Kochon',chwal:'Chwal',jako:'Jako',panye:'Panye pay',drapo:'Panye ble-wouj',kivet:'Kivèt metal',chapo:'Chapo pay',mango:'Mango',zaboka:'Zaboka',kenep:'Kenèp',kanpay:'Kanpay',jakmel:'Plaj Jakmèl',kenskoff:'Kenskoff lannwit',pom:'Pòm',fig:'Fig',kokoye:'Kokoye',seriz:'Seriz',nyc:'Nouyòk',pari:'Pari',meksik:'Meksik',afrik:'Savann Afrik',montreal:'Monreyal ivè'}},
 fr:{title:'Attrape-Mangue',langLabel:'Langue',sub:'Déplace le panier pour attraper les fruits. Ne laisse pas tomber de pierres dedans !',pts:'Points',best:'Record',coins:'Pièces',unit:'pièces',
   sndOn:'Son activé',sndOff:'Son coupé',board:'Plateau de jeu Attrape-Mangue',ready:'Prêt ?',help:'Glisse le doigt ou la souris, ou utilise les flèches ← → du clavier.',
   start:'Jouer',shop:'Boutique',left:'Aller à gauche',right:'Aller à droite',daily:'Objectifs du jour',have:'Tu as',walletTail:'pièces. Chaque point marqué dans une partie vaut 1 pièce.',
-  cats:'Catégories de la boutique',tabB:'Paniers',tabF:'Fruits',tabP:'Lieux',how:'Comment jouer',
+  cats:'Catégories de la boutique',tabB:'Paniers',tabF:'Fruits',tabP:'Lieux',tabA:'Animaux',petLock:n=>'🔒 Niveau '+n,petInfo:'Ton animal court manger les fruits qui vont tomber par terre, et chaque fruit mangé te donne des points. Chaque animal demande un niveau avant de pouvoir l’acheter.',how:'Comment jouer',
   legF:'<b>Fruits</b> (mangue, avocat, quenette) : +1 point. Si tu en laisses tomber un, tu perds une vie.',
   legG:'<b>Fruit doré</b> : +5 points. Il est rare, ne le rate pas !',legR:'<b>Pierre</b> : si elle tombe dans le panier, tu perds une vie.',
   note:'Plus tu marques, plus le jeu et la musique accélèrent. Attrape plusieurs fruits d’affilée et le son monte. Le bouton du son est en haut à droite.',
@@ -263,11 +265,11 @@ fr:{title:'Attrape-Mangue',langLabel:'Langue',sub:'Déplace le panier pour attra
   chWin:n=>n?' Tu as battu '+n+' !':' Défi réussi !',chLose:(d,n)=>' Il te manquait '+d+' points pour battre '+(n||'ce score')+'.',
   profile:'Ton profil',nick:'Pseudo',needName:'Écris un pseudo de 2 à 16 caractères.',color:'Couleur',save:'Enregistrer',guest:'Joueur',
   lv:{bwonz:'Bronze',ajan:'Argent',lo:'Or',diaman:'Diamant',lejand:'Légende'},lvTitle:'Ton niveau',lvNext:(n,x)=>'Encore '+x+' points pour atteindre '+n,lvMax:'Tu as atteint le niveau le plus haut !',lvUp:(n,ic,rw)=>' '+ic+' Nouveau niveau : '+n+' ! Prime : +'+rw+' pièces.',lvHow:'Chaque point te fait monter de niveau. Chaque nouveau niveau te donne une prime en pièces.',lvRw:rw=>'+'+rw+' pièces',exit:'Quitter',byeT:'Merci d’avoir joué ! 👋',byeP:'Tes pièces et ta progression sont enregistrées. Pour fermer le jeu, appuie sur le bouton retour ou accueil de ton téléphone, ou ferme la page.',stay:'Continuer à jouer',qrT:'Invite tes amis',qrP:'Montre ce code à quelqu’un : il le scanne avec l’appareil photo de son téléphone et arrive directement dans le jeu.',stage:n=>"Niveau "+n+" !",lifeUp:"+1 vie ♥",legH:"<b>Cœur</b> : tous les 25 points, tu montes d’un niveau. Si tu as perdu une vie, un cœur tombe : attrape-le pour la récupérer !",stG:'Parties jouées',stF:'Fruits attrapés',beat:'Défi battu !',chText:(s,u)=>'J’ai marqué '+s+' points à Attrape-Mangue 🥭 Tu peux me battre ? '+u,
-  items:{panye:'Panier en paille',drapo:'Panier bleu et rouge',kivet:'Bassine en métal',chapo:'Chapeau de paille',mango:'Mangue',zaboka:'Avocat',kenep:'Quenette',kanpay:'Campagne',jakmel:'Plage de Jacmel',kenskoff:'Kenskoff la nuit',pom:'Pomme',fig:'Banane',kokoye:'Noix de coco',seriz:'Cerise',nyc:'New York',pari:'Paris',meksik:'Mexique',afrik:'Savane africaine',montreal:'Montréal en hiver'}},
+  items:{okenn:'Aucun animal',poul:'Poule',kabrit:'Chèvre',kochon:'Cochon',chwal:'Cheval',jako:'Perroquet',panye:'Panier en paille',drapo:'Panier bleu et rouge',kivet:'Bassine en métal',chapo:'Chapeau de paille',mango:'Mangue',zaboka:'Avocat',kenep:'Quenette',kanpay:'Campagne',jakmel:'Plage de Jacmel',kenskoff:'Kenskoff la nuit',pom:'Pomme',fig:'Banane',kokoye:'Noix de coco',seriz:'Cerise',nyc:'New York',pari:'Paris',meksik:'Mexique',afrik:'Savane africaine',montreal:'Montréal en hiver'}},
 en:{title:'Mango Catch',langLabel:'Language',sub:'Move the basket to catch the fruit. Don’t let any rocks fall in!',pts:'Score',best:'Best',coins:'Coins',unit:'coins',
   sndOn:'Sound on',sndOff:'Sound off',board:'Mango Catch game board',ready:'Ready?',help:'Slide your finger or mouse, or use the ← → arrow keys.',
   start:'Play',shop:'Shop',left:'Move left',right:'Move right',daily:'Today’s goals',have:'You have',walletTail:'coins. Every point you score in a game earns 1 coin.',
-  cats:'Shop categories',tabB:'Baskets',tabF:'Fruit',tabP:'Places',how:'How to play',
+  cats:'Shop categories',tabB:'Baskets',tabF:'Fruit',tabP:'Places',tabA:'Pets',petLock:n=>'🔒 Level '+n,petInfo:'Your pet runs to eat fruit that is about to hit the ground, and every fruit it eats gives you points. Each pet needs a level before you can buy it.',how:'How to play',
   legF:'<b>Fruit</b> (mango, avocado, genip): +1 point. Let one hit the ground and you lose a life.',
   legG:'<b>Golden fruit</b>: +5 points. It’s rare, so don’t miss it!',legR:'<b>Rock</b>: if it lands in your basket, you lose a life.',
   note:'The more you score, the faster the game and the music get. Catch several fruits in a row and the sound climbs. The sound button is at the top right.',
@@ -281,11 +283,11 @@ en:{title:'Mango Catch',langLabel:'Language',sub:'Move the basket to catch the f
   chWin:n=>' You beat '+(n||'your friend')+'!',chLose:(d,n)=>' You were '+d+' points short of beating '+(n||'your friend')+'.',
   profile:'Your profile',nick:'Nickname',needName:'Enter a nickname of 2 to 16 characters.',color:'Colour',save:'Save',guest:'Player',
   lv:{bwonz:'Bronze',ajan:'Silver',lo:'Gold',diaman:'Diamond',lejand:'Legend'},lvTitle:'Your level',lvNext:(n,x)=>x+' more points to reach '+n,lvMax:'You reached the top level!',lvUp:(n,ic,rw)=>' '+ic+' New level: '+n+'! Prize: +'+rw+' coins.',lvHow:'Every point you score levels you up. Each new level gives you a coin prize.',lvRw:rw=>'+'+rw+' coins',exit:'Exit',byeT:'Thanks for playing! 👋',byeP:'Your coins and progress are saved. To close the game, press your phone’s back or home button, or close the page.',stay:'Keep playing',qrT:'Invite your friends',qrP:'Show this code to someone: they scan it with their phone camera and go straight into the game.',stage:n=>"Level "+n+"!",lifeUp:"+1 life ♥",legH:"<b>Heart</b>: every 25 points you reach a new level. If you lost a life, a heart falls: catch it to get the life back!",stG:'Games played',stF:'Fruit caught',beat:'Challenge beaten!',chText:(s,u)=>'I scored '+s+' in Mango Catch 🥭 Can you beat me? '+u,
-  items:{panye:'Straw basket',drapo:'Blue and red basket',kivet:'Metal bowl',chapo:'Straw hat',mango:'Mango',zaboka:'Avocado',kenep:'Genip',kanpay:'Countryside',jakmel:'Jacmel beach',kenskoff:'Kenskoff at night',pom:'Apple',fig:'Banana',kokoye:'Coconut',seriz:'Cherry',nyc:'New York',pari:'Paris',meksik:'Mexico',afrik:'African savanna',montreal:'Montreal in winter'}},
+  items:{okenn:'No pet',poul:'Hen',kabrit:'Goat',kochon:'Pig',chwal:'Horse',jako:'Parrot',panye:'Straw basket',drapo:'Blue and red basket',kivet:'Metal bowl',chapo:'Straw hat',mango:'Mango',zaboka:'Avocado',kenep:'Genip',kanpay:'Countryside',jakmel:'Jacmel beach',kenskoff:'Kenskoff at night',pom:'Apple',fig:'Banana',kokoye:'Coconut',seriz:'Cherry',nyc:'New York',pari:'Paris',meksik:'Mexico',afrik:'African savanna',montreal:'Montreal in winter'}},
 es:{title:'Atrapa Mangos',langLabel:'Idioma',sub:'Mueve la canasta para atrapar la fruta. ¡No dejes que caigan piedras dentro!',pts:'Puntos',best:'Récord',coins:'Monedas',unit:'monedas',
   sndOn:'Sonido activado',sndOff:'Sonido desactivado',board:'Tablero de Atrapa Mangos',ready:'¿Listo?',help:'Desliza el dedo o el ratón, o usa las flechas ← → del teclado.',
   start:'Jugar',shop:'Tienda',left:'Mover a la izquierda',right:'Mover a la derecha',daily:'Objetivos de hoy',have:'Tienes',walletTail:'monedas. Cada punto que haces en una partida te da 1 moneda.',
-  cats:'Categorías de la tienda',tabB:'Canastas',tabF:'Frutas',tabP:'Lugares',how:'Cómo jugar',
+  cats:'Categorías de la tienda',tabB:'Canastas',tabF:'Frutas',tabP:'Lugares',tabA:'Animales',petLock:n=>'🔒 Nivel '+n,petInfo:'Tu animal corre a comerse las frutas que van a caer al suelo, y cada fruta que se come te da puntos. Cada animal pide un nivel antes de poder comprarlo.',how:'Cómo jugar',
   legF:'<b>Frutas</b> (mango, aguacate, mamoncillo): +1 punto. Si dejas caer una, pierdes una vida.',
   legG:'<b>Fruta dorada</b>: +5 puntos. Es rara, ¡no la dejes escapar!',legR:'<b>Piedra</b>: si cae en la canasta, pierdes una vida.',
   note:'Cuantos más puntos hagas, más rápido van el juego y la música. Atrapa varias frutas seguidas y el sonido sube. El botón de sonido está arriba a la derecha.',
@@ -299,7 +301,7 @@ es:{title:'Atrapa Mangos',langLabel:'Idioma',sub:'Mueve la canasta para atrapar 
   chWin:n=>n?' ¡Le ganaste a '+n+'!':' ¡Ganaste el reto!',chLose:(d,n)=>' Te faltaron '+d+' puntos para '+(n?'ganarle a '+n:'ganar el reto')+'.',
   profile:'Tu perfil',nick:'Apodo',needName:'Escribe un apodo de 2 a 16 caracteres.',color:'Color',save:'Guardar',guest:'Jugador',
   lv:{bwonz:'Bronce',ajan:'Plata',lo:'Oro',diaman:'Diamante',lejand:'Leyenda'},lvTitle:'Tu nivel',lvNext:(n,x)=>'Te faltan '+x+' puntos para llegar a '+n,lvMax:'¡Llegaste al nivel más alto!',lvUp:(n,ic,rw)=>' '+ic+' ¡Nuevo nivel: '+n+'! Premio: +'+rw+' monedas.',lvHow:'Cada punto te sube de nivel. Cada nivel nuevo te da un premio en monedas.',lvRw:rw=>'+'+rw+' monedas',exit:'Salir',byeT:'¡Gracias por jugar! 👋',byeP:'Tus monedas y tu progreso están guardados. Para cerrar el juego, pulsa el botón atrás o inicio de tu teléfono, o cierra la página.',stay:'Seguir jugando',qrT:'Invita a tus amigos',qrP:'Muestra este código a alguien: lo escanea con la cámara de su teléfono y entra directo al juego.',stage:n=>"¡Nivel "+n+"!",lifeUp:"+1 vida ♥",legH:"<b>Corazón</b>: cada 25 puntos subes de nivel. Si perdiste una vida, cae un corazón: ¡atrápalo para recuperarla!",stG:'Partidas jugadas',stF:'Frutas atrapadas',beat:'¡Reto superado!',chText:(s,u)=>'Hice '+s+' puntos en Atrapa Mangos 🥭 ¿Me ganas? '+u,
-  items:{panye:'Canasta de paja',drapo:'Canasta azul y roja',kivet:'Palangana de metal',chapo:'Sombrero de paja',mango:'Mango',zaboka:'Aguacate',kenep:'Mamoncillo',kanpay:'Campo',jakmel:'Playa de Jacmel',kenskoff:'Kenskoff de noche',pom:'Manzana',fig:'Plátano',kokoye:'Coco',seriz:'Cereza',nyc:'Nueva York',pari:'París',meksik:'México',afrik:'Sabana africana',montreal:'Montreal en invierno'}}
+  items:{okenn:'Sin animal',poul:'Gallina',kabrit:'Cabra',kochon:'Cerdo',chwal:'Caballo',jako:'Loro',panye:'Canasta de paja',drapo:'Canasta azul y roja',kivet:'Palangana de metal',chapo:'Sombrero de paja',mango:'Mango',zaboka:'Aguacate',kenep:'Mamoncillo',kanpay:'Campo',jakmel:'Playa de Jacmel',kenskoff:'Kenskoff de noche',pom:'Manzana',fig:'Plátano',kokoye:'Coco',seriz:'Cereza',nyc:'Nueva York',pari:'París',meksik:'México',afrik:'Sabana africana',montreal:'Montreal en invierno'}}
 };
 let lang='ht';
 try{const s=localStorage.getItem('ramase-mango-lang');if(L10N[s])lang=s;else{const n=(navigator.languages||[navigator.language||'']).map(x=>String(x).slice(0,2).toLowerCase()).find(x=>L10N[x]);if(n)lang=n}}catch(e){}
@@ -504,7 +506,7 @@ function setLives(){livesEl.textContent='♥'.repeat(lives)+'♡'.repeat(3-lives
 
 function start(){
   checkDay();beatShown=false;$('shr').hidden=true;$('share').hidden=true;score=0;lives=3;stage=0;items=[];pops=[];spawnT=0;bx=tx=W/2;state='play';
-  combo=0;sfx.start();musicOff();musicOn();
+  combo=0;pet.x=W*.2;pet.cd=1.5;pet.eat=0;sfx.start();musicOff();musicOn();
   scEl.textContent=0;setLives();ov.hidden=true;$('pz').hidden=false;last=performance.now();requestAnimationFrame(loop);
 }
 function act(){
@@ -553,6 +555,7 @@ function loop(now){
       if(it.type!=='rock'&&it.type!=='heart'){lives--;combo=0;sfx.miss();setLives();pops.push({x:it.x,y:H-40,txt:T('fell'),c:'#ff5a4e',a:1})}
     }
   }
+  petStep(dt,bw);
   items=items.filter(i=>!i.done);
   pops.forEach(p=>{p.y-=50*dt;p.a-=dt*1.2});pops=pops.filter(p=>p.a>0);
   draw();
@@ -674,6 +677,7 @@ function draw(){
   for(const it of items)drawItem(it);
   // basket
   drawBasket(bx,BY(),BW());
+  drawPet();
   // pops
   ctx.textAlign='center';ctx.font='800 '+Math.round(R()*1.2)+'px "Baloo 2",sans-serif';
   for(const p of pops){ctx.globalAlpha=Math.max(0,p.a);ctx.lineWidth=4;ctx.strokeStyle='rgba(60,20,0,.6)';ctx.strokeText(p.txt,p.x,p.y);ctx.fillStyle=p.c;ctx.fillText(p.txt,p.x,p.y)}
@@ -797,8 +801,33 @@ function drawBasket(x,y,w,kind,gy){
 const SHOP={
   basket:[{id:'panye',name:'Panye pay',price:0},{id:'drapo',name:'Panye ble-wouj',price:100},{id:'kivet',name:'Kivèt metal',price:200},{id:'chapo',name:'Chapo pay',price:350}],
   fruit:[{id:'mango',price:0},{id:'zaboka',price:120},{id:'pom',price:150},{id:'fig',price:180},{id:'kenep',price:250},{id:'seriz',price:300},{id:'kokoye',price:350}],
-  place:[{id:'kanpay',price:0},{id:'jakmel',price:200},{id:'nyc',price:300},{id:'meksik',price:300},{id:'pari',price:350},{id:'afrik',price:350},{id:'kenskoff',price:400},{id:'montreal',price:450}]
+  place:[{id:'kanpay',price:0},{id:'jakmel',price:200},{id:'nyc',price:300},{id:'meksik',price:300},{id:'pari',price:350},{id:'afrik',price:350},{id:'kenskoff',price:400},{id:'montreal',price:450}],
+  pet:[{id:'okenn',price:0},{id:'poul',price:250},{id:'kabrit',price:500},{id:'kochon',price:800},{id:'chwal',price:1200},{id:'jako',price:1800}]
 };
+// pets: unlocked by player level (LEVELS index), they run to eat fruit about to hit the ground.
+// cd = seconds between two fruits, sp = running speed (share of the board width per second)
+const PETS={okenn:{e:'',lv:0,cd:0,sp:0},poul:{e:'🐔',lv:1,cd:5,sp:.35},kabrit:{e:'🐐',lv:1,cd:4,sp:.45},kochon:{e:'🐷',lv:2,cd:3.2,sp:.5},chwal:{e:'🐴',lv:3,cd:2.5,sp:.7},jako:{e:'🦜',lv:4,cd:1.8,sp:.9,fly:1}};
+let pet={x:0,dir:-1,cd:0,eat:0};
+const petY=()=>PETS[prog.eq.pet]&&PETS[prog.eq.pet].fly?H*.8:H*.985;
+function petStep(dt,bw){
+  const P=PETS[prog.eq.pet];if(!P||!P.e)return;
+  pet.cd-=dt;pet.eat=Math.max(0,pet.eat-dt);
+  const gy=petY();let tg=null;
+  for(const it of items){if(it.done||it.type==='rock'||it.type==='heart')continue;if(Math.abs(it.x-bx)<bw/2+it.r)continue;if(!tg||it.y>tg.y)tg=it}
+  const goal=tg?tg.x:(bx<W/2?W*.82:W*.18),d=goal-pet.x,sp=W*P.sp*dt;
+  if(Math.abs(d)>2){pet.dir=d>0?1:-1;pet.x+=Math.max(-sp,Math.min(sp,d))}
+  if(tg&&pet.cd<=0&&tg.y>=gy-R()*2.6&&Math.abs(tg.x-pet.x)<R()*1.8){
+    tg.done=true;pet.cd=P.cd;pet.eat=.4;const g=tg.type==='gold'?5:1;score+=g;scEl.textContent=score;sfx.catch();
+    prof.fruits++;track('fruit',1);track('best',score,true);pops.push({x:pet.x,y:gy-R()*2.4,txt:'+'+g+' '+P.e,c:'#fff6e4',a:1})}
+}
+function drawPet(){
+  const P=PETS[prog.eq.pet];if(!P||!P.e)return;
+  if(!pet.x)pet.x=W*.2;
+  const s=Math.round(R()*2.4*(pet.eat>0?1.2:1)),bob=state==='play'?Math.abs(Math.sin(t*10))*R()*.25:0;
+  ctx.save();ctx.translate(pet.x,petY()-bob);if(pet.dir>0)ctx.scale(-1,1);
+  ctx.font=s+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';ctx.textAlign='center';ctx.textBaseline='bottom';
+  ctx.globalAlpha=state==='play'&&pet.cd>0?.75:1;ctx.fillText(P.e,0,0);ctx.restore();
+}
 // "Home": where the player lives (time zone) picks a free starter place; their language picks a fruit from their culture.
 // Nothing leaves the device: no location permission, no network.
 let HOME={place:'kanpay',fruit:'mango'};
@@ -819,12 +848,13 @@ function homeOf(){
   else if(l0.startsWith('en'))fruit='pom';
   return{place,fruit};
 }
-let prog={coins:0,own:['panye','mango','kanpay'],eq:{basket:'panye',fruit:'mango',place:'kanpay'}},tab='basket';
+let prog={coins:0,own:['panye','mango','kanpay','okenn'],eq:{basket:'panye',fruit:'mango',place:'kanpay',pet:'okenn'}},tab='basket';
 function loadProg(d){
   let p=d&&d.prog;
   try{const s=localStorage.getItem('ramase-mango-prog');if(s){const q=JSON.parse(s);if(!p||(q.coins+q.own.length>=p.coins+p.own.length))p=q}}catch(e){}
   const had=!!(p&&Array.isArray(p.own)&&p.eq);
-  if(had){prog={coins:Math.max(0,Number(p.coins)||0),own:p.own.map(String),eq:{basket:String(p.eq.basket||'panye'),fruit:String(p.eq.fruit||'mango'),place:String(p.eq.place||'kanpay')}}}
+  if(had){prog={coins:Math.max(0,Number(p.coins)||0),own:p.own.map(String),eq:{basket:String(p.eq.basket||'panye'),fruit:String(p.eq.fruit||'mango'),place:String(p.eq.place||'kanpay'),pet:String(p.eq.pet||'okenn')}}}
+  if(!prog.own.includes('okenn'))prog.own.push('okenn');if(!PETS[prog.eq.pet]||!prog.own.includes(prog.eq.pet))prog.eq.pet='okenn';
   // free gift: your home place and fruit; new players start with them
   HOME=homeOf();let gave=false;
   for(const k of ['place','fruit'])if(!prog.own.includes(HOME[k])){prog.own.push(HOME[k]);gave=true;if(!had)prog.eq[k]=HOME[k]}
@@ -838,6 +868,9 @@ function preview(c,kind,id){
   if(kind==='place'){const e=prog.eq.place;prog.eq.place=id;drawBg();drawCanopy();prog.eq.place=e}
   else{ctx.fillStyle='#0f3f30';ctx.fillRect(0,0,s,s);
     if(kind==='fruit')drawItem({x:s/2,y:s*.55,r:s*.26,type:'mango',fruit:id,rot:0});
+    else if(kind==='pet'){const P=PETS[id];ctx.textAlign='center';ctx.textBaseline='middle';
+      if(P&&P.e){ctx.font=Math.round(s*.55)+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';ctx.fillText(P.e,s/2,s*.54)}
+      else{ctx.strokeStyle='rgba(255,246,228,.5)';ctx.lineWidth=s*.05;ctx.beginPath();ctx.arc(s/2,s/2,s*.24,0,Math.PI*2);ctx.moveTo(s*.33,s*.33);ctx.lineTo(s*.67,s*.67);ctx.stroke()}}
     else drawBasket(s/2,s*.42,s*.72,id,s*.86);}
   [ctx,W,H,t]=saved;
 }
@@ -846,15 +879,17 @@ function renderShop(){
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));
   listEl.innerHTML=SHOP[tab].map(it=>{
     const own=prog.own.includes(it.id),eq=prog.eq[tab]===it.id,poor=!own&&prog.coins<it.price;
-    const label=eq?T('using'):own?T('choose'):poor?T('missing')(it.price-prog.coins):T('buy');
-    return '<button type="button" class="it'+(eq?' eq':'')+'" data-id="'+it.id+'"'+(poor?' disabled':'')+'><canvas width="144" height="144"></canvas><span>'+T('items')[it.id]+(HOME[tab]===it.id?' 🏠':'')+'</span><span class="pr">'+(own?(eq?'✓':T('yours')):it.price+' '+T('unit'))+'</span><span class="lb">'+label+'</span></button>';
+    const need=tab==='pet'?PETS[it.id].lv:0,lock=!own&&lvlOf(prof.xp)<need;
+    const label=eq?T('using'):own?T('choose'):lock?T('petLock')(T('lv')[LEVELS[need].id]+' '+LEVELS[need].ic):poor?T('missing')(it.price-prog.coins):T('buy');
+    return '<button type="button" class="it'+(eq?' eq':'')+'" data-id="'+it.id+'"'+(poor||lock?' disabled':'')+'><canvas width="144" height="144"></canvas><span>'+T('items')[it.id]+(HOME[tab]===it.id?' 🏠':'')+'</span><span class="pr">'+(own?(eq?'✓':T('yours')):it.price+' '+T('unit'))+'</span><span class="lb">'+label+'</span></button>';
   }).join('');
+  $('petInfo').hidden=tab!=='pet';$('petInfo').textContent=T('petInfo');
   listEl.querySelectorAll('.it').forEach(b=>preview(b.querySelector('canvas'),tab,b.dataset.id));
 }
 listEl.addEventListener('click',e=>{
   const b=e.target.closest('.it');if(!b||b.disabled)return;
   const it=SHOP[tab].find(i=>i.id===b.dataset.id);if(!it)return;
-  if(!prog.own.includes(it.id)){if(prog.coins<it.price)return;prog.coins-=it.price;prog.own.push(it.id);sfx.record()}
+  if(!prog.own.includes(it.id)){if(prog.coins<it.price)return;if(tab==='pet'&&lvlOf(prof.xp)<PETS[it.id].lv)return;prog.coins-=it.price;prog.own.push(it.id);sfx.record()}
   else sfx.catch();
   prog.eq[tab]=it.id;saveProg();renderShop();
   if(state==='idle')poseScene();else if(state!=='play')draw();
