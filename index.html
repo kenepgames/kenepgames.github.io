@@ -8,6 +8,8 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Ramase Mango</title>
+<script>(function(){var ok=true;try{new Function('const a=1;let b=(x=>x)(2);class C{};return ``')()}catch(e){ok=false}if(!ok){document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;z-index:1000;background:#fff;color:#222;font:18px/1.4 sans-serif;padding:30px;text-align:center';d.innerHTML='<p><b>Este telefono es muy antiguo para este juego.</b></p><p>Telefòn sa a twò ansyen pou jwèt sa a. Mete telefòn nan ajou (Réglages / Settings), oswa eseye ak Chrome.</p>';document.body.appendChild(d)})}})();</script>
+<script>(function(){function s(m){try{var d=document.getElementById('jserr');if(!d){d=document.createElement('div');d.id='jserr';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:999;background:#b00020;color:#fff;font:14px/1.3 sans-serif;padding:8px 12px';(document.body||document.documentElement).appendChild(d)}d.textContent='Error: '+m}catch(x){}}window.addEventListener('error',function(e){s((e.message||'')+' ('+(e.lineno||'')+':'+(e.colno||'')+')')});window.addEventListener('unhandledrejection',function(e){s('promise: '+(e.reason&&e.reason.message||e.reason))})})();</script>
 <meta name="claude:search" content="Yon ti jwèt arcade kote ou deplase yon panye anba yon pye mango pou ranmase mango k ap tonbe, epi evite wòch yo. Mango lò bay 5 pwen, epi jwèt la vin pi vit pandan ou ap jwe, ak mizik ak efè son. Pwen yo vin kòb pou achte lòt panye, lòt fwi (zaboka, kenèp) ak lòt kote (plaj, mòn lannwit) nan boutik la, epi twa objektif chak jou bay plis kòb. Chak jwè gen yon pwofil ak pseudo, koulè ak estatistik. Apre chak pati, ou ka defye yon zanmi sou WhatsApp ak yon lyen ki gen pwen pou l bat. Disponib an kreyòl, franse (Attrape-Mangue), anglè (Mango Catch) ak panyòl (Atrapa Mangos). Sèn kanpay nan solèy kouche ak mòn vèt. Kalite jwèt catch / falling objects.">
 <style>
 /* VOICE occasion: a bright, warm countryside arcade game
@@ -220,7 +222,7 @@ window.addEventListener('error',function(e){try{var d=document.getElementById('j
 if(window.CanvasRenderingContext2D&&!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this};
 </script>
 <script>
-{
+(function(){
 const cv=document.getElementById('cv'),box=document.getElementById('game');let ctx=cv.getContext('2d');const mainCtx=ctx;
 const $=id=>document.getElementById(id);
 // ---- languages: Kreyòl, Français, English, Español ----
@@ -973,7 +975,7 @@ function boot(d){loadBest(d);loadProg(d);loadDay(d);loadProf(d);paintProf();appl
 const HOT=window.claude&&window.claude.hot;
 if(HOT&&HOT.snapshot)HOT.snapshot(()=>({best,prog,day,prof}));
 if(HOT&&HOT.ready)HOT.ready(boot);else boot((HOT&&HOT.data)||{});
-}
+})();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
