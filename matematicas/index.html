@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Matemáticas Divertidas</title>
+<script>(function(){var ok=true;try{new Function('const a=1;let b=(x=>x)(2);class C{};return ``')()}catch(e){ok=false}if(!ok){document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;z-index:1000;background:#fff;color:#222;font:18px/1.4 sans-serif;padding:30px;text-align:center';d.innerHTML='<p><b>Este telefono es muy antiguo para este juego.</b></p><p>Telefòn sa a twò ansyen pou jwèt sa a. Mete telefòn nan ajou (Réglages / Settings), oswa eseye ak Chrome.</p>';document.body.appendChild(d)})}})();</script>
 <meta name="claude:search" content="Juego educativo de matemáticas para niños de 1.º a 3.º de primaria en español, basado en los aprendizajes de la SEP de México. El niño elige grado y tema (contar, sumas, restas, figuras, reloj, tablas, fracciones, dinero) y responde rondas de 10 preguntas con dibujos, estrellas y una mascota ajolote. Parecido a una app de práctica escolar tipo flashcards o cuaderno de ejercicios.">
 <meta name="theme-color" content="#e4007c">
 <link rel="manifest" href="manifest.json">
@@ -306,7 +307,7 @@ button svg,a svg,.tc .mini *{pointer-events:none}
 </main>
 
 <script>
-{
+(function(){
 const $=id=>document.getElementById(id);
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -671,7 +672,7 @@ function boot(d){load(d);if(grade!=='R'&&G[kid().g])grade=kid().g;readTarea();if
 const HOT=window.claude&&window.claude.hot;
 if(HOT&&HOT.snapshot)HOT.snapshot(()=>({prog,grade,pais}));
 if(HOT&&HOT.ready)HOT.ready(boot);else boot((HOT&&HOT.data)||{});
-}
+})();
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
