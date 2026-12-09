@@ -1,5 +1,5 @@
 // Ramase Mango service worker: lets the game open and play with no internet.
-const CACHE = 'ramase-mango-v14';
+const CACHE = 'ramase-mango-v15';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
