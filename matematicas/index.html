@@ -61,6 +61,69 @@ button:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
 .inv button,.inv .wa{flex:1 1 140px;min-height:48px;border-radius:14px;font-weight:800;display:grid;place-items:center;text-decoration:none;border:0}
 .inv button{background:var(--turq);color:#fff}.inv .wa{background:#25d366;color:#0b3d1f}
 .welcome{background:var(--sol);color:#2a1630;border-radius:14px;padding:12px 16px;font-weight:800;margin-top:16px}
+.kids{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px}
+.kl{font-weight:800;margin-right:4px}
+.kid{min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:4px 14px;font-weight:800;display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
+.kid small{font-size:13px;font-weight:700;color:var(--soft)}
+.kid.on{background:var(--rosa);border-color:var(--rosa);color:#fff}.kid.on small{color:#ffe3f1}
+.kid.add{border-style:dashed;justify-content:center}
+.ka{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.ka small{color:var(--soft);font-size:14px}
+.ka .wa{min-height:44px;border-radius:14px;padding:8px 16px;font-weight:800;background:#25d366;color:#0b3d1f;text-decoration:none;display:grid;place-items:center}
+.kf{border:2px solid var(--rosa);border-radius:18px;padding:16px 18px;margin-top:12px;background:var(--card)}
+.kf h3{margin:0 0 10px;font:800 22px/1.1 "Baloo 2",sans-serif}
+.kfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 14px}
+.kf input,.kf select{font:16px Nunito,sans-serif;border:2px solid var(--line);border-radius:12px;padding:8px 10px;min-height:44px;background:var(--bg);color:var(--ink);width:100%}
+.kf button{min-height:48px;border-radius:14px;padding:8px 16px;font-weight:800;border:2px solid var(--line);background:var(--card);flex:1 1 120px}
+.kf .pri{background:var(--rosa);border-color:var(--rosa);color:#fff}
+.adl{min-height:44px;display:grid;place-items:center;border:2px solid #fff;color:#fff;border-radius:40px;padding:6px 16px;font-weight:800;text-decoration:none}
+.hi{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;margin-top:18px;background:var(--rosa2);border-radius:22px;padding:14px 18px}
+.hi>svg{width:110px;height:92px}
+.hi h2{margin:0;font-size:clamp(24px,4vw,32px);line-height:1.05}
+.hi p{margin:4px 0 0}
+.fits{grid-column:1/-1;display:flex;gap:8px;overflow-x:auto;padding:6px 2px 2px}
+.fitb{flex:none;width:84px;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:4px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;font-size:13px}
+.fitb svg{width:64px;height:54px}
+.fitb.on{border-color:var(--rosa);box-shadow:0 0 0 3px var(--rosa)}
+.fitb:disabled{opacity:.45;cursor:default}.fitb:disabled svg{filter:grayscale(1)}
+.krow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.krow.on .kinfo b{color:var(--rosa)}
+.kinfo{flex:1 1 200px;display:flex;flex-direction:column}.kinfo small{color:var(--soft);font-size:14px}
+.kbtn{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.kbtn small{color:var(--soft)}
+.kbtn button,.kbtn .wa{flex:0 1 auto!important;min-height:44px!important}
+#kadd{margin-top:12px}
+.pc .mus{border-color:var(--rosa);color:var(--rosa);background:var(--card);width:100%}
+.pc .mus[aria-pressed=true]{background:var(--rosa);color:#fff}
+.sm{font-size:14px;color:var(--soft);margin-top:10px!important}
+@media(max-width:600px){.hi>svg{width:80px;height:66px}}
+.inv .wa.pbtn{background:var(--rosa);color:#fff}
+.tarea{background:var(--sol);color:#2a1630;border-radius:18px;padding:14px 16px;margin-top:16px}
+.tl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px}
+.chip{min-height:44px;border-radius:22px;border:2px solid #2a1630;background:#fff;color:#2a1630;padding:6px 14px;font-weight:800}
+.chip.done{background:#00a19a;border-color:#00a19a;color:#fff}
+.lnk{background:none;border:0;text-decoration:underline;color:#2a1630;font-weight:700;min-height:44px;padding:0}
+a.back{display:inline-grid;place-items:center;text-decoration:none;color:inherit}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-bottom:16px}
+.pc{border:2px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--card)}
+.pc h3{margin:0 0 10px;font:800 22px/1.1 "Baloo 2",sans-serif}
+.pc p{margin:0 0 8px}.pt{font-weight:800}
+.fl{display:flex;flex-direction:column;gap:4px;font-weight:700;margin-bottom:10px}
+.fl input,.fl select,.pc textarea,#plk{font:16px Nunito,sans-serif;border:2px solid var(--line);border-radius:12px;padding:8px 10px;min-height:44px;background:var(--bg);color:var(--ink);width:100%}
+fieldset{border:0;padding:0;margin:0 0 8px}
+legend{font-weight:800;color:var(--rosa);margin-bottom:2px}
+.ck{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin-right:14px}
+.ck input{width:20px;height:20px;accent-color:#e4007c}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pc button,.pc .wa,.send .wa{min-height:48px;border-radius:14px;padding:8px 16px;font-weight:800;border:2px solid var(--line);background:var(--card);flex:1 1 150px;display:grid;place-items:center;text-decoration:none;color:inherit}
+.pc .pri{background:var(--rosa);border-color:var(--rosa);color:#fff;width:100%}
+.pc .wa,.send .wa{background:#25d366;border-color:#25d366;color:#0b3d1f}
+.wa.off{opacity:.55}
+.pm{font-weight:700;color:var(--rosa);min-height:1.2em}
+.send{display:flex;flex-direction:column;gap:8px;max-width:380px;margin:18px auto 0;text-align:left}
+#ptab table{border-collapse:collapse;width:100%;font-size:15px}
+#ptab th,#ptab td{padding:8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+#ptab td.n{text-align:right;font-weight:800}
+#ptab td.ok{color:#007a74}#ptab td.mid{color:#b37a00}#ptab td.low{color:var(--rosa)}
 .tot{background:#fff;color:var(--rosa);border-radius:40px;padding:8px 16px;font:800 20px/1 "Baloo 2",sans-serif;display:flex;align-items:center;gap:6px;white-space:nowrap}
 .tot svg{width:22px;height:22px}
 main{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px) 40px}
@@ -141,21 +204,54 @@ main{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px) 40px}
 <header class="top band">
   <svg class="ajo" id="ajoTop" viewBox="0 0 120 100" aria-hidden="true"><use href="#ax"/><path d="M50 66q10 9 20 0" stroke="#2a1630" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
   <div><h1>Matemáticas Divertidas</h1><p>Aprende jugando con Ajo, el ajolote</p></div>
-  <div class="hr"><div class="lv" id="lv"></div><button class="mus" id="mus" type="button" aria-pressed="false">♪ Música: no</button><label class="pais"><span>País</span><select id="pais"></select></label>
-  <div class="tot" aria-label="Estrellas ganadas"><svg aria-hidden="true"><use href="#sr"/></svg><span id="tot">0</span></div></div>
+  <div class="hr"><div class="lv" id="lv"></div>
+  <div class="tot" aria-label="Estrellas ganadas"><svg aria-hidden="true"><use href="#sr"/></svg><span id="tot">0</span></div>
+  <a class="adl" href="#adultos">Adultos</a></div>
 </header>
 
 <main>
   <section id="home">
     <p class="welcome" id="wel" hidden></p>
+    <div class="kids" id="kids" hidden></div>
+    <div class="hi"><svg class="ajo" id="ajoHi" viewBox="0 0 120 100" aria-hidden="true"><use href="#ax"/><path d="M48 64q12 12 24 0" stroke="#2a1630" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><div class="hit"><h2 id="hiT">¡Hola! ¿Jugamos?</h2><p id="hiP"></p></div><div class="fits" id="fits" role="group" aria-label="Ropa de Ajo"></div></div>
+    <div class="tarea" id="tarea" hidden></div>
     <div class="tabs" role="tablist" aria-label="Grado escolar" id="tabs"></div>
     <div class="riv" id="riv" hidden></div>
     <div class="tg" id="tg"></div>
+    <p class="note"><span id="cur"></span></p>
+  </section>
+
+  <section id="adultos" hidden>
+    <div class="bar"><a class="back" href="#">← Volver al juego</a><h2>Para adultos</h2></div>
+    <div class="pg">
+      <div class="pc"><h3>Perfiles de los niños</h3>
+        <p>Cada niño tiene su propio grado, su clase y su progreso.</p>
+        <div id="klist"></div>
+        <button type="button" class="pri" id="kadd">+ Agregar niño</button>
+        <div class="kf" id="kf" hidden>
+          <h3 id="kft">Nuevo perfil de niño</h3>
+          <div class="kfg">
+            <label class="fl">Nombre<input id="kn" maxlength="20" autocomplete="off" placeholder="Ej.: Ana"></label>
+            <label class="fl">Grado<select id="kg"></select></label>
+            <label class="fl">Clase del profesor (opcional)<input id="kc" maxlength="20" autocomplete="off" placeholder="Ej.: 3.º A"></label>
+          </div>
+          <div class="row"><button type="button" class="pri" id="ks">Guardar</button><button type="button" id="kx">Cancelar</button><button type="button" id="kd">Quitar perfil</button></div>
+        </div>
+      </div>
+      <div class="pc"><h3>Ajustes</h3>
+        <label class="fl">País (moneda, frutas y programa escolar)<select id="pais"></select></label>
+        <button type="button" class="mus" id="mus" aria-pressed="false">♪ Música: no</button>
+        <p class="sm">Tu progreso se guarda solo en este dispositivo. No pedimos nombres completos, correos ni teléfonos.</p>
+      </div>
+    </div>
     <div class="inv" id="inv">
       <div class="it"><h2>Invita a tu familia y amigos</h2><p id="invP">Comparte tu enlace. Quien entre con él empieza con 50 puntos de regalo.</p></div>
       <div class="ib"><input id="invL" type="text" readonly aria-label="Tu enlace de invitación"><button type="button" id="invC">Copiar enlace</button><a id="invW" class="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a></div>
     </div>
-    <p class="note"><span id="cur"></span> Versión de prueba: tu progreso se guarda solo en este dispositivo.</p>
+    <div class="inv pr">
+      <div class="it"><h2>¿Eres maestro o maestra?</h2><p>Crea tareas para tu clase y recibe los resultados de tus alumnos por WhatsApp.</p></div>
+      <div class="ib"><a class="wa pbtn" href="#profesor">Abrir espacio del profesor</a></div>
+    </div>
   </section>
 
   <section id="play" hidden>
@@ -177,8 +273,31 @@ main{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px) 40px}
       <div class="big" id="es"></div>
       <p id="ep"></p>
       <p class="lvup" id="el" hidden></p>
+      <div class="send" id="send" hidden><label class="fl">Tu nombre (solo el primer nombre)<input id="snm" maxlength="20" autocomplete="off"></label><a id="swa" class="wa" target="_blank" rel="noopener">Enviar resultado al profesor</a></div>
       <div class="eb"><button class="pri" id="again" type="button">Jugar otra vez</button><button id="other" type="button">Otro tema</button></div>
     </div>
+  </section>
+
+  <section id="prof" hidden>
+    <div class="bar"><a class="back" href="#adultos">← Volver</a><h2>Espacio del profesor</h2></div>
+    <div class="pg">
+      <div class="pc"><h3>1. Crea una tarea</h3>
+        <label class="fl">Nombre de la clase<input id="pcl" maxlength="20" placeholder="Ej.: 3.º A" autocomplete="off"></label>
+        <p class="pt">Elige los temas:</p>
+        <div id="ptp"></div>
+        <button type="button" class="pri" id="pmk">Crear enlace de tarea</button>
+        <p class="pm" id="pme"></p>
+        <div id="pout" hidden><input id="plk" readonly aria-label="Enlace de la tarea"><div class="row"><button type="button" id="pcp">Copiar enlace</button><a id="pwa" class="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a></div></div>
+      </div>
+      <div class="pc"><h3>2. Recibe los resultados</h3>
+        <p>Cada alumno te envía su resultado por WhatsApp al terminar un tema. Copia los mensajes y pégalos aquí; puedes pegar muchos a la vez.</p>
+        <textarea id="pin" rows="5" aria-label="Mensajes de resultados"></textarea>
+        <div class="row"><button type="button" class="pri" id="padd">Agregar resultados</button><button type="button" id="pclr">Borrar todo</button></div>
+        <p class="pm" id="pmsg"></p>
+      </div>
+    </div>
+    <div class="pc"><h3>3. Resultados de la clase</h3><div class="scroll" id="ptab"></div></div>
+    <p class="note">Los resultados se guardan solo en este dispositivo. Cada alumno comparte únicamente su primer nombre, el tema y sus aciertos, y solo cuando él mismo envía el mensaje.</p>
   </section>
 </main>
 
@@ -307,15 +426,18 @@ function music(on){if(mus){clearInterval(mus);mus=null}if(on){mus=setInterval(()
 function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cols=['#e4007c','#00a19a','#ffb300','#5c6bc0','#2fa84f'];for(let i=0;i<40;i++){const p=document.createElement('i');p.className='cf';p.style.left=Math.random()*100+'vw';p.style.background=cols[i%5];p.style.animationDelay=Math.random()*.6+'s';p.style.transform=`rotate(${rnd(0,360)}deg)`;document.body.appendChild(p);setTimeout(()=>p.remove(),2600)}}
 
 // ---- state ----
+let combo=0;
+let PF={list:[{id:'p1',n:'',g:'1',c:''}],cur:'p1'};
+const PKEY=()=>PF.cur==='p1'?'mate-divertidas':'mate-divertidas-'+PF.cur;
 let prog={stars:{},xp:0,best:{},riv:0},grade='1',topic=null,qi=0,good=0,pts=0,lv0=0,duel=[0,0],cur=null,res=[],locked=false,tmr=null,left=0,musOn=false;
-function load(d){d=d||{};let p=d.prog;try{const s=localStorage.getItem('mate-divertidas');if(s)p=JSON.parse(s)}catch(e){}
-  if(p&&p.stars&&typeof p.stars==='object'){const st=Object.values(p.stars).reduce((a,b)=>a+(b|0),0);prog={stars:p.stars,xp:isFinite(p.xp)?+p.xp:st*30,best:(p.best&&typeof p.best==='object')?p.best:{},riv:Math.min(RIV.length,p.riv|0),ref:/^[a-z0-9]{6}$/.test(p.ref)?p.ref:"",invited:typeof p.invited==="string"?p.invited:""}}
+function load(d){loadPF();d=d||{};let p=d.prog;try{const s=localStorage.getItem(PKEY());if(s)p=JSON.parse(s)}catch(e){}
+  if(p&&p.stars&&typeof p.stars==='object'){const st=Object.values(p.stars).reduce((a,b)=>a+(b|0),0);prog={stars:p.stars,xp:isFinite(p.xp)?+p.xp:st*30,best:(p.best&&typeof p.best==='object')?p.best:{},riv:Math.min(RIV.length,p.riv|0),ref:/^[a-z0-9]{6}$/.test(p.ref)?p.ref:"",invited:typeof p.invited==="string"?p.invited:"",sc:(p.sc&&typeof p.sc==="object")?p.sc:{},fit:typeof p.fit==="string"?p.fit:"",days:(p.days&&typeof p.days==="object")?p.days:{last:"",n:0}}}
   pais=CO[d.pais]?d.pais:guessPais();if(G[d.grade])grade=d.grade;
   try{const g=localStorage.getItem('mate-grado');if(G[g])grade=g;const c=localStorage.getItem('mate-pais');if(CO[c])pais=c}catch(e){}
   C=CO[pais]}
-function save(){try{localStorage.setItem('mate-divertidas',JSON.stringify(prog));localStorage.setItem('mate-grado',grade);localStorage.setItem('mate-pais',pais)}catch(e){}}
+function save(){try{localStorage.setItem(PKEY(),JSON.stringify(prog));localStorage.setItem('mate-grado',grade);localStorage.setItem('mate-pais',pais)}catch(e){}}
 const starRow=(n,size)=>[0,1,2].map(i=>`<svg aria-hidden="true"${size?` width="${size}" height="${size}"`:''}><use href="#${i<n?'sr':'se'}"/></svg>`).join('');
-function show(id){['home','play','end'].forEach(s=>$(s).hidden=s!==id);window.scrollTo(0,0)}
+function show(id){['home','play','end','prof','adultos'].forEach(s=>$(s).hidden=s!==id);window.scrollTo(0,0)}
 function stopT(){if(tmr){clearInterval(tmr);tmr=null}}
 
 function renderLv(){const x=prog.xp,i=lvOf(x),L=LV[i],N=LV[i+1];
@@ -323,6 +445,7 @@ function renderLv(){const x=prog.xp,i=lvOf(x),L=LV[i],N=LV[i+1];
   $('lv').setAttribute('aria-label',`Nivel ${L[0]}, ${x} puntos`)}
 function rivalNow(){return RIV[Math.min(prog.riv,RIV.length-1)]}
 function renderHome(){
+  renderKids();renderTarea();renderFun();
   $('tot').textContent=Object.values(prog.stars).reduce((a,b)=>a+(b|0),0);renderLv();$('pais').value=pais;
   $('tabs').innerHTML=['1','2','3','R'].map(g=>`<button type="button" class="tab${g==='R'?' rt':''}" role="tab" aria-selected="${g===grade}" data-g="${g}">${g==='R'?'Reto para todos':C.gl(+g)}</button>`).join('');
   const r=rivalNow();
@@ -332,7 +455,7 @@ function renderHome(){
     return `<button type="button" class="tc" data-t="${t.id}" aria-label="${t.name}${t.duel?'':`, ${n} de 3 estrellas`}"><span class="mini">${t.mini()}</span><b>${t.name}</b><small>${dd}${b}</small><span class="st">${t.duel?'<small>Niños contra adultos</small>':starRow(n)}</span></button>`}).join('');
   $('cur').textContent=grade==='R'?'Retos para niños grandes, jóvenes y adultos: jueguen en familia y compitan.':C.prog;
 }
-function start(id){topic=ALL.find(t=>t.id===id);if(!topic)return;qi=0;good=0;pts=0;duel=[0,0];res=[];lv0=lvOf(prog.xp);$('pt').textContent=topic.name;show('play');ask()}
+function start(id){topic=ALL.find(t=>t.id===id);if(!topic)return;qi=0;good=0;pts=0;combo=0;duel=[0,0];res=[];lv0=lvOf(prog.xp);$('pt').textContent=topic.name;show('play');ask()}
 function head(){
   if(topic.duel){const p=qi%2;$('qn').innerHTML=`<span class="pl p${p+1}">Turno: Jugador ${p+1}</span> J1 ${duel[0]} · J2 ${duel[1]}`}
   else if(topic.timed)$('qn').textContent=`Pregunta ${qi+1} de 10 · ${pts} pts · Rival ${rivalNow()[1]}`;
@@ -357,9 +480,9 @@ function choose(i){
   btns.forEach(b=>{b.disabled=true;if(cur.o[b.dataset.i]===String(cur.a))b.classList.add('ok')});
   res[qi]=ok;dots();
   const aj=$('ajo');aj.classList.remove('hop');void aj.getBoundingClientRect();
-  if(ok){const p=topic.timed?10+Math.ceil(left):10;good++;pts+=p;if(topic.duel)duel[qi%2]+=p;prog.xp+=p;save();head();
-    sfx.ok();aj.classList.add('hop');$('mouth').setAttribute('d','M48 64q12 12 24 0');$('bub').className='bub';$('bub').textContent=pick(['¡Muy bien!','¡Excelente!','¡Eso es!','¡Súper!','¡Correcto!'])+` +${p} pts`;setTimeout(advance,topic.timed?700:1000)}
-  else{if(i>=0)btns[i].classList.add('no');sfx.no();$('mouth').setAttribute('d','M50 72q10 -8 20 0');$('bub').className='bub no';$('bub').textContent=(i<0?'¡Se acabó el tiempo! ':'Casi. ')+cur.e;$('next').hidden=false;$('next').focus({preventScroll:true})}
+  if(ok){combo++;const p=(topic.timed?10+Math.ceil(left):10)+(combo>=3?5:0);good++;pts+=p;if(topic.duel)duel[qi%2]+=p;prog.xp+=p;save();head();
+    sfx.ok();aj.classList.add('hop');$('mouth').setAttribute('d','M48 64q12 12 24 0');$('bub').className='bub';$('bub').textContent=pick(['¡Muy bien!','¡Excelente!','¡Eso es!','¡Súper!','¡Correcto!'])+` +${p} pts`;if(combo>=3){$('bub').textContent=`¡Combo x${combo}! +${p} pts`;if(combo%3===0)confetti()}setTimeout(advance,topic.timed?700:1000)}
+  else{combo=0;if(i>=0)btns[i].classList.add('no');sfx.no();$('mouth').setAttribute('d','M50 72q10 -8 20 0');$('bub').className='bub no';$('bub').textContent=(i<0?'¡Se acabó el tiempo! ':'Casi. ')+cur.e;$('next').hidden=false;$('next').focus({preventScroll:true})}
 }
 function advance(){if($('play').hidden)return;qi++;if(qi<10)ask();else finish()}
 function finish(){
@@ -370,6 +493,7 @@ function finish(){
     msg=`Jugador 1: ${duel[0]} puntos · Jugador 2: ${duel[1]} puntos. ¿Revancha?`;win=true}
   else{
     if(s>(prog.stars[topic.id]|0))prog.stars[topic.id]=s;
+    prog.sc=prog.sc||{};prog.sc[topic.id]=Math.max(prog.sc[topic.id]|0,good);
     $('et').textContent=s===3?'¡Increíble!':s===2?'¡Muy bien!':s===1?'¡Buen trabajo!':'¡Sigue practicando!';
     $('es').innerHTML=starRow(s,64);
     msg=`Acertaste ${good} de 10 en ${topic.name} y ganaste ${pts} puntos.`;
@@ -377,17 +501,17 @@ function finish(){
       if(prog.riv<RIV.length){const r=RIV[prog.riv];if(pts>r[1]){prog.riv++;msg+=` ¡Le ganaste a ${r[0]}!`+(prog.riv<RIV.length?` Tu próximo rival: ${RIV[prog.riv][0]}.`:' ¡Venciste a todos!');win=true}else msg+=` ${r[0]} hizo ${r[1]} puntos: ¡inténtalo otra vez!`}}
     else if(s<3)msg+=' Con 9 aciertos ganas 3 estrellas.';
     win=win||s>0}
-  save();$('ep').textContent=msg;
+  streakTick();save();$('ep').textContent=msg;
   const l1=lvOf(prog.xp);
   if(l1>lv0){$('el').innerHTML=medal(LV[l1][2],48)+`<span>¡Subiste a nivel ${LV[l1][0]}!</span>`;$('el').hidden=false;win=true}else $('el').hidden=true;
   $('again').textContent=topic.duel?'Revancha':'Jugar otra vez';
-  if(win){sfx.win();confetti()}show('end');
+  if(win){sfx.win();confetti()}show('end');sendSetup();
 }
 
 $('pais').innerHTML=Object.keys(CO).map(k=>`<option value="${k}">${CO[k].n}</option>`).join('');
-$('pais').addEventListener('change',e=>{if(!CO[e.target.value])return;pais=e.target.value;C=CO[pais];save();renderHome()});
+$('pais').addEventListener('change',e=>{if(!CO[e.target.value])return;pais=e.target.value;C=CO[pais];save();renderHome();if(!$('adultos').hidden)renderAdults()});
 $('mus').addEventListener('click',()=>{musOn=!musOn;music(musOn)});
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;grade=b.dataset.g;save();renderHome()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;grade=b.dataset.g;if(grade!=='R'){kid().g=grade;savePF()}save();renderHome()});
 $('tg').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)start(b.dataset.t)});
 $('ans').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)choose(+b.dataset.i)});
 $('next').addEventListener('click',advance);
@@ -410,7 +534,136 @@ $('invC').addEventListener('click',()=>{const l=$('invL').value,ok=()=>{$('invC'
   try{navigator.clipboard.writeText(l).then(ok,()=>{$('invL').select();ok()})}catch(e){$('invL').select();ok()}});
 $('invL').addEventListener('focus',e=>e.target.select());
 
-function boot(d){load(d);invite();renderHome();show("home")}
+// ---- homework links and teacher space (no server: results travel by WhatsApp) ----
+const clean=s=>String(s||'').replace(/[|<>&"'\n\r]/g,'').replace(/\s+/g,' ').trim().slice(0,20);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gradeOf=t=>Object.keys(G).find(g=>G[g].includes(t));
+const tlabel=t=>{const g=gradeOf(t);return `${t.name} (${g==='R'?'Reto':C.gl(+g)})`};
+const byId=id=>ALL.find(x=>x.id===id&&!x.duel);
+let tarea=null,alumno='',prof={};
+function readTarea(){
+  try{const q=new URLSearchParams(location.search),t=q.get('tarea');if(t){const ids=t.split(',').filter(byId);if(ids.length){tarea={c:clean(q.get('clase'))||'Clase',ids};try{localStorage.setItem('mate-tarea',JSON.stringify(tarea))}catch(e){}}}}catch(e){}
+  if(!tarea){try{const s=JSON.parse(localStorage.getItem('mate-tarea')||'null');if(s&&Array.isArray(s.ids)){const ids=s.ids.filter(byId);if(ids.length)tarea={c:clean(s.c)||'Clase',ids}}}catch(e){}}
+  try{alumno=clean(localStorage.getItem('mate-alumno'))}catch(e){}
+  try{const p=JSON.parse(localStorage.getItem('mate-prof')||'{}');if(p&&typeof p==='object')prof=p}catch(e){}
+}
+function renderTarea(){const el=$('tarea');if(!tarea){el.hidden=true;return}el.hidden=false;
+  el.innerHTML=`<b>Tarea de la clase ${esc(tarea.c)}</b>: toca un tema para empezar. Al terminar, envía tu resultado al profesor.<div class="tl">${tarea.ids.map(id=>{const t=byId(id),n=prog.stars[id]|0;return `<button type="button" class="chip${n?' done':''}" data-t="${id}">${esc(tlabel(t))}${n?' ✓':''}</button>`}).join('')}</div><button type="button" class="lnk" id="tq">Quitar esta tarea</button>`}
+$('tarea').addEventListener('click',e=>{if(e.target.id==='tq'){tarea=null;try{localStorage.removeItem('mate-tarea')}catch(x){}renderTarea();return}const b=e.target.closest('[data-t]');if(b)start(b.dataset.t)});
+function sendSetup(){
+  if(!tarea||!tarea.ids.includes(topic.id)){$('send').hidden=true;return}
+  $('send').hidden=false;$('snm').value=kid().n||alumno;updSend();
+}
+function updSend(){
+  alumno=clean($('snm').value);try{localStorage.setItem('mate-alumno',alumno)}catch(e){}if(alumno&&!kid().n){kid().n=alumno;savePF()}
+  const msg=`Resultado de ${alumno||'(sin nombre)'}, clase ${tarea.c}: ${tlabel(topic)}, ${good} de 10 aciertos. Código: MD|${tarea.c}|${alumno}|${topic.id}|${good}`;
+  $('swa').href='https://wa.me/?text='+encodeURIComponent(msg);$('swa').classList.toggle('off',!alumno);
+}
+$('snm').addEventListener('input',updSend);
+$('swa').addEventListener('click',e=>{if(!alumno){e.preventDefault();$('snm').focus()}});
+
+function saveProf(){try{localStorage.setItem('mate-prof',JSON.stringify(prof))}catch(e){}}
+function renderProf(){
+  $('ptp').innerHTML=Object.keys(G).map(g=>`<fieldset><legend>${g==='R'?'Reto para todos':esc(C.gl(+g))}</legend>${G[g].filter(t=>!t.duel).map(t=>`<label class="ck"><input type="checkbox" value="${t.id}"> ${esc(t.name)}</label>`).join('')}</fieldset>`).join('');
+  renderProfTable();
+}
+function renderProfTable(){
+  const rows=Object.values(prof).filter(r=>r&&r.r).sort((x,y)=>(x.c+x.a).localeCompare(y.c+y.a));
+  if(!rows.length){$('ptab').innerHTML='<p>Todavía no hay resultados. Cuando tus alumnos te envíen sus mensajes, pégalos arriba.</p>';return}
+  const ids=ALL.map(t=>t.id).filter(id=>rows.some(r=>id in r.r));
+  const cls=v=>v>=9?'ok':v>=6?'mid':'low';
+  $('ptab').innerHTML=`<table><thead><tr><th>Clase</th><th>Alumno</th>${ids.map(id=>`<th>${esc(tlabel(byId(id)))}</th>`).join('')}<th>Promedio</th></tr></thead><tbody>${rows.map(r=>{const v=ids.filter(id=>id in r.r).map(id=>r.r[id]),avg=v.reduce((a,b)=>a+b,0)/v.length;
+    return `<tr><td>${esc(r.c)}</td><td>${esc(r.a)}</td>${ids.map(id=>id in r.r?`<td class="n ${cls(r.r[id])}">${r.r[id]}/10</td>`:'<td class="n">–</td>').join('')}<td class="n ${cls(avg)}">${avg.toFixed(1)}</td></tr>`}).join('')}</tbody></table>`;
+}
+$('pmk').addEventListener('click',()=>{
+  const ids=[...$('ptp').querySelectorAll('input:checked')].map(i=>i.value),c=clean($('pcl').value)||'Clase';
+  if(!ids.length){$('pme').textContent='Elige al menos un tema.';return}$('pme').textContent='';
+  const link=SITE+'?clase='+encodeURIComponent(c)+'&tarea='+ids.join(',');
+  $('plk').value=link;$('pout').hidden=false;
+  $('pwa').href='https://wa.me/?text='+encodeURIComponent(`Tarea de matemáticas para la clase ${c}. Entra aquí, practica y envíame tu resultado al terminar: ${link}`);
+});
+$('pcp').addEventListener('click',()=>{const ok=()=>{$('pcp').textContent='¡Copiado!';setTimeout(()=>$('pcp').textContent='Copiar enlace',1800)};try{navigator.clipboard.writeText($('plk').value).then(ok,()=>{$('plk').select();ok()})}catch(e){$('plk').select();ok()}});
+$('plk').addEventListener('focus',e=>e.target.select());
+$('padd').addEventListener('click',()=>{
+  const re=/MD\|([^|\n]{1,30})\|([^|\n]{0,30})\|([a-z0-9]+)\|(\d{1,2})/g;let m,n=0;const txt=$('pin').value;
+  while((m=re.exec(txt))){const c=clean(m[1])||'Clase',a=clean(m[2])||'Sin nombre',id=m[3],g=Math.min(10,+m[4]);if(!byId(id))continue;
+    const k=c+'|'+a;if(!prof[k])prof[k]={c,a,r:{}};prof[k].r[id]=Math.max(prof[k].r[id]|0,g);n++}
+  if(n){saveProf();renderProfTable();$('pin').value='';$('pmsg').textContent=n===1?'Se agregó 1 resultado.':`Se agregaron ${n} resultados.`}
+  else $('pmsg').textContent='No encontré resultados. Pega el mensaje completo que te envió el alumno.';
+});
+let clr=false;
+$('pclr').addEventListener('click',()=>{if(!clr){clr=true;$('pclr').textContent='¿Seguro? Toca otra vez';setTimeout(()=>{clr=false;$('pclr').textContent='Borrar todo'},3000);return}
+  prof={};saveProf();renderProfTable();clr=false;$('pclr').textContent='Borrar todo';$('pmsg').textContent='Se borraron todos los resultados.'});
+function route(){const h=location.hash;if(h==='#profesor'){renderProf();show('prof')}else if(h==='#adultos'){renderAdults();show('adultos')}else if(!$('prof').hidden||!$('adultos').hidden){renderHome();show('home')}}
+addEventListener('hashchange',route);
+
+// ---- child profiles: each child has own name, grade, teacher's class and progress ----
+function loadPF(){try{const s=JSON.parse(localStorage.getItem('mate-perfiles')||'null');if(s&&Array.isArray(s.list)&&s.list.length){PF={list:s.list.filter(k=>k&&/^p\d+$/.test(k.id)).map(k=>({id:k.id,n:clean(k.n),g:G[k.g]?k.g:'1',c:clean(k.c)})),cur:s.cur};if(!PF.list.length)PF={list:[{id:'p1',n:'',g:'1',c:''}],cur:'p1'};if(!PF.list.some(k=>k.id===PF.cur))PF.cur=PF.list[0].id}}catch(e){}}
+function savePF(){try{localStorage.setItem('mate-perfiles',JSON.stringify(PF))}catch(e){}}
+const keyOf=id=>id==='p1'?'mate-divertidas':'mate-divertidas-'+id;
+const kid=()=>PF.list.find(k=>k.id===PF.cur)||PF.list[0];
+const kname=(k,i)=>k.n||'Jugador '+(i+1);
+let kmode='',kedit='';
+function progOf(k){if(k.id===PF.cur)return prog;try{return JSON.parse(localStorage.getItem(keyOf(k.id))||'null')||{}}catch(e){return {}}}
+function switchKid(id){save();PF.cur=id;savePF();prog={stars:{},xp:0,best:{},riv:0};load({});const k=kid();if(G[k.g])grade=k.g;save();invite();renderHome();if(!$('adultos').hidden)renderAdults()}
+function renderKids(){const el=$('kids');if(PF.list.length<2){el.hidden=true;return}el.hidden=false;
+  el.innerHTML='<span class="kl">¿Quién juega?</span>'+PF.list.map((x,j)=>`<button type="button" class="kid${x.id===PF.cur?' on':''}" data-k="${x.id}" aria-pressed="${x.id===PF.cur}">${esc(kname(x,j))}<small>${esc(C.gl(+x.g))}</small></button>`).join('')}
+$('kids').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b&&b.dataset.k!==PF.cur)switchKid(b.dataset.k)});
+function repLink(k,i){const p=progOf(k),sc=(p&&p.sc&&typeof p.sc==='object')?p.sc:{},ids=Object.keys(sc).filter(byId);if(!ids.length)return '';
+  const name=k.n||kname(k,i),c=k.c||'Casa',xp=+p.xp||0;
+  const txt=`Progreso de ${name} (${C.gl(+k.g)}), nivel ${LV[lvOf(xp)][0]}, ${xp} puntos.\n`+ids.map(id=>`${tlabel(byId(id))}: ${sc[id]|0}/10`).join('\n')+'\nCódigos para el profesor:\n'+ids.map(id=>`MD|${c}|${name}|${id}|${sc[id]|0}`).join('\n');
+  return 'https://wa.me/?text='+encodeURIComponent(txt)}
+function renderAdults(){
+  $('pais').value=pais;
+  $('klist').innerHTML=PF.list.map((k,i)=>{const p=progOf(k)||{},xp=+p.xp||0,st=p.stars&&typeof p.stars==='object'?Object.values(p.stars).reduce((a,b)=>a+(b|0),0):0,r=repLink(k,i);
+    return `<div class="krow${k.id===PF.cur?' on':''}"><div class="kinfo"><b>${esc(kname(k,i))}</b><small>${esc(C.gl(+k.g))}${k.c?' · clase '+esc(k.c):''} · nivel ${LV[lvOf(xp)][0]} · ${xp} pts · ${st} estrellas</small></div><div class="kbtn"><button type="button" data-e="${k.id}">Editar</button>${r?`<a class="wa" href="${esc(r)}" target="_blank" rel="noopener">Enviar progreso al profesor</a>`:'<small>Todavía no ha jugado.</small>'}</div></div>`}).join('');
+  $('kadd').hidden=PF.list.length>=8;
+}
+$('klist').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b)openKF('edit',b.dataset.e)});
+$('kadd').addEventListener('click',()=>openKF('new'));
+function openKF(mode,id){kmode=mode;kedit=id||'';const k=mode==='edit'?(PF.list.find(x=>x.id===id)||kid()):{n:'',g:grade==='R'?'1':grade,c:''};
+  $('kf').hidden=false;$('kft').textContent=mode==='edit'?'Editar perfil':'Nuevo perfil de niño';$('kn').value=k.n;$('kc').value=k.c;
+  $('kg').innerHTML=['1','2','3'].map(g=>`<option value="${g}"${g===k.g?' selected':''}>${esc(C.gl(+g))}</option>`).join('');
+  $('kd').hidden=mode!=='edit'||PF.list.length<2;$('kd').textContent='Quitar perfil';$('kn').focus()}
+$('ks').addEventListener('click',()=>{const n=clean($('kn').value),g=$('kg').value,c=clean($('kc').value);$('kf').hidden=true;
+  if(kmode==='new'){if(PF.list.length>=8)return;let m=1;PF.list.forEach(k=>{m=Math.max(m,+k.id.slice(1))});const id='p'+(m+1);PF.list.push({id,n,g,c});switchKid(id)}
+  else{const k=PF.list.find(x=>x.id===kedit);if(!k)return;Object.assign(k,{n,g,c});savePF();if(k.id===PF.cur){grade=g;save()}renderHome();renderAdults()}});
+$('kx').addEventListener('click',()=>{$('kf').hidden=true});
+let kdel=false;
+$('kd').addEventListener('click',()=>{if(!kdel){kdel=true;$('kd').textContent='¿Seguro? Se borra su progreso';setTimeout(()=>{kdel=false;$('kd').textContent='Quitar perfil'},3000);return}
+  kdel=false;const id=kedit;try{localStorage.removeItem(keyOf(id))}catch(e){}PF.list=PF.list.filter(k=>k.id!==id);$('kf').hidden=true;
+  if(id===PF.cur){PF.cur=PF.list[0].id;savePF();prog={stars:{},xp:0,best:{},riv:0};load({});const k=kid();if(G[k.g])grade=k.g}else savePF();
+  renderHome();renderAdults()});
+
+// ---- fun for kids: outfits for Ajo, answer combos and a daily streak ----
+const FIT=[
+ ['nada','Sin nada',0,''],
+ ['gorra','Gorra',3,'<path d="M34 34q26-26 52 0z" fill="#00a19a"/><path d="M80 32q14 0 18 6H76z" fill="#007a74"/>'],
+ ['mono','Moño',6,'<path d="M60 26l-14-8v16zM60 26l14-8v16z" fill="#e4007c"/><circle cx="60" cy="26" r="4" fill="#ff5fa8"/>'],
+ ['sombrero','Sombrero',10,'<ellipse cx="60" cy="30" rx="44" ry="7" fill="#ffb300"/><path d="M44 30q2-22 16-22t16 22z" fill="#ffb300"/><path d="M45 26h30" stroke="#e4007c" stroke-width="4"/>'],
+ ['lentes','Lentes de sol',15,'<g fill="#2a1630"><rect x="36" y="45" width="18" height="12" rx="5"/><rect x="66" y="45" width="18" height="12" rx="5"/></g><path d="M54 50h12" stroke="#2a1630" stroke-width="3"/>'],
+ ['audifonos','Audífonos',22,'<path d="M26 52q0-36 34-36t34 36" stroke="#5c6bc0" stroke-width="6" fill="none"/><rect x="18" y="46" width="14" height="20" rx="6" fill="#5c6bc0"/><rect x="88" y="46" width="14" height="20" rx="6" fill="#5c6bc0"/>'],
+ ['corona','Corona',30,'<path d="M40 30l4-18 9 10 7-14 7 14 9-10 4 18z" fill="#ffb300" stroke="#c98700" stroke-width="2"/><circle cx="60" cy="18" r="2.5" fill="#e4007c"/>']
+];
+const totStars=()=>Object.values(prog.stars).reduce((a,b)=>a+(b|0),0);
+function dress(){const f=FIT.find(x=>x[0]===prog.fit)||FIT[0];
+  document.querySelectorAll('svg.ajo').forEach(s=>{let g=s.querySelector('g.fit');if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','fit');s.appendChild(g)}g.innerHTML=f[3]})}
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function streakTick(){const t=today(),d=prog.days&&typeof prog.days==='object'?prog.days:{last:'',n:0};if(d.last===t)return;
+  const y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');
+  prog.days={last:t,n:d.last===ys?(d.n|0)+1:1}}
+function renderFun(){
+  const k=kid(),i=PF.list.indexOf(k),st=totStars(),d=prog.days||{},n=d.last===today()||(()=>{const y=new Date();y.setDate(y.getDate()-1);return d.last===y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0')})()?(d.n|0):0;
+  const next=FIT.find(f=>f[2]>st);
+  $('hiT').textContent=`¡Hola${k.n?', '+k.n:''}! ¿Jugamos?`;
+  $('hiP').textContent=(n>1?`Llevas ${n} días seguidos jugando. ¡No pierdas tu racha! `:n===1?'¡Ya jugaste hoy! Vuelve mañana para empezar una racha. ':'Juega hoy para empezar una racha de días. ')+(next?`Con ${next[2]} estrellas Ajo gana: ${next[1].toLowerCase()}.`:'¡Ajo ya tiene toda su ropa!');
+  $('fits').innerHTML=FIT.map(f=>{const lock=st<f[2],on=(prog.fit||'nada')===f[0];
+    return `<button type="button" class="fitb${on?' on':''}" data-f="${f[0]}" ${lock?'disabled':''} aria-pressed="${on}" aria-label="${f[1]}${lock?`, se gana con ${f[2]} estrellas`:''}"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#ax"/><path d="M50 66q10 9 20 0" stroke="#2a1630" stroke-width="3.5" fill="none" stroke-linecap="round"/>${f[3]}</svg><span>${lock?`${f[2]} ★`:esc(f[1])}</span></button>`}).join('');
+  dress();
+}
+$('fits').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b||b.disabled)return;prog.fit=b.dataset.f;save();renderFun();const a=$('ajoHi');a.classList.remove('hop');void a.getBoundingClientRect();a.classList.add('hop');sfx.ok()});
+
+function boot(d){load(d);if(grade!=='R'&&G[kid().g])grade=kid().g;readTarea();if(tarea&&!kid().c){kid().c=tarea.c;savePF()}invite();renderHome();show('home');route()}
 const HOT=window.claude&&window.claude.hot;
 if(HOT&&HOT.snapshot)HOT.snapshot(()=>({prog,grade,pais}));
 if(HOT&&HOT.ready)HOT.ready(boot);else boot((HOT&&HOT.data)||{});
